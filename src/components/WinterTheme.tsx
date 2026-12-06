@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import styles from "./WinterTheme.module.css";
 import Switch from "./ui/sky-toggle";
 import ASMRStaticBackground from "./ASMRStaticBackground";
+import WinterChristmasDecor from "./WinterChristmasDecor";
 
 interface Snowflake {
   x: number;
@@ -533,6 +534,9 @@ export default function WinterTheme() {
               <div className={styles.moonFrostSheen} />
             </div>
           </div>
+
+          {/* 1b. Festive Christmas Tree, Santa Claus Sleigh & Wrapped Gifts */}
+          <WinterChristmasDecor />
 
           {/* 2. Realistic 60FPS Dendritic Snowflake Canvas */}
           <canvas ref={canvasRef} className={styles.snowCanvas} aria-hidden="true" />

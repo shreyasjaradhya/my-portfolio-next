@@ -409,6 +409,7 @@ export default function Testimonials({
               <div className={styles.arrowButtons}>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   className={`${styles.arrowButton} ${styles.prevButton}`}
                   onClick={handlePrev}
                   disabled={displayLength <= 1}
@@ -422,6 +423,7 @@ export default function Testimonials({
                 </button>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   className={`${styles.arrowButton} ${styles.nextButton}`}
                   onClick={handleNext}
                   disabled={displayLength <= 1}

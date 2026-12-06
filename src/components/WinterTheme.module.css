@@ -28,10 +28,10 @@
 
 @media (max-width: 768px) {
   .moonWrapper {
-    top: 80px;
-    right: 4vw;
-    width: 68px;
-    height: 68px;
+    top: 126px;
+    right: 5vw;
+    width: 62px;
+    height: 62px;
   }
 }
 
@@ -162,22 +162,23 @@
   left: 0;
   width: 100vw;
   pointer-events: none;
-  z-index: 4;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
 }
 
-/* Base glowing frosty fog rising from the ground */
+/* Base glowing frosty fog rising smoothly from the ground */
 .groundMist {
   width: 100%;
-  height: 48px;
+  height: 72px;
   background: linear-gradient(
     to top,
-    rgba(186, 230, 253, 0.16) 0%,
-    rgba(56, 189, 248, 0.05) 45%,
-    transparent 100%
+    rgba(186, 230, 253, 0.12) 0%,
+    rgba(56, 189, 248, 0.04) 45%,
+    rgba(0, 0, 0, 0) 100%
   );
+  margin-bottom: -14px;
 }
 
 /* Undulating realistic snow banks SVG */
@@ -229,6 +230,15 @@
   pointer-events: auto;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
+}
+
+@media (max-width: 768px) {
+  .switchFloatCard {
+    bottom: 10px;
+    left: 10px;
+    transform: scale(0.86);
+    transform-origin: bottom left;
+  }
 }
 
 .switchFloatCard:hover {
