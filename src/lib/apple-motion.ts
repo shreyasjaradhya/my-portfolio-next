@@ -10,7 +10,7 @@ export const APPLE_CSS_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export const APPLE_VIEWPORT = {
   once: true,
-  amount: 0.14,
+  amount: 0.08,
 } as const;
 
 export const APPLE_HEADER_INITIAL = {

@@ -8,7 +8,7 @@
 }
 
 :global([data-theme="light"]) .contactSection {
-  background: #F5F5F7;
+  background: linear-gradient(180deg, rgba(242, 246, 255, 0.74) 0%, rgba(246, 244, 255, 0.8) 100%);
 }
 
 .contactSection::before {
@@ -20,6 +20,10 @@
   height: 600px;
   background: radial-gradient(circle, rgba(41, 151, 255, 0.06) 0%, transparent 65%);
   pointer-events: none;
+}
+
+:global([data-theme="light"]) .contactSection::before {
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.11) 0%, rgba(175, 82, 222, 0.07) 45%, transparent 70%);
 }
 
 .container {
@@ -67,9 +71,10 @@
 }
 
 :global([data-theme="light"]) .primaryBtn {
-  background: #0071E3;
+  background: linear-gradient(135deg, #007AFF 0%, #005ECB 100%);
   color: #FFFFFF;
   border: 1px solid #0071E3;
+  box-shadow: 0 8px 22px rgba(0, 113, 227, 0.25);
 }
 
 .primaryBtn:hover {
@@ -80,7 +85,7 @@
 }
 
 :global([data-theme="light"]) .primaryBtn:hover {
-  background: #0077ED;
+  background: linear-gradient(135deg, #0084FF 0%, #0066D6 100%);
   color: #FFFFFF;
   border-color: #0077ED;
 }
@@ -93,9 +98,10 @@
 }
 
 :global([data-theme="light"]) .secondaryBtn {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.85);
   color: #0066CC;
-  border-color: #0071E3;
+  border-color: rgba(0, 113, 227, 0.26);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.08);
 }
 
 .secondaryBtn:hover {
@@ -121,9 +127,9 @@
 }
 
 :global([data-theme="light"]) .formContainer {
-  background: #FFFFFF;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.9) 100%);
+  border-color: rgba(0, 113, 227, 0.14);
+  box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(0, 113, 227, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .form {
@@ -196,9 +202,10 @@
 }
 
 :global([data-theme="light"]) .submitBtn {
-  background: #0071E3;
+  background: linear-gradient(135deg, #007AFF 0%, #005ECB 100%);
   color: #FFFFFF;
   border: 1px solid #0071E3;
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.25);
 }
 
 .submitBtn:hover:not(:disabled) {

@@ -124,6 +124,16 @@
   -webkit-user-drag: none;
 }
 
+:global([data-theme="light"]) .moonBody {
+  box-shadow:
+    0 0 28px 6px rgba(0, 113, 227, 0.22),
+    0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="light"]) .moonImage {
+  filter: brightness(1.32) contrast(0.95) saturate(0.85);
+}
+
 /* Delicate 3D limb lighting around the lunar sphere */
 .moonLimbGlow {
   position: absolute;
@@ -440,6 +450,63 @@
 
 .statusDotOff {
   background: #64748b;
+  box-shadow: none;
+}
+
+/* Light Mode Frosted Crystal Sky Switch & Music Pill */
+:global([data-theme="light"]) .switchFloatCard {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 113, 227, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.14), 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+:global([data-theme="light"]) .switchFloatCard:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 113, 227, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 113, 227, 0.2);
+}
+
+:global([data-theme="light"]) .switchLabel {
+  color: #424245;
+}
+
+:global([data-theme="light"]) .switchLabelActive {
+  color: #0066CC;
+  text-shadow: none;
+}
+
+:global([data-theme="light"]) .musicDivider {
+  background: rgba(0, 113, 227, 0.18);
+}
+
+:global([data-theme="light"]) .musicButton {
+  background: rgba(0, 113, 227, 0.09);
+  border-color: rgba(0, 113, 227, 0.24);
+  color: #005ECB;
+}
+
+:global([data-theme="light"]) .musicButton:hover {
+  background: #0071E3;
+  border-color: #0071E3;
+  color: #FFFFFF;
+}
+
+:global([data-theme="light"]) .musicButtonPlaying {
+  background: rgba(0, 113, 227, 0.16);
+  border-color: #0071E3;
+  color: #0066CC;
+}
+
+:global([data-theme="light"]) .musicNoteIcon {
+  color: #0071E3;
+}
+
+:global([data-theme="light"]) .musicButton:hover .musicNoteIcon {
+  color: #FFFFFF;
+}
+
+:global([data-theme="light"]) .eqBar {
+  background: #0071E3;
   box-shadow: none;
 }
 

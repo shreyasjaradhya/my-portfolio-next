@@ -93,23 +93,23 @@ export default function ASMRStaticBackground() {
       } else {
         // Light Mode
         if (isAccent) {
-          // Apple Blue (#0071E3)
+          // Apple Sapphire & Indigo accent diamond shards (#007AFF)
           r = 0;
-          g = 113;
-          b = 227;
-          alpha = Math.random() * 0.28 + 0.1;
+          g = 122;
+          b = 255;
+          alpha = Math.random() * 0.36 + 0.16;
         } else if (isGlass) {
-          // Space-gray shards (#86868B)
-          r = 120 + Math.random() * 30;
-          g = 120 + Math.random() * 30;
-          b = 128 + Math.random() * 30;
-          alpha = Math.random() * 0.22 + 0.08;
+          // Cool Iris-Indigo glass shards (#5856D6 tone)
+          r = 88 + Math.random() * 40;
+          g = 96 + Math.random() * 50;
+          b = 214 + Math.random() * 30;
+          alpha = Math.random() * 0.28 + 0.12;
         } else {
-          // Muted silver dust on white
-          r = 160 + Math.random() * 30;
-          g = 160 + Math.random() * 30;
-          b = 166 + Math.random() * 30;
-          alpha = Math.random() * 0.18 + 0.05;
+          // Soft Sky-Slate ambient dust (#6488B8 tone)
+          r = 110 + Math.random() * 40;
+          g = 140 + Math.random() * 40;
+          b = 185 + Math.random() * 40;
+          alpha = Math.random() * 0.22 + 0.08;
         }
       }
 

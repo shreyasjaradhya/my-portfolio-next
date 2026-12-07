@@ -7,7 +7,7 @@
 }
 
 :global([data-theme="light"]) .projectsSection {
-  background: #F5F5F7;
+  background: linear-gradient(180deg, rgba(242, 246, 255, 0.72) 0%, rgba(246, 244, 255, 0.76) 100%);
 }
 
 .container {
@@ -108,9 +108,9 @@
 }
 
 :root[data-theme='light'] .card {
-  background: #FFFFFF;
-  border-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 246, 255, 0.9) 100%);
+  border-color: rgba(0, 113, 227, 0.14);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(0, 113, 227, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .card:hover {
@@ -120,8 +120,8 @@
 }
 
 :root[data-theme='light'] .card:hover {
-  border-color: rgba(0, 113, 227, 0.35);
-  box-shadow: 0 15px 35px rgba(0, 113, 227, 0.1);
+  border-color: rgba(0, 113, 227, 0.42);
+  box-shadow: 0 20px 44px -10px rgba(0, 113, 227, 0.18), 0 6px 16px rgba(88, 86, 214, 0.08);
 }
 
 /* 4. Image Banner with Overlay */
@@ -267,9 +267,9 @@
 }
 
 :root[data-theme='light'] .tag {
-  background: #E8E8ED;
-  color: #1D1D1F;
-  border-color: rgba(0, 0, 0, 0.05);
+  background: rgba(0, 113, 227, 0.08);
+  color: #0055B8;
+  border-color: rgba(0, 113, 227, 0.18);
 }
 
 /* 7. Card Footer */
@@ -401,10 +401,10 @@
 }
 
 :root[data-theme='light'] .viewMoreBtn {
-  background: #FFFFFF;
-  color: #1D1D1F;
-  border-color: rgba(0, 0, 0, 0.15);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0066CC;
+  border-color: rgba(0, 113, 227, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.08);
 }
 
 .viewMoreBtn:hover {
@@ -415,8 +415,9 @@
 }
 
 :root[data-theme='light'] .viewMoreBtn:hover {
-  border-color: #0f172a;
-  background: #f1f5f9;
+  border-color: #0071E3;
+  background: #0071E3;
+  color: #FFFFFF;
 }
 
 .chevronIndicator {

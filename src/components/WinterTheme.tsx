@@ -38,37 +38,115 @@ export default function WinterTheme() {
   const isPausedRef = useRef<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const manuallyPausedRef = useRef<boolean>(false);
 
-  // Set default audio volume on mount
+  // Sync manual pause preference for the current tab session and initialize volume
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("winter_music_manually_paused") === "true") {
+        manuallyPausedRef.current = true;
+      }
+    } catch {}
     if (audioRef.current) {
       audioRef.current.volume = 0.65;
     }
   }, []);
 
-  // When winter mode is turned OFF (enabled === false), IMMEDIATELY pause and silence music
-  useEffect(() => {
-    if (!enabled && audioRef.current) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    }
-  }, [enabled]);
+  // Helper to start playback unless the user explicitly turned it off
+  const tryPlayWinterMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || manuallyPausedRef.current) return Promise.resolve(false);
 
-  // Handle play / pause toggle (only callable in winter mode)
+    audio.volume = 0.65;
+    return audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        return true;
+      })
+      .catch(() => false);
+  }, []);
+
+  // Automatically play in Winter mode, falling back cleanly to the first user interaction
+  // if the browser's autoplay policy blocks unmuted playback on initial load.
+  useEffect(() => {
+    if (!enabled) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
+      return;
+    }
+
+    if (manuallyPausedRef.current) return;
+
+    let cancelled = false;
+    let listenersAttached = false;
+
+    const removeUnlockListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener("pointerdown", handleFirstInteraction, true);
+      window.removeEventListener("keydown", handleFirstInteraction, true);
+      window.removeEventListener("touchstart", handleFirstInteraction, true);
+    };
+
+    const handleFirstInteraction = (e: Event) => {
+      if (cancelled || manuallyPausedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      const target = e.target as Element | null;
+      // Let direct clicks on the music button or sky switch card handle playback cleanly
+      if (target?.closest?.('[data-winter-music-btn="true"], [data-winter-switch-card="true"]')) {
+        removeUnlockListeners();
+        return;
+      }
+      void tryPlayWinterMusic().then((started) => {
+        if (started) removeUnlockListeners();
+      });
+    };
+
+    void tryPlayWinterMusic().then((started) => {
+      if (cancelled || started || manuallyPausedRef.current) return;
+      listenersAttached = true;
+      window.addEventListener("pointerdown", handleFirstInteraction, { capture: true, passive: true });
+      window.addEventListener("keydown", handleFirstInteraction, { capture: true, passive: true });
+      window.addEventListener("touchstart", handleFirstInteraction, { capture: true, passive: true });
+    });
+
+    return () => {
+      cancelled = true;
+      removeUnlockListeners();
+    };
+  }, [enabled, tryPlayWinterMusic]);
+
+  // Handle manual play / pause toggle (only callable in Winter Mode)
   const toggleMusic = () => {
     if (!enabled) return;
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlaying) {
+    if (isPlaying || !audio.paused) {
+      manuallyPausedRef.current = true;
+      try {
+        sessionStorage.setItem("winter_music_manually_paused", "true");
+      } catch {}
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio.play().then(() => {
-        setIsPlaying(true);
-      }).catch((err) => {
-        console.warn("Audio playback error:", err);
-      });
+      manuallyPausedRef.current = false;
+      try {
+        sessionStorage.removeItem("winter_music_manually_paused");
+      } catch {}
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch((err) => {
+          console.warn("Audio playback error:", err);
+        });
     }
   };
 
@@ -109,9 +187,23 @@ export default function WinterTheme() {
     setEnabled(next);
     localStorage.setItem("winter_theme_active", String(next));
     if (next) {
+      manuallyPausedRef.current = false;
+      try {
+        sessionStorage.removeItem("winter_music_manually_paused");
+      } catch {}
       document.documentElement.setAttribute("data-winter", "true");
+      // Trigger synchronously inside the user gesture so browser autoplay never blocks it
+      void tryPlayWinterMusic();
     } else {
+      manuallyPausedRef.current = false;
+      try {
+        sessionStorage.removeItem("winter_music_manually_paused");
+      } catch {}
       document.documentElement.removeAttribute("data-winter");
+      if (audioRef.current) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
     }
     window.dispatchEvent(
       new CustomEvent("winter-theme-change", { detail: { enabled: next } })
@@ -615,7 +707,7 @@ export default function WinterTheme() {
 
       {/* Floating Animated Sky Toggle Switch at bottom-left */}
       {mounted && (
-        <div className={styles.switchFloatCard}>
+        <div className={styles.switchFloatCard} data-winter-switch-card="true">
           <Switch
             checked={enabled}
             onChange={handleToggle}
@@ -632,10 +724,11 @@ export default function WinterTheme() {
               <div className={styles.musicDivider} aria-hidden="true" />
               <button
                 type="button"
+                data-winter-music-btn="true"
                 className={`${styles.musicButton} ${isPlaying ? styles.musicButtonPlaying : ""}`}
                 onClick={toggleMusic}
-                aria-label={isPlaying ? "Pause Sia - Snowman" : "Play Sia - Snowman"}
-                title={isPlaying ? "Pause Sia - Snowman" : "Play Sia - Snowman (Winter Soundtrack)"}
+                aria-label={isPlaying ? "Turn off Snowman music" : "Play Sia - Snowman"}
+                title={isPlaying ? "Click to turn off music" : "Play Sia - Snowman (Winter Soundtrack)"}
               >
                 {isPlaying ? (
                   <span className={styles.equalizer} aria-hidden="true">

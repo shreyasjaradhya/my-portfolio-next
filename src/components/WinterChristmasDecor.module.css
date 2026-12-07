@@ -21,6 +21,13 @@
   opacity: 0;
 }
 
+:global([data-theme="light"]) .treeImage,
+:global([data-theme="light"]) .giftsImage,
+:global([data-theme="light"]) .santaSleighFlight {
+  opacity: 0.84;
+  filter: contrast(1.16) saturate(1.38) brightness(0.95);
+}
+
 /* -------------------------------------------------------------
    1. REALISTIC SANTA CLAUS & REINDEER SLEIGH (UPPER SKY CORRIDOR)
    ------------------------------------------------------------- */

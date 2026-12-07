@@ -68,6 +68,31 @@
   transform: translateY(0) scale(0.96);
 }
 
+:global([data-theme="light"]) .floatingTrigger {
+  background: linear-gradient(135deg, #FFFFFF 0%, #EDF4FF 55%, #DCEBFF 100%);
+  color: #0066CC;
+  border: 1px solid rgba(0, 113, 227, 0.28);
+  box-shadow: 0 10px 26px rgba(0, 113, 227, 0.2), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 1px #FFFFFF;
+}
+
+:global([data-theme="light"]) .floatingTrigger:hover {
+  background: linear-gradient(135deg, #007AFF 0%, #005ECB 100%);
+  color: #FFFFFF;
+  border-color: #0071E3;
+  box-shadow: 0 14px 32px rgba(0, 113, 227, 0.34);
+}
+
+:global([data-theme="light"]) .triggerIcon {
+  filter: none;
+}
+
+:global([data-theme="light"]) .floatingTooltip {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1D1D1F;
+  border-color: rgba(0, 113, 227, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.14);
+}
+
 .triggerIcon {
   position: relative;
   z-index: 2;

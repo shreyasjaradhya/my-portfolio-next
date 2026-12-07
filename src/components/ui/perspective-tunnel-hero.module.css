@@ -59,7 +59,8 @@
 }
 
 :global([data-theme="light"]) .ambientGlow {
-  background: radial-gradient(circle at center, rgba(0, 113, 227, 0.06) 0%, transparent 70%);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 122, 255, 0.14) 0%, rgba(175, 82, 222, 0.09) 35%, rgba(90, 200, 250, 0.08) 58%, transparent 75%);
 }
 
 /* Concentric Depth Tunnel Rings */
@@ -74,7 +75,8 @@
 }
 
 :global([data-theme="light"]) .innerRing {
-  border-color: rgba(0, 113, 227, 0.16);
+  border-color: rgba(0, 113, 227, 0.24);
+  box-shadow: 0 0 65px rgba(0, 113, 227, 0.12), inset 0 0 42px rgba(175, 82, 222, 0.07);
 }
 
 .outerRing {
@@ -114,6 +116,14 @@
   pointer-events: auto;
 }
 
+:global([data-theme="light"]) .eyebrow {
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  padding: 0.36rem 1rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+}
+
 .eyebrowDot {
   width: 6px;
   height: 6px;
@@ -149,7 +159,7 @@
 }
 
 :global([data-theme="light"]) .mainHeading {
-  background: linear-gradient(180deg, #1D1D1F 0%, #424245 100%);
+  background: linear-gradient(135deg, #1D1D1F 0%, #00449E 58%, #0071E3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -228,10 +238,10 @@
 }
 
 :global([data-theme="light"]) .primaryBtn {
-  background: #0071E3;
+  background: linear-gradient(135deg, #007AFF 0%, #005ECB 100%);
   color: #FFFFFF;
   border: 1px solid #0071E3;
-  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.28);
 }
 
 .primaryBtn:hover {
@@ -243,10 +253,10 @@
 }
 
 :global([data-theme="light"]) .primaryBtn:hover {
-  background: #0077ED;
+  background: linear-gradient(135deg, #0084FF 0%, #0066D6 100%);
   color: #FFFFFF;
   border-color: #0077ED;
-  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.3);
+  box-shadow: 0 12px 28px rgba(0, 113, 227, 0.36);
 }
 
 .secondaryBtn {
@@ -259,9 +269,10 @@
 }
 
 :global([data-theme="light"]) .secondaryBtn {
-  background: transparent;
-  color: #0066CC;
-  border-color: #0071E3;
+  background: rgba(255, 255, 255, 0.8);
+  color: #005ECB;
+  border-color: rgba(0, 113, 227, 0.26);
+  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.08);
 }
 
 .secondaryBtn:hover {
@@ -276,6 +287,7 @@
   background: #0071E3;
   border-color: #0071E3;
   color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(0, 113, 227, 0.26);
 }
 
 /* Floating 3D Cards Tunnel Layer */

@@ -30,27 +30,27 @@
 }
 
 :root[data-theme='light'] {
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F5F5F7;
-  --bg-surface: #F5F5F7;
-  --bg-slate: #E8E8ED;
+  --bg-primary: #FBFBFD;
+  --bg-secondary: #F2F6FF;
+  --bg-surface: #FFFFFF;
+  --bg-slate: #E5EEFF;
   --bg-nav: rgba(255, 255, 255, 0.78);
-  --bg-glass: rgba(245, 245, 247, 0.85);
-  --bg-glass-hover: rgba(232, 232, 237, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-hover: rgba(235, 243, 255, 0.92);
   
   --text-primary: #1D1D1F;
-  --text-secondary: #6E6E73;
+  --text-secondary: #424245;
   --text-accent: #0066CC;
   --text-accent-dark: #0071E3;
   --accent-crimson: #0071E3;
-  --accent-burgundy: #E8E8ED;
-  --accent-slate: #D2D2D7;
+  --accent-burgundy: #E5EEFF;
+  --accent-slate: #D2D8E6;
   
-  --border-light: rgba(0, 0, 0, 0.08);
+  --border-light: rgba(0, 113, 227, 0.13);
   --border-glow: rgba(0, 113, 227, 0.42);
   
-  --glow-shadow: 0 8px 28px rgba(0, 113, 227, 0.14);
-  --nav-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --glow-shadow: 0 12px 30px rgba(0, 113, 227, 0.16), 0 4px 12px rgba(88, 86, 214, 0.08);
+  --nav-shadow: 0 4px 16px rgba(0, 113, 227, 0.06);
 }
 
 html {
@@ -91,7 +91,12 @@ body {
 }
 
 :root[data-theme='light'] body {
-  background: #FFFFFF;
+  background:
+    radial-gradient(920px 540px at 14% 6%, rgba(0, 122, 255, 0.14) 0%, transparent 62%),
+    radial-gradient(880px 520px at 86% 12%, rgba(175, 82, 222, 0.12) 0%, transparent 60%),
+    radial-gradient(760px 480px at 50% 42%, rgba(90, 200, 250, 0.12) 0%, transparent 65%),
+    radial-gradient(900px 520px at 82% 84%, rgba(255, 100, 130, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #FBFBFD 0%, #F2F6FF 48%, #F6F4FF 100%);
   background-color: var(--bg-primary);
 }
 

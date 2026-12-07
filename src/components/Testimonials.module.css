@@ -47,6 +47,12 @@
   -webkit-text-fill-color: transparent;
 }
 
+:global([data-theme="light"]) .titleAccent {
+  background: linear-gradient(135deg, #007AFF 0%, #5856D6 55%, #AF52DE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Empty State */
 .emptyContainer {
   background: var(--bg-glass);
@@ -218,6 +224,13 @@
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+}
+
+:global([data-theme="light"]) .arrowButton {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 113, 227, 0.22);
+  color: #0066CC;
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.1);
 }
 
 @media (min-width: 768px) {

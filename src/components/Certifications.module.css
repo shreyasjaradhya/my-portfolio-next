@@ -6,7 +6,7 @@
 }
 
 :global([data-theme="light"]) .section {
-  background: #F5F5F7;
+  background: linear-gradient(180deg, rgba(242, 246, 255, 0.72) 0%, rgba(246, 244, 255, 0.76) 100%);
 }
 
 .container {
@@ -288,14 +288,14 @@
 
 /* Light Mode Overrides */
 :global([data-theme="light"]) .card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 246, 255, 0.9) 100%);
+  border: 1px solid rgba(0, 113, 227, 0.14);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(0, 113, 227, 0.06);
 }
 
 :global([data-theme="light"]) .card:hover {
-  border-color: rgba(0, 113, 227, 0.42);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 0 20px rgba(0, 113, 227, 0.12);
+  border-color: rgba(0, 113, 227, 0.45);
+  box-shadow: 0 20px 44px -10px rgba(0, 113, 227, 0.18), 0 6px 16px rgba(88, 86, 214, 0.08);
 }
 
 :global([data-theme="light"]) .title {
@@ -315,13 +315,13 @@
 }
 
 :global([data-theme="light"]) .tag {
-  background: #f3f4f6;
-  color: #374151;
-  border-color: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 113, 227, 0.08);
+  color: #0055B8;
+  border-color: rgba(0, 113, 227, 0.18);
 }
 
 :global([data-theme="light"]) .tag:hover {
-  background: #e5e7eb;
+  background: rgba(0, 113, 227, 0.16);
 }
 
 :global([data-theme="light"]) .actions {
@@ -337,13 +337,15 @@
 }
 
 :global([data-theme="light"]) .certBtn {
-  border-color: rgba(0, 0, 0, 0.35);
-  color: #111827;
+  border-color: #0071E3;
+  color: #0066CC;
+  background: rgba(0, 113, 227, 0.06);
 }
 
 :global([data-theme="light"]) .certBtn:hover {
-  border-color: #111827;
-  background: rgba(0, 0, 0, 0.06);
+  border-color: #0071E3;
+  background: #0071E3;
+  color: #FFFFFF;
 }
 
 :global([data-theme="light"]) .viewMoreBtn {
