@@ -7,6 +7,15 @@ import styles from "./Contact.module.css";
 import type { Profile } from "@/lib/supabase/types";
 import { supabase } from "@/lib/supabase/client";
 import { getSocialLinks } from "@/lib/social";
+import {
+  APPLE_EASE,
+  APPLE_VIEWPORT,
+  APPLE_HEADER_INITIAL,
+  APPLE_HEADER_ANIMATE,
+  APPLE_HEADER_TRANSITION,
+  APPLE_CARD_INITIAL,
+  APPLE_CARD_ANIMATE,
+} from "@/lib/apple-motion";
 
 export default function Contact({ profile }: { profile: Profile | null }) {
   const { githubUrl, linkedinUrl, email } = getSocialLinks(profile);
@@ -94,19 +103,26 @@ export default function Contact({ profile }: { profile: Profile | null }) {
 
   return (
     <section id="contact" className={styles.contactSection}>
-      <motion.div 
-        className={styles.container}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8 }}
-      >
-        <h2 className={styles.heading}>Let's build something.</h2>
-        <p className={styles.text}>
-          Interested in hardware, VLSI, FPGA or intelligent embedded systems? Let's connect.
-        </p>
+      <div className={styles.container}>
+        <motion.div
+          initial={APPLE_HEADER_INITIAL}
+          whileInView={APPLE_HEADER_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={APPLE_HEADER_TRANSITION}
+        >
+          <h2 className={styles.heading}>Let's build something.</h2>
+          <p className={styles.text}>
+            Interested in hardware, VLSI, FPGA or intelligent embedded systems? Let's connect.
+          </p>
+        </motion.div>
         
-        <div className={styles.buttonGroup}>
+        <motion.div
+          className={styles.buttonGroup}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={APPLE_VIEWPORT}
+          transition={{ duration: 0.72, delay: 0.1, ease: APPLE_EASE }}
+        >
           <a href={`mailto:${email}`} className={styles.primaryBtn}>
             Direct Email
           </a>
@@ -126,9 +142,15 @@ export default function Contact({ profile }: { profile: Profile | null }) {
           >
             LinkedIn ↗
           </a>
-        </div>
+        </motion.div>
 
-        <div className={styles.formContainer}>
+        <motion.div
+          className={styles.formContainer}
+          initial={APPLE_CARD_INITIAL}
+          whileInView={APPLE_CARD_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={{ duration: 0.8, delay: 0.16, ease: APPLE_EASE }}
+        >
           {status === "success" && (
             <div className={styles.successMsg}>
               Message sent successfully. Thank you for reaching out!
@@ -222,8 +244,8 @@ export default function Contact({ profile }: { profile: Profile | null }) {
               {status === "submitting" ? "Sending..." : "Send Message"}
             </button>
           </form>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

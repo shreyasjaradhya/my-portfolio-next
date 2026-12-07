@@ -59,9 +59,9 @@
 }
 
 .categoryBadge {
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(41, 151, 255, 0.14);
   color: var(--text-accent);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(41, 151, 255, 0.35);
 }
 
 .docTypeBadge {
@@ -171,9 +171,9 @@
 }
 
 .primaryActionBtn {
-  background: var(--text-accent);
-  color: #050505;
-  border: 1px solid var(--text-accent);
+  background: #0071E3;
+  color: #FFFFFF;
+  border: 1px solid #0071E3;
 }
 
 .primaryActionBtn:hover {
@@ -221,9 +221,9 @@
 }
 
 .tabBtnActive {
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(41, 151, 255, 0.16);
   color: var(--text-accent);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(41, 151, 255, 0.35);
 }
 
 /* Main Content Stack */
@@ -368,8 +368,8 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #050505;
-  background: var(--text-accent);
+  color: #FFFFFF;
+  background: #0071E3;
   border-radius: 8px;
   padding: 0.25rem 0.55rem;
   flex-shrink: 0;
@@ -505,9 +505,9 @@
   font-size: 0.7rem;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(41, 151, 255, 0.12);
   color: var(--text-accent);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(41, 151, 255, 0.28);
 }
 
 .observationsBox {

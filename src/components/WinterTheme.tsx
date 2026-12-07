@@ -433,8 +433,8 @@ export default function WinterTheme() {
           // Distant soft atmospheric flake (gently glowing ice bead)
           const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, flake.size);
           grad.addColorStop(0, `rgba(255, 255, 255, ${flake.alpha})`);
-          grad.addColorStop(0.55, `rgba(224, 242, 254, ${flake.alpha * 0.6})`);
-          grad.addColorStop(1, "rgba(186, 230, 253, 0)");
+          grad.addColorStop(0.55, `rgba(235, 244, 255, ${flake.alpha * 0.6})`);
+          grad.addColorStop(1, "rgba(41, 151, 255, 0)");
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(0, 0, flake.size, 0, Math.PI * 2);
@@ -553,31 +553,31 @@ export default function WinterTheme() {
             >
               <defs>
                 <linearGradient id="snowDeepGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.22" />
-                  <stop offset="50%" stopColor="#0284c7" stopOpacity="0.12" />
-                  <stop offset="100%" stopColor="#0369a1" stopOpacity="0.04" />
+                  <stop offset="0%" stopColor="#2997FF" stopOpacity="0.2" />
+                  <stop offset="50%" stopColor="#0071E3" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.04" />
                 </linearGradient>
 
                 <linearGradient id="snowMidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.5" />
-                  <stop offset="35%" stopColor="#bae6fd" stopOpacity="0.35" />
-                  <stop offset="80%" stopColor="#38bdf8" stopOpacity="0.16" />
-                  <stop offset="100%" stopColor="#0284c7" stopOpacity="0.06" />
+                  <stop offset="0%" stopColor="#F5F5F7" stopOpacity="0.48" />
+                  <stop offset="35%" stopColor="#D2E6FF" stopOpacity="0.32" />
+                  <stop offset="80%" stopColor="#2997FF" stopOpacity="0.14" />
+                  <stop offset="100%" stopColor="#0071E3" stopOpacity="0.05" />
                 </linearGradient>
 
                 <linearGradient id="snowForeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-                  <stop offset="20%" stopColor="#f0f9ff" stopOpacity="0.78" />
-                  <stop offset="55%" stopColor="#bae6fd" stopOpacity="0.42" />
-                  <stop offset="100%" stopColor="#0284c7" stopOpacity="0.12" />
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
+                  <stop offset="20%" stopColor="#F5F5F7" stopOpacity="0.78" />
+                  <stop offset="55%" stopColor="#D2E6FF" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.14" />
                 </linearGradient>
 
                 <linearGradient id="crestGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
-                  <stop offset="25%" stopColor="#bae6fd" stopOpacity="0.65" />
-                  <stop offset="50%" stopColor="#ffffff" stopOpacity="0.92" />
-                  <stop offset="75%" stopColor="#bae6fd" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0.88" />
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
+                  <stop offset="25%" stopColor="#D2E6FF" stopOpacity="0.62" />
+                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.92" />
+                  <stop offset="75%" stopColor="#2997FF" stopOpacity="0.52" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.88" />
                 </linearGradient>
               </defs>
 

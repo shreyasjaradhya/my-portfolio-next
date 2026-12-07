@@ -4,6 +4,16 @@ import { motion } from "framer-motion";
 import styles from "./Skills.module.css";
 import type { Skill } from "@/lib/supabase/types";
 import {
+  APPLE_EASE,
+  APPLE_VIEWPORT,
+  APPLE_HEADER_INITIAL,
+  APPLE_HEADER_ANIMATE,
+  APPLE_HEADER_TRANSITION,
+  APPLE_CARD_INITIAL,
+  APPLE_CARD_ANIMATE,
+  appleCardTransition,
+} from "@/lib/apple-motion";
+import {
   PythonLogo,
   CLogo,
   JavaLogo,
@@ -106,10 +116,10 @@ export default function Skills({ skills }: { skills?: Skill[] }) {
       <div className={styles.container}>
         <motion.div
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          initial={APPLE_HEADER_INITIAL}
+          whileInView={APPLE_HEADER_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={APPLE_HEADER_TRANSITION}
         >
           <div className={styles.subtitle}>// Technical Expertise</div>
           <h2 className={styles.heading}>Technical Skills.</h2>
@@ -120,11 +130,11 @@ export default function Skills({ skills }: { skills?: Skill[] }) {
             <motion.div
               key={category}
               className={styles.card}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: 0.1 * idx }}
-              whileHover={{ y: -5 }}
+              initial={APPLE_CARD_INITIAL}
+              whileInView={APPLE_CARD_ANIMATE}
+              viewport={APPLE_VIEWPORT}
+              transition={appleCardTransition(idx)}
+              whileHover={{ y: -5, scale: 1.012, transition: { duration: 0.35, ease: APPLE_EASE } }}
             >
               <div className={styles.cardTitle}>
                 <span>{category}</span>
@@ -133,10 +143,18 @@ export default function Skills({ skills }: { skills?: Skill[] }) {
                 </span>
               </div>
               <ul className={styles.list}>
-                {groupedSkills[category].map((skill) => {
+                {groupedSkills[category].map((skill, sIdx) => {
                   const Logo = getSkillLogo(skill.name);
                   return (
-                    <li key={skill.id} className={styles.listItem}>
+                    <motion.li
+                      key={skill.id}
+                      className={styles.listItem}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={APPLE_VIEWPORT}
+                      transition={{ duration: 0.45, delay: Math.min(idx * 0.08 + sIdx * 0.04, 0.45), ease: APPLE_EASE }}
+                      whileHover={{ x: 4, transition: { duration: 0.25, ease: APPLE_EASE } }}
+                    >
                       {Logo ? (
                         <span className={styles.iconWrap}>
                           <Logo size={18} />
@@ -145,7 +163,7 @@ export default function Skills({ skills }: { skills?: Skill[] }) {
                         <span className={styles.bullet} />
                       )}
                       <span>{skill.name}</span>
-                    </li>
+                    </motion.li>
                   );
                 })}
               </ul>

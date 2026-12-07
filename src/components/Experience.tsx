@@ -5,6 +5,16 @@ import { useState } from "react";
 import * as motion from "framer-motion/client";
 import styles from "./Experience.module.css";
 import type { Experience } from "@/lib/supabase/types";
+import {
+  APPLE_EASE,
+  APPLE_VIEWPORT,
+  APPLE_HEADER_INITIAL,
+  APPLE_HEADER_ANIMATE,
+  APPLE_HEADER_TRANSITION,
+  APPLE_CARD_INITIAL,
+  APPLE_CARD_ANIMATE,
+  appleCardTransition,
+} from "@/lib/apple-motion";
 
 export default function ExperienceSection({ experiences }: { experiences: Experience[] }) {
   const [showAll, setShowAll] = useState(false);
@@ -20,10 +30,10 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
         {/* Section Heading: Centered */}
         <motion.div 
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          initial={APPLE_HEADER_INITIAL}
+          whileInView={APPLE_HEADER_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={APPLE_HEADER_TRANSITION}
         >
           <p className={styles.subtitle}>My Professional Journey</p>
           <h2 className={styles.heading}>Experiences</h2>
@@ -39,11 +49,11 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
               <motion.div 
                 key={exp.id}
                 className={styles.card}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: 0.1 * (idx % 2) }}
-                whileHover={{ y: -6 }}
+                initial={APPLE_CARD_INITIAL}
+                whileInView={APPLE_CARD_ANIMATE}
+                viewport={APPLE_VIEWPORT}
+                transition={appleCardTransition(idx % 2)}
+                whileHover={{ y: -6, scale: 1.012, transition: { duration: 0.35, ease: APPLE_EASE } }}
               >
                 {/* Top Image Banner */}
                 <div className={styles.imageWrapper}>

@@ -34,12 +34,12 @@
   transform: translate(-50%, -50%);
   width: 650px;
   height: 650px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(41, 151, 255, 0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 
 :global([data-theme="light"]) .glow {
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 113, 227, 0.06) 0%, transparent 70%);
 }
 
 /* Main Hero Container */
@@ -99,13 +99,13 @@
   letter-spacing: -0.03em;
   margin-bottom: 1.75rem;
   color: var(--text-primary);
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
 :global([data-theme="light"]) .mainHeading {
-  background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
+  background: linear-gradient(180deg, #1D1D1F 0%, #424245 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -143,40 +143,42 @@
 }
 
 .primaryBtn {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  border: 1px solid var(--text-primary);
+  background: #0071E3;
+  color: #FFFFFF;
+  border: 1px solid #0071E3;
+  border-radius: 9999px;
 }
 
 .primaryBtn:hover {
-  background: transparent;
-  color: var(--text-primary);
-  border-color: var(--text-accent);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+  background: #0077ED;
+  color: #FFFFFF;
+  border-color: #0077ED;
+  box-shadow: 0 6px 24px rgba(0, 113, 227, 0.35);
   transform: translateY(-1px);
 }
 
 :global([data-theme="light"]) .primaryBtn:hover {
-  box-shadow: 0 0 20px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.25);
 }
 
 .secondaryBtn {
   background: var(--bg-glass);
   color: var(--text-primary);
   border: 1px solid var(--border-light);
+  border-radius: 9999px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .secondaryBtn:hover {
   background: var(--bg-glass-hover);
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: var(--text-accent);
   color: var(--text-accent);
   transform: translateY(-1px);
 }
 
 :global([data-theme="light"]) .secondaryBtn:hover {
-  border-color: rgba(2, 132, 199, 0.4);
+  border-color: #0071E3;
 }
 
 .tertiaryBtn {

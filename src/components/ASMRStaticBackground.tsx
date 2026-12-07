@@ -72,46 +72,44 @@ export default function ASMRStaticBackground() {
 
       if (isDark) {
         if (isAccent) {
-          // Soft cyan / ECE electric blue (#38bdf8)
-          r = 56;
-          g = 189;
-          b = 248;
-          alpha = Math.random() * 0.45 + 0.15;
+          // Apple Blue highlight particles (#2997FF)
+          r = 41;
+          g = 151;
+          b = 255;
+          alpha = Math.random() * 0.42 + 0.14;
         } else if (isGlass) {
-          // Cool glass shards (silver / ice white)
-          r = 225 + Math.random() * 30;
-          g = 235 + Math.random() * 20;
-          b = 250 + Math.random() * 5;
-          alpha = Math.random() * 0.4 + 0.12;
+          // Anodized titanium-silver glass shards (#F5F5F7)
+          r = 230 + Math.random() * 25;
+          g = 232 + Math.random() * 23;
+          b = 238 + Math.random() * 17;
+          alpha = Math.random() * 0.35 + 0.1;
         } else {
-          // Charcoal / graphite dust
-          const base = 70 + Math.random() * 25;
-          r = base;
-          g = base;
-          b = base + 5;
-          alpha = Math.random() * 0.35 + 0.08;
+          // Subtle space-gray dust (#86868B)
+          r = 95 + Math.random() * 35;
+          g = 95 + Math.random() * 35;
+          b = 100 + Math.random() * 35;
+          alpha = Math.random() * 0.28 + 0.08;
         }
       } else {
         // Light Mode
         if (isAccent) {
-          // Deep accent blue (#0284c7)
-          r = 2;
-          g = 132;
-          b = 199;
-          alpha = Math.random() * 0.35 + 0.12;
+          // Apple Blue (#0071E3)
+          r = 0;
+          g = 113;
+          b = 227;
+          alpha = Math.random() * 0.28 + 0.1;
         } else if (isGlass) {
-          // Pale slate / glass shards
-          r = 90 + Math.random() * 30;
+          // Space-gray shards (#86868B)
+          r = 120 + Math.random() * 30;
           g = 120 + Math.random() * 30;
-          b = 160 + Math.random() * 30;
-          alpha = Math.random() * 0.3 + 0.1;
+          b = 128 + Math.random() * 30;
+          alpha = Math.random() * 0.22 + 0.08;
         } else {
-          // Muted charcoal dust on light
-          const base = 120 + Math.random() * 35;
-          r = base;
-          g = base;
-          b = base + 8;
-          alpha = Math.random() * 0.25 + 0.06;
+          // Muted silver dust on white
+          r = 160 + Math.random() * 30;
+          g = 160 + Math.random() * 30;
+          b = 166 + Math.random() * 30;
+          alpha = Math.random() * 0.18 + 0.05;
         }
       }
 
@@ -213,11 +211,12 @@ export default function ASMRStaticBackground() {
       const my = mouseRef.current.y;
       const particles = particlesRef.current;
 
-      // Soft kinetic motion blur trail
-      ctx.fillStyle = isDark
-        ? "rgba(5, 5, 5, 0.18)"
-        : "rgba(248, 250, 252, 0.20)";
+      // Keep canvas transparent so the twilight-crimson backdrop shows cleanly
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
       ctx.fillRect(0, 0, w, h);
+      ctx.restore();
 
       const magRadSq = MAGNETIC_RADIUS * MAGNETIC_RADIUS;
 
@@ -282,10 +281,10 @@ export default function ASMRStaticBackground() {
           const glowAlpha = p.frictionGlow * 0.6;
           ctx.shadowBlur = 8 * p.frictionGlow;
           ctx.shadowColor = p.isAccent
-            ? `rgba(56, 189, 248, ${glowAlpha})`
+            ? `rgba(41, 151, 255, ${glowAlpha})`
             : isDark
-            ? `rgba(180, 220, 255, ${glowAlpha})`
-            : `rgba(2, 132, 199, ${glowAlpha})`;
+            ? `rgba(245, 245, 247, ${glowAlpha * 0.75})`
+            : `rgba(0, 113, 227, ${glowAlpha})`;
         }
 
         // Geometric diamond shard

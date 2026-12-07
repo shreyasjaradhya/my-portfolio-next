@@ -382,6 +382,12 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .santaSkyTrack {
+    top: 122px;
+  }
+}
+
 @media (max-width: 768px) {
   .santaSkyTrack {
     top: 120px;

@@ -47,13 +47,13 @@ function generateAvatarDataUri(name: string): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
     <defs>
       <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#090d16"/>
-        <stop offset="50%" stop-color="#111827"/>
-        <stop offset="100%" stop-color="#1e293b"/>
+        <stop offset="0%" stop-color="#000000"/>
+        <stop offset="50%" stop-color="#1D1D1F"/>
+        <stop offset="100%" stop-color="#2C2C2E"/>
       </linearGradient>
       <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#38bdf8"/>
-        <stop offset="100%" stop-color="#818cf8"/>
+        <stop offset="0%" stop-color="#2997FF"/>
+        <stop offset="100%" stop-color="#0071E3"/>
       </linearGradient>
     </defs>
     <rect width="600" height="600" rx="40" fill="url(#bg)"/>
@@ -198,8 +198,8 @@ export default function Testimonials({
           opacity: 1,
           pointerEvents: "auto",
           transform: "translateX(0px) translateY(0px) scale(1) rotateY(0deg)",
-          boxShadow: "0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(56, 189, 248, 0.15)",
-          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+          boxShadow: "0 20px 45px rgba(0, 0, 0, 0.5), 0 0 24px rgba(41, 151, 255, 0.16)",
+          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
         };
       }
 
@@ -216,7 +216,7 @@ export default function Testimonials({
             ? `translateX(${gap}px)`
             : `translateX(${gap}px) translateY(-${maxStickUp}px) scale(0.85) rotateY(-15deg)`,
           boxShadow: "0 10px 25px rgba(0, 0, 0, 0.3)",
-          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
         };
       }
 
@@ -230,7 +230,7 @@ export default function Testimonials({
             ? `translateX(-${gap}px)`
             : `translateX(-${gap}px) translateY(-${maxStickUp}px) scale(0.85) rotateY(15deg)`,
           boxShadow: "0 10px 25px rgba(0, 0, 0, 0.3)",
-          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+          transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
         };
       }
     }
@@ -246,8 +246,8 @@ export default function Testimonials({
         opacity: 1,
         pointerEvents: "auto",
         transform: "translateX(0px) translateY(0px) scale(1) rotateY(0deg)",
-        boxShadow: "0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(56, 189, 248, 0.15)",
-        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+        boxShadow: "0 20px 45px rgba(0, 0, 0, 0.5), 0 0 24px rgba(41, 151, 255, 0.16)",
+        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
       };
     }
     if (isLeft) {
@@ -260,7 +260,7 @@ export default function Testimonials({
           ? `translateX(-${gap}px)`
           : `translateX(-${gap}px) translateY(-${maxStickUp}px) scale(0.85) rotateY(15deg)`,
         boxShadow: "0 10px 25px rgba(0, 0, 0, 0.3)",
-        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
       };
     }
     if (isRight) {
@@ -273,7 +273,7 @@ export default function Testimonials({
           ? `translateX(${gap}px)`
           : `translateX(${gap}px) translateY(-${maxStickUp}px) scale(0.85) rotateY(-15deg)`,
         boxShadow: "0 10px 25px rgba(0, 0, 0, 0.3)",
-        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+        transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
       };
     }
 
@@ -283,7 +283,7 @@ export default function Testimonials({
       opacity: 0,
       pointerEvents: "none",
       transform: `translateX(0px) translateY(-${maxStickUp}px) scale(0.7) rotateY(0deg)`,
-      transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.8s cubic-bezier(.4,2,.3,1)",
+      transition: prefersReducedMotion ? "opacity 0.3s ease" : "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
     };
   }
 
@@ -326,12 +326,18 @@ export default function Testimonials({
     <section id="testimonials" className={styles.testimonialSection} aria-label="Testimonials Section">
       <div className={styles.container}>
         {/* Section Header */}
-        <div className={styles.header}>
+        <motion.div
+          className={styles.header}
+          initial={{ opacity: 0, y: 26, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
           <p className={styles.sectionSubtitle}>Endorsements & Recommendations</p>
           <h2 className={styles.sectionTitle}>
             Kind <span className={styles.titleAccent}>Words</span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Circular Testimonials Layout */}
         <div className={styles.testimonialContainer}>
@@ -372,7 +378,7 @@ export default function Testimonials({
                   initial="initial"
                   animate="animate"
                   exit="exit"
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <h3 className={styles.name}>{activeTestimonial.name}</h3>
                   <p className={styles.designation}>{activeTestimonial.designation}</p>

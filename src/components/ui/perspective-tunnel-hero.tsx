@@ -12,6 +12,7 @@ import {
 import styles from "./perspective-tunnel-hero.module.css";
 import { getSocialLinks } from "@/lib/social";
 import type { Profile } from "@/lib/supabase/types";
+import { APPLE_EASE } from "@/lib/apple-motion";
 
 export interface TunnelCardItem {
   src: string;
@@ -83,7 +84,7 @@ interface StageDimensions {
   isMobile: boolean;
 }
 
-const SPRING_PARALLAX = { stiffness: 60, damping: 25, mass: 0.5 };
+const SPRING_PARALLAX = { stiffness: 52, damping: 24, mass: 0.6 };
 
 function useCameraParallax(enabled: boolean) {
   const x = useMotionValue(0);
@@ -199,8 +200,9 @@ export default function PerspectiveTunnelHero({
   // Interactive motion progress value (0 to 1)
   const rawProgress = useMotionValue(0);
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: 85,
-    damping: 24,
+    stiffness: 68,
+    damping: 26,
+    mass: 0.75,
     restDelta: 0.0005,
   });
 
@@ -379,11 +381,26 @@ export default function PerspectiveTunnelHero({
         >
           {/* Background grid & radial depth */}
           <div className={styles.backgroundGrid} />
-          <div className={styles.ambientGlow} />
+          <motion.div
+            className={styles.ambientGlow}
+            initial={isReducedMotion ? false : { opacity: 0, scale: 0.86 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.25, ease: APPLE_EASE }}
+          />
 
           {/* Depth Concentric Rings */}
-          <div className={styles.innerRing} />
-          <div className={styles.outerRing} />
+          <motion.div
+            className={styles.innerRing}
+            initial={isReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.15, delay: 0.1, ease: APPLE_EASE }}
+          />
+          <motion.div
+            className={styles.outerRing}
+            initial={isReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 0.5, scale: 1 }}
+            transition={{ duration: 1.35, delay: 0.18, ease: APPLE_EASE }}
+          />
 
           {/* Floating 3D Cards Tunnel Layer */}
           <div className={styles.cardsTunnel}>
@@ -409,18 +426,44 @@ export default function PerspectiveTunnelHero({
           }}
           className={styles.centerContent}
         >
-          <div className={styles.eyebrow}>
+          <motion.div
+            className={styles.eyebrow}
+            initial={isReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.06, ease: APPLE_EASE }}
+          >
             <span className={styles.eyebrowDot} />
             ELECTRONICS &amp; COMMUNICATION ENGINEERING
-          </div>
+          </motion.div>
 
-          <h1 className={styles.mainHeading}>J. SHREYAS ARADHYA</h1>
+          <motion.h1
+            className={styles.mainHeading}
+            initial={
+              isReducedMotion
+                ? false
+                : { opacity: 0, y: 24, scale: 0.965, filter: "blur(10px)" }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.92, delay: 0.14, ease: APPLE_EASE }}
+          >
+            J. SHREYAS ARADHYA
+          </motion.h1>
 
-          <p className={styles.description}>
+          <motion.p
+            className={styles.description}
+            initial={isReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: APPLE_EASE }}
+          >
             Electronics and Communication Engineering student exploring VLSI design, FPGA development, and intelligent hardware systems.
-          </p>
+          </motion.p>
 
-          <div className={styles.buttonGroup}>
+          <motion.div
+            className={styles.buttonGroup}
+            initial={isReducedMotion ? false : { opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: APPLE_EASE }}
+          >
             <Link
               href="#projects"
               onClick={handleProjectsClick}
@@ -475,7 +518,7 @@ export default function PerspectiveTunnelHero({
                 Resume ↗
               </Link>
             )}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Minimal Scroll Hint with click to About */}
@@ -483,6 +526,9 @@ export default function PerspectiveTunnelHero({
           href="#about"
           onClick={handleAboutClick}
           style={{ opacity: hintOpacity }}
+          initial={isReducedMotion ? false : { y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.85, delay: 0.5, ease: APPLE_EASE }}
           className={styles.scrollHint}
           aria-label="Scroll down to About section"
         >

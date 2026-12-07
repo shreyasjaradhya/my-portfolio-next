@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
+import AppleMotionProvider from "@/components/AppleMotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,8 +69,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
-        <AnalyticsTracker />
-        {children}
+        <AppleMotionProvider>
+          <AnalyticsTracker />
+          {children}
+        </AppleMotionProvider>
       </body>
     </html>
   );

@@ -127,10 +127,10 @@
 }
 
 .motionBtnActive {
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(41, 151, 255, 0.16);
   border-color: var(--text-accent);
   color: var(--text-accent);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 18px rgba(41, 151, 255, 0.28);
 }
 
 .socialBtn {
@@ -188,17 +188,17 @@
 /* Responsive tablet and mobile layouts */
 @media (max-width: 1024px) {
   .navbarHeader {
-    padding: 0.55rem 0.85rem 0.65rem;
-    background: #08080c !important;
-    border-bottom: 1px solid var(--border-light);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    padding: 0.55rem 0.85rem 0.75rem;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.28) 70%, transparent 100%) !important;
+    border-bottom: none;
+    box-shadow: none;
     pointer-events: auto;
   }
 
   :global([data-theme="light"]) .navbarHeader {
-    background: #ffffff !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.35) 70%, transparent 100%) !important;
+    border-bottom: none;
+    box-shadow: none;
   }
 
   .navbarContainer {

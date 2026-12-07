@@ -380,7 +380,7 @@ export default function SwarmRebuild({
       id: "agent-1",
       name: "Elena",
       role: "UI Architect",
-      color: "#38bdf8", // Sky Blue
+      color: "#2997FF", // Sunset Peach
       x: -140,
       y: -140,
       vx: 0,
@@ -452,7 +452,7 @@ export default function SwarmRebuild({
       id: "agent-5",
       name: "KAI-9",
       role: "AI Motion Engine",
-      color: "#818cf8", // Electric Indigo
+      color: "#0071E3", // Electric Indigo
       x: -140,
       y: -140,
       vx: 0,
@@ -732,7 +732,7 @@ export default function SwarmRebuild({
       if (elapsed >= 0.8 && !navMaterialized) {
         setNavMaterialized(true);
         soundEngineRef.current?.playSnap();
-        spawnSparkBurst(w / 2, 50, "#38bdf8");
+        spawnSparkBurst(w / 2, 50, "#2997FF");
       }
       if (elapsed >= 1.6 && !heroMaterialized) {
         setHeroMaterialized(true);
@@ -752,12 +752,12 @@ export default function SwarmRebuild({
       if (elapsed >= 8.6 && !projectsMaterialized) {
         setProjectsMaterialized(true);
         soundEngineRef.current?.playSnap();
-        spawnSparkBurst(cardsStartX + cardWidth / 2, 1340, "#38bdf8");
+        spawnSparkBurst(cardsStartX + cardWidth / 2, 1340, "#2997FF");
       }
       if (elapsed >= 11.2 && !expMaterialized) {
         setExpMaterialized(true);
         soundEngineRef.current?.playSnap();
-        spawnSparkBurst(w / 2, 1750, "#818cf8");
+        spawnSparkBurst(w / 2, 1750, "#0071E3");
       }
       if (elapsed >= 13.6 && !certMaterialized) {
         setCertMaterialized(true);
@@ -767,7 +767,7 @@ export default function SwarmRebuild({
       if (elapsed >= 15.8 && !achieveMaterialized) {
         setAchieveMaterialized(true);
         soundEngineRef.current?.playSnap();
-        spawnSparkBurst(w / 2 - 200, 2520, "#38bdf8");
+        spawnSparkBurst(w / 2 - 200, 2520, "#2997FF");
       }
       if (elapsed >= 16.6 && !testimMaterialized) {
         setTestimMaterialized(true);
@@ -1482,7 +1482,7 @@ export default function SwarmRebuild({
         </div>
         <div className={styles.inspectorRow}>
           <span className={styles.inspectorLabel}>ACTIVE MODULE</span>
-          <span className={styles.inspectorValue} style={{ color: "#38bdf8" }}>
+          <span className={styles.inspectorValue} style={{ color: "#2997FF" }}>
             {phaseName.split(":")[1]?.trim() || "HERO"}
           </span>
         </div>
@@ -1496,7 +1496,7 @@ export default function SwarmRebuild({
         </div>
         <div className={styles.inspectorRow}>
           <span className={styles.inspectorLabel}>THEME</span>
-          <span className={styles.inspectorValue}>#050505 • Dark Editorial</span>
+          <span className={styles.inspectorValue}>#000000 • Apple Obsidian</span>
         </div>
         <div className={styles.inspectorRow}>
           <span className={styles.inspectorLabel}>PORTFOLIO MOTIONS</span>
@@ -2021,7 +2021,7 @@ export default function SwarmRebuild({
               >
                 <path
                   d="M3 3l7.5 18 2.5-7.5 7.5-2.5L3 3z"
-                  stroke="#050505"
+                  stroke="#000000"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 />

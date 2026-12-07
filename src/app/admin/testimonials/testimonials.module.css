@@ -81,7 +81,7 @@
 
 .addButton:hover {
   background: var(--text-accent);
-  color: #050505;
+  color: #000000;
   transform: translateY(-1px);
 }
 
@@ -142,7 +142,7 @@
 
 .badgePending {
   background: #f59e0b !important;
-  color: #050505 !important;
+  color: #000000 !important;
   border: none !important;
 }
 
@@ -446,7 +446,7 @@
 
 .approveBtn:hover:not(:disabled) {
   background: #22c55e;
-  color: #050505;
+  color: #000000;
 }
 
 .rejectBtn {
@@ -724,7 +724,7 @@
   color: var(--text-accent);
   font-weight: 500;
   padding: 0.5rem 0.8rem;
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(41, 151, 255, 0.1);
   border-radius: 6px;
 }
 
@@ -789,7 +789,7 @@
 
 .saveBtn:hover:not(:disabled) {
   background: var(--text-accent);
-  color: #050505;
+  color: #000000;
 }
 
 .saveBtn:disabled {

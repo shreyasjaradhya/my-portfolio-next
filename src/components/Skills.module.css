@@ -88,8 +88,8 @@
   color: var(--text-accent);
   padding: 0.2rem 0.6rem;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(41, 151, 255, 0.12);
+  border: 1px solid rgba(41, 151, 255, 0.28);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }

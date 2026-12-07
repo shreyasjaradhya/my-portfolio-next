@@ -37,9 +37,9 @@
   gap: 6px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #2997FF;
+  background: rgba(41, 151, 255, 0.12);
+  border: 1px solid rgba(41, 151, 255, 0.28);
   padding: 3px 10px;
   border-radius: 9999px;
   text-transform: uppercase;
@@ -50,8 +50,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: #2997FF;
+  box-shadow: 0 0 8px #2997FF;
   animation: pulse 2s infinite ease-in-out;
 }
 
@@ -217,10 +217,10 @@
 }
 
 .audienceTabOthersActive {
-  background: rgba(56, 189, 248, 0.18) !important;
-  color: #38bdf8 !important;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.2);
+  background: rgba(41, 151, 255, 0.18) !important;
+  color: #2997FF !important;
+  border: 1px solid rgba(41, 151, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(41, 151, 255, 0.2);
 }
 
 .audienceTabMeActive {
@@ -240,16 +240,16 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 6px #38bdf8;
+  background: #2997FF;
+  box-shadow: 0 0 6px #2997FF;
 }
 
 .audienceDotMe {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #818cf8;
-  box-shadow: 0 0 6px #818cf8;
+  background: #0071E3;
+  box-shadow: 0 0 6px #0071E3;
 }
 
 .audienceTabBadge {
@@ -262,7 +262,7 @@
 
 .segmentNotice {
   background: rgba(255, 255, 255, 0.03);
-  border-left: 3px solid #38bdf8;
+  border-left: 3px solid #2997FF;
   padding: 8px 14px;
   border-radius: 0 8px 8px 0;
 }
@@ -413,8 +413,8 @@
   display: inline-flex;
   align-items: center;
   font-size: 0.72rem;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
+  color: #2997FF;
+  background: rgba(41, 151, 255, 0.08);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -446,8 +446,8 @@
 }
 
 .comparisonCardOthers {
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(41, 151, 255, 0.25);
+  background: linear-gradient(145deg, rgba(41, 151, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
 }
 
 .comparisonCardMe {
@@ -464,8 +464,8 @@
 .badgeOthers {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
+  color: #2997FF;
+  background: rgba(41, 151, 255, 0.14);
   padding: 4px 10px;
   border-radius: 9999px;
   letter-spacing: 0.04em;
@@ -608,8 +608,8 @@
 }
 
 .rangeBtnActive {
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
+  background: rgba(41, 151, 255, 0.18);
+  color: #2997FF;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -700,14 +700,14 @@
   width: 14px;
   height: 4px;
   border-radius: 2px;
-  background: #38bdf8;
+  background: #2997FF;
 }
 
 .legendColorBoxMe {
   width: 14px;
   height: 4px;
   border-radius: 2px;
-  background: #818cf8;
+  background: #0071E3;
 }
 
 /* ==============================================================================
@@ -831,14 +831,14 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #818cf8;
+  background: #0071E3;
 }
 
 .donutDotPublic {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #38bdf8;
+  background: #2997FF;
 }
 
 .donutLegendRight {
@@ -931,8 +931,8 @@
 }
 
 .cardFooterNote code {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
+  color: #2997FF;
+  background: rgba(41, 151, 255, 0.08);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 0.74rem;
@@ -1087,8 +1087,8 @@
 }
 
 .feedFilterTabActive {
-  background: rgba(56, 189, 248, 0.16);
-  color: #38bdf8;
+  background: rgba(41, 151, 255, 0.16);
+  color: #2997FF;
   font-weight: 600;
 }
 
@@ -1136,11 +1136,11 @@
 }
 
 .feedItemAdmin {
-  border-left: 3px solid #818cf8;
+  border-left: 3px solid #0071E3;
 }
 
 .feedItemPublic {
-  border-left: 3px solid #38bdf8;
+  border-left: 3px solid #2997FF;
 }
 
 .feedLeftCol {
@@ -1172,9 +1172,9 @@
   border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 600;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
+  background: rgba(41, 151, 255, 0.14);
+  border: 1px solid rgba(41, 151, 255, 0.3);
+  color: #2997FF;
   white-space: nowrap;
 }
 
@@ -1389,9 +1389,9 @@
   display: inline-block;
   font-size: 0.65rem;
   font-weight: 700;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #2997FF;
+  background: rgba(41, 151, 255, 0.12);
+  border: 1px solid rgba(41, 151, 255, 0.25);
   padding: 1px 4px;
   border-radius: 4px;
   margin: 0 2px;

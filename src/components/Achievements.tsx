@@ -3,6 +3,15 @@
 import * as motion from "framer-motion/client";
 import styles from "./Achievements.module.css";
 import type { Achievement } from "@/lib/supabase/types";
+import {
+  APPLE_VIEWPORT,
+  APPLE_HEADER_INITIAL,
+  APPLE_HEADER_ANIMATE,
+  APPLE_HEADER_TRANSITION,
+  APPLE_CARD_INITIAL,
+  APPLE_CARD_ANIMATE,
+  appleCardTransition,
+} from "@/lib/apple-motion";
 
 export default function Achievements({ achievements }: { achievements: Achievement[] }) {
   if (!achievements || achievements.length === 0) {
@@ -23,10 +32,10 @@ export default function Achievements({ achievements }: { achievements: Achieveme
       <div className={styles.container}>
         <motion.div
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          initial={APPLE_HEADER_INITIAL}
+          whileInView={APPLE_HEADER_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={APPLE_HEADER_TRANSITION}
         >
           <div className={styles.subtitle}>// Honors &amp; Recognitions</div>
           <h2 className={styles.heading}>Achievements.</h2>
@@ -37,10 +46,10 @@ export default function Achievements({ achievements }: { achievements: Achieveme
             <motion.div
               key={achievement.id}
               className={styles.card}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              initial={APPLE_CARD_INITIAL}
+              whileInView={APPLE_CARD_ANIMATE}
+              viewport={APPLE_VIEWPORT}
+              transition={appleCardTransition(index)}
             >
               <div className={styles.node} />
               <div className={styles.content}>

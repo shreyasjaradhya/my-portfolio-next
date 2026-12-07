@@ -12,6 +12,16 @@ import { getProjectReport } from "@/data/projectReports";
 import ProjectReportContent from "./ProjectReportContent";
 import type { Project } from "@/lib/supabase/types";
 import { trackAnalyticsEvent } from "./analytics/AnalyticsTracker";
+import {
+  APPLE_EASE,
+  APPLE_VIEWPORT,
+  APPLE_HEADER_INITIAL,
+  APPLE_HEADER_ANIMATE,
+  APPLE_HEADER_TRANSITION,
+  APPLE_CARD_INITIAL,
+  APPLE_CARD_ANIMATE,
+  appleCardTransition,
+} from "@/lib/apple-motion";
 
 export default function Projects({ projects }: { projects: Project[] }) {
   const [showAll, setShowAll] = useState(false);
@@ -59,10 +69,10 @@ export default function Projects({ projects }: { projects: Project[] }) {
         {/* Section Header: Centered */}
         <motion.div
           className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          initial={APPLE_HEADER_INITIAL}
+          whileInView={APPLE_HEADER_ANIMATE}
+          viewport={APPLE_VIEWPORT}
+          transition={APPLE_HEADER_TRANSITION}
         >
           <p className={styles.subtitle}>Browse My Recent</p>
           <h2 className={styles.heading}>Projects</h2>
@@ -85,11 +95,12 @@ export default function Projects({ projects }: { projects: Project[] }) {
               <motion.div
                 key={project.id}
                 className={styles.card}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: 0.1 * (idx % 3) }}
-                whileHover={{ y: -6 }}
+                initial={APPLE_CARD_INITIAL}
+                whileInView={APPLE_CARD_ANIMATE}
+                viewport={APPLE_VIEWPORT}
+                transition={appleCardTransition(idx % 3)}
+                whileHover={{ y: -6, scale: 1.012, transition: { duration: 0.35, ease: APPLE_EASE } }}
+                whileTap={{ scale: 0.988 }}
               >
                 {/* Top Image Banner (Clickable to open full report) */}
                 <div

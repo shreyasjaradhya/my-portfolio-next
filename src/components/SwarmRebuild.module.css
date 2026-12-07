@@ -84,8 +84,8 @@
 .hudVersion {
   font-size: 0.72rem;
   padding: 0.15rem 0.45rem;
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
+  background: rgba(41, 151, 255, 0.15);
+  color: #2997FF;
   border-radius: 4px;
   font-family: var(--font-mono, monospace);
   font-weight: 600;
@@ -115,7 +115,7 @@
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+  background: linear-gradient(90deg, #2997FF, #0071E3, #c084fc);
   border-radius: 9999px;
   transition: width 0.1s linear;
 }
@@ -150,8 +150,8 @@
 }
 
 .speedBtnActive {
-  background: #38bdf8;
-  color: #050505;
+  background: #2997FF;
+  color: #000000;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -172,16 +172,16 @@
 }
 
 .soundToggleBtn:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
+  background: rgba(41, 151, 255, 0.2);
+  border-color: rgba(41, 151, 255, 0.4);
+  color: #2997FF;
 }
 
 .soundToggleActive {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #38bdf8;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+  background: rgba(41, 151, 255, 0.16);
+  border-color: rgba(41, 151, 255, 0.45);
+  color: #2997FF;
+  box-shadow: 0 0 14px rgba(41, 151, 255, 0.25);
 }
 
 .exitBtn {
@@ -251,7 +251,7 @@
   font-size: 0.6rem;
   font-weight: 700;
   padding: 0.12rem 0.4rem;
-  background: rgba(168, 85, 247, 0.2);
+  background: rgba(0, 113, 227, 0.2);
   color: #c084fc;
   border-radius: 4px;
   font-family: var(--font-mono, monospace);
@@ -335,14 +335,14 @@
 }
 
 .miniActive {
-  color: #38bdf8;
+  color: #2997FF;
   font-weight: 700;
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(41, 151, 255, 0.12);
 }
 
 .miniActive .miniDot {
-  background: #38bdf8;
-  box-shadow: 0 0 6px #38bdf8;
+  background: #2997FF;
+  box-shadow: 0 0 6px #2997FF;
 }
 
 /* World Canvas */
@@ -369,7 +369,7 @@
 }
 
 .sectionDraft {
-  border: 1.5px dashed rgba(56, 189, 248, 0.4);
+  border: 1.5px dashed rgba(41, 151, 255, 0.4);
   background: rgba(255, 255, 255, 0.02);
   filter: grayscale(0.6) opacity(0.5);
 }
@@ -389,8 +389,8 @@
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.12rem 0.45rem;
-  background: #38bdf8;
-  color: #050505;
+  background: #2997FF;
+  color: #000000;
   border-radius: 3px;
   font-family: var(--font-mono, monospace);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
@@ -537,12 +537,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  text-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+  text-shadow: 0 0 25px rgba(41, 151, 255, 0.35);
 }
 
 .realBlinkingCaret {
   animation: blink 0.7s infinite;
-  color: #38bdf8;
+  color: #2997FF;
   margin-left: 3px;
   font-weight: 300;
 }
@@ -566,8 +566,8 @@
 }
 
 .realHeroPrimaryBtn {
-  background: #38bdf8;
-  color: #050505;
+  background: #2997FF;
+  color: #000000;
   font-weight: 700;
   font-size: 0.85rem;
   padding: 0.65rem 1.4rem;
@@ -594,7 +594,7 @@
 .realSectionSubtitle {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #2997FF;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-family: var(--font-mono, monospace);
@@ -740,7 +740,7 @@
 }
 
 .realProjectCard {
-  background: #212125;
+  background: #1D1D1F;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
   overflow: hidden;
@@ -750,7 +750,7 @@
 
 .realCardImage {
   height: 120px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
+  background: linear-gradient(135deg, rgba(41, 151, 255, 0.15), rgba(0, 113, 227, 0.15));
   position: relative;
   display: flex;
   align-items: center;
@@ -810,7 +810,7 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
-  color: #38bdf8;
+  color: #2997FF;
   font-family: var(--font-mono, monospace);
 }
 
@@ -846,8 +846,8 @@
   position: absolute;
   width: 320px;
   height: 280px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1.5px dashed #38bdf8;
+  background: rgba(41, 151, 255, 0.1);
+  border: 1.5px dashed #2997FF;
   border-radius: 24px;
   padding: 1.25rem;
   display: flex;
@@ -856,7 +856,7 @@
   align-items: center;
   text-align: center;
   z-index: 45;
-  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 8px 32px rgba(41, 151, 255, 0.2);
   pointer-events: none;
 }
 
@@ -864,8 +864,8 @@
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.1rem 0.45rem;
-  background: #38bdf8;
-  color: #050505;
+  background: #2997FF;
+  color: #000000;
   border-radius: 4px;
   font-family: var(--font-mono, monospace);
   margin-bottom: 0.5rem;
@@ -885,7 +885,7 @@
 
 .realExpCard {
   position: relative;
-  background: #212125;
+  background: #1D1D1F;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
   padding: 1.5rem;
@@ -928,7 +928,7 @@
 
 .realExpOrg {
   font-size: 0.78rem;
-  color: #38bdf8;
+  color: #2997FF;
   font-family: var(--font-mono, monospace);
   margin-bottom: 0.75rem;
 }
@@ -986,12 +986,12 @@
 /* Selection Marquee Box */
 .marqueeBox {
   position: absolute;
-  border: 1.5px solid #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
+  border: 1.5px solid #2997FF;
+  background: rgba(41, 151, 255, 0.08);
   pointer-events: none;
   z-index: 35;
   border-radius: 4px;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 16px rgba(41, 151, 255, 0.15);
 }
 
 .marqueeBadge {
@@ -1001,8 +1001,8 @@
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.12rem 0.45rem;
-  background: #38bdf8;
-  color: #050505;
+  background: #2997FF;
+  color: #000000;
   border-radius: 3px;
   font-family: var(--font-mono, monospace);
   white-space: nowrap;
@@ -1089,7 +1089,7 @@
   gap: 0.2rem;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
-  color: #050505;
+  color: #000000;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   white-space: nowrap;
 }
@@ -1118,7 +1118,7 @@
   font-family: var(--font-mono, monospace);
   font-weight: 600;
   background: rgba(0, 0, 0, 0.18);
-  color: #050505;
+  color: #000000;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   max-width: 170px;
@@ -1145,9 +1145,9 @@
   left: 14px;
   font-size: 0.58rem;
   font-family: var(--font-mono, monospace);
-  color: #38bdf8;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #2997FF;
+  background: rgba(29, 29, 31, 0.9);
+  border: 1px solid rgba(41, 151, 255, 0.3);
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   white-space: nowrap;
@@ -1194,7 +1194,7 @@
 
 .realCertIssuer {
   font-size: 0.72rem;
-  color: #38bdf8;
+  color: #2997FF;
   font-family: var(--font-mono, monospace);
   font-weight: 600;
   display: flex;
@@ -1279,7 +1279,7 @@
 .realAchieveCard {
   background: #18181c;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #38bdf8;
+  border-left: 3px solid #2997FF;
   border-radius: 14px;
   padding: 1rem 1.2rem;
   display: flex;
@@ -1337,8 +1337,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
-  color: #050505;
+  background: linear-gradient(135deg, #2997FF, #0071E3);
+  color: #000000;
   display: flex;
   align-items: center;
   justify-content: center;

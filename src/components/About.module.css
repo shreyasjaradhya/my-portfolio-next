@@ -1,12 +1,12 @@
 .aboutSection {
   padding: 8rem 2rem;
-  background: rgba(13, 13, 18, 0.55);
+  background: rgba(22, 22, 23, 0.72);
   border-top: 1px solid var(--border-light);
   position: relative;
 }
 
 :global([data-theme="light"]) .aboutSection {
-  background: rgba(255, 255, 255, 0.65);
+  background: #F5F5F7;
 }
 
 .container {
@@ -80,6 +80,11 @@
   object-fit: cover;
   display: block;
   border-radius: 38px;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.imageFrame:hover .profileImage {
+  transform: scale(1.035);
 }
 
 .placeholderPhoto {
@@ -128,7 +133,7 @@
 }
 
 :root[data-theme='dark'] .card {
-  background: rgba(255, 255, 255, 0.03);
+  background: #1D1D1F;
   border-color: rgba(255, 255, 255, 0.08);
 }
 

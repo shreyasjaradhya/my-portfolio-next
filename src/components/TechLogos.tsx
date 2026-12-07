@@ -74,27 +74,27 @@ export function JavaLogo({ size = 32, ...props }: IconProps) {
 export function VerilogLogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0C1B2A" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#38BDF8" strokeWidth="3" strokeOpacity="0.4" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.4" />
       {/* Waveform signal rails */}
       <path
         d="M20 46h24v-22h28v22h36"
-        stroke="#38BDF8"
+        stroke="#2997FF"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M20 84h36v22h24v-22h28"
-        stroke="#34D399"
+        stroke="#0071E3"
         strokeWidth="6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {/* Bus / clock ticks */}
-      <line x1="44" y1="46" x2="44" y2="84" stroke="#38BDF8" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
-      <line x1="72" y1="46" x2="72" y2="84" stroke="#38BDF8" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
-      <line x1="96" y1="46" x2="96" y2="84" stroke="#34D399" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+      <line x1="44" y1="46" x2="44" y2="84" stroke="#2997FF" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+      <line x1="72" y1="46" x2="72" y2="84" stroke="#2997FF" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+      <line x1="96" y1="46" x2="96" y2="84" stroke="#0071E3" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
       {/* Letter V identifier in center */}
       <path d="M52 56L64 78L76 56" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -104,15 +104,15 @@ export function VerilogLogo({ size = 32, ...props }: IconProps) {
 export function VLSILogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0F172A" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#818CF8" strokeWidth="3" strokeOpacity="0.4" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.4" />
       {/* IC Silicon Chip Package */}
-      <rect x="34" y="34" width="60" height="60" rx="10" fill="#1E293B" stroke="#818CF8" strokeWidth="4" />
+      <rect x="34" y="34" width="60" height="60" rx="10" fill="#1D1D1F" stroke="#0071E3" strokeWidth="4" />
       {/* Internal Silicon Cores */}
-      <rect x="44" y="44" width="18" height="18" rx="3" fill="#38BDF8" fillOpacity="0.8" />
-      <rect x="66" y="44" width="18" height="18" rx="3" fill="#818CF8" fillOpacity="0.8" />
-      <rect x="44" y="66" width="18" height="18" rx="3" fill="#818CF8" fillOpacity="0.8" />
-      <rect x="66" y="66" width="18" height="18" rx="3" fill="#34D399" fillOpacity="0.8" />
+      <rect x="44" y="44" width="18" height="18" rx="3" fill="#2997FF" fillOpacity="0.85" />
+      <rect x="66" y="44" width="18" height="18" rx="3" fill="#0071E3" fillOpacity="0.85" />
+      <rect x="44" y="66" width="18" height="18" rx="3" fill="#0071E3" fillOpacity="0.85" />
+      <rect x="66" y="66" width="18" height="18" rx="3" fill="#2997FF" fillOpacity="0.85" />
       {/* Silicon interconnect bus lines */}
       <path d="M53 62v4M75 62v4M62 53h4M62 75h4" stroke="#FFFFFF" strokeWidth="2" />
       {/* Pin contacts: Top/Bottom/Left/Right */}
@@ -129,25 +129,25 @@ export function VLSILogo({ size = 32, ...props }: IconProps) {
 export function DigitalElectronicsLogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0D1117" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#38BDF8" strokeWidth="3" strokeOpacity="0.3" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.3" />
       {/* Logic Gate: NAND Gate */}
-      <path d="M22 46h24M22 82h24" stroke="#38BDF8" strokeWidth="5" strokeLinecap="round" />
+      <path d="M22 46h24M22 82h24" stroke="#2997FF" strokeWidth="5" strokeLinecap="round" />
       {/* Gate body: Flat back, curved front */}
       <path
         d="M46 36v56h18c15.5 0 28-12.5 28-28s-12.5-28-28-28H46z"
-        fill="#1E293B"
-        stroke="#38BDF8"
+        fill="#1D1D1F"
+        stroke="#2997FF"
         strokeWidth="5"
         strokeLinejoin="round"
       />
       {/* Output Inversion Bubble */}
-      <circle cx="98" cy="64" r="6" fill="#0D1117" stroke="#F59E0B" strokeWidth="4" />
+      <circle cx="98" cy="64" r="6" fill="#000000" stroke="#0071E3" strokeWidth="4" />
       {/* Output Wire */}
-      <path d="M104 64h12" stroke="#F59E0B" strokeWidth="5" strokeLinecap="round" />
+      <path d="M104 64h12" stroke="#0071E3" strokeWidth="5" strokeLinecap="round" />
       {/* Pulse inputs on wires */}
-      <circle cx="34" cy="46" r="3" fill="#38BDF8" />
-      <circle cx="34" cy="82" r="3" fill="#38BDF8" />
+      <circle cx="34" cy="46" r="3" fill="#2997FF" />
+      <circle cx="34" cy="82" r="3" fill="#2997FF" />
     </svg>
   );
 }
@@ -155,10 +155,10 @@ export function DigitalElectronicsLogo({ size = 32, ...props }: IconProps) {
 export function FPGALogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#140E26" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#C084FC" strokeWidth="3" strokeOpacity="0.4" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.4" />
       {/* FPGA Matrix Grid (3x3 CLBs) */}
-      <g stroke="#A855F7" strokeWidth="2" strokeDasharray="2 2" opacity="0.6">
+      <g stroke="#2997FF" strokeWidth="2" strokeDasharray="2 2" opacity="0.55">
         <line x1="28" y1="48" x2="100" y2="48" />
         <line x1="28" y1="64" x2="100" y2="64" />
         <line x1="28" y1="80" x2="100" y2="80" />
@@ -167,20 +167,20 @@ export function FPGALogo({ size = 32, ...props }: IconProps) {
         <line x1="80" y1="28" x2="80" y2="100" />
       </g>
       {/* Configurable Logic Blocks (CLB cells) */}
-      <rect x="32" y="32" width="16" height="16" rx="3" fill="#A855F7" />
-      <rect x="56" y="32" width="16" height="16" rx="3" fill="#6366F1" />
-      <rect x="80" y="32" width="16" height="16" rx="3" fill="#A855F7" />
-      <rect x="32" y="56" width="16" height="16" rx="3" fill="#6366F1" />
-      <rect x="56" y="56" width="16" height="16" rx="3" fill="#C084FC" />
-      <rect x="80" y="56" width="16" height="16" rx="3" fill="#6366F1" />
-      <rect x="32" y="80" width="16" height="16" rx="3" fill="#A855F7" />
-      <rect x="56" y="80" width="16" height="16" rx="3" fill="#6366F1" />
-      <rect x="80" y="80" width="16" height="16" rx="3" fill="#A855F7" />
+      <rect x="32" y="32" width="16" height="16" rx="3" fill="#0071E3" />
+      <rect x="56" y="32" width="16" height="16" rx="3" fill="#2C2C2E" />
+      <rect x="80" y="32" width="16" height="16" rx="3" fill="#0071E3" />
+      <rect x="32" y="56" width="16" height="16" rx="3" fill="#2C2C2E" />
+      <rect x="56" y="56" width="16" height="16" rx="3" fill="#2997FF" />
+      <rect x="80" y="56" width="16" height="16" rx="3" fill="#2C2C2E" />
+      <rect x="32" y="80" width="16" height="16" rx="3" fill="#0071E3" />
+      <rect x="56" y="80" width="16" height="16" rx="3" fill="#2C2C2E" />
+      <rect x="80" y="80" width="16" height="16" rx="3" fill="#0071E3" />
       {/* Matrix interconnect nodes */}
-      <circle cx="48" cy="48" r="2.5" fill="#38BDF8" />
-      <circle cx="80" cy="48" r="2.5" fill="#38BDF8" />
-      <circle cx="48" cy="80" r="2.5" fill="#38BDF8" />
-      <circle cx="80" cy="80" r="2.5" fill="#38BDF8" />
+      <circle cx="48" cy="48" r="2.5" fill="#2997FF" />
+      <circle cx="80" cy="48" r="2.5" fill="#2997FF" />
+      <circle cx="48" cy="80" r="2.5" fill="#2997FF" />
+      <circle cx="80" cy="80" r="2.5" fill="#2997FF" />
     </svg>
   );
 }
@@ -212,7 +212,7 @@ export function MatlabLogo({ size = 32, ...props }: IconProps) {
         <linearGradient id="matlabGrad" x1="20" y1="30" x2="108" y2="98" gradientUnits="userSpaceOnUse">
           <stop stopColor="#E11D48" />
           <stop offset="0.5" stopColor="#F97316" />
-          <stop offset="1" stopColor="#0284C7" />
+          <stop offset="1" stopColor="#0071E3" />
         </linearGradient>
       </defs>
     </svg>
@@ -239,18 +239,18 @@ export function VivadoLogo({ size = 32, ...props }: IconProps) {
 export function KiCadLogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0C1B2E" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#0284C7" strokeWidth="3" strokeOpacity="0.4" />
-      {/* KiCad PCB Traces & Blue/Orange Emblem */}
-      <path d="M24 32h20l18 18h42" stroke="#38BDF8" strokeWidth="4" strokeLinecap="round" />
-      <path d="M24 96h32l18-18h30" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="24" cy="32" r="5" fill="#38BDF8" />
-      <circle cx="104" cy="50" r="5" fill="#38BDF8" />
-      <circle cx="24" cy="96" r="5" fill="#F59E0B" />
-      <circle cx="104" cy="78" r="5" fill="#F59E0B" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#0071E3" strokeWidth="3" strokeOpacity="0.4" />
+      {/* KiCad PCB Traces & Peach/Crimson Emblem */}
+      <path d="M24 32h20l18 18h42" stroke="#2997FF" strokeWidth="4" strokeLinecap="round" />
+      <path d="M24 96h32l18-18h30" stroke="#0071E3" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="24" cy="32" r="5" fill="#2997FF" />
+      <circle cx="104" cy="50" r="5" fill="#2997FF" />
+      <circle cx="24" cy="96" r="5" fill="#0071E3" />
+      <circle cx="104" cy="78" r="5" fill="#0071E3" />
       {/* Stylized K */}
       <path d="M48 44v40" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" />
-      <path d="M78 44L48 64l30 20" stroke="#F59E0B" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M78 44L48 64l30 20" stroke="#2997FF" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -268,7 +268,7 @@ export function LTspiceLogo({ size = 32, ...props }: IconProps) {
       <path d="M42 48h8" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
       <path d="M42 80h8M46 76v8" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
       {/* Output Sine wave */}
-      <path d="M92 64h12c4 0 6-6 9-6s5 12 9 12 5-6 6-6" stroke="#38BDF8" strokeWidth="4" strokeLinecap="round" />
+      <path d="M92 64h12c4 0 6-6 9-6s5 12 9 12 5-6 6-6" stroke="#2997FF" strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -303,17 +303,17 @@ export function ArduinoLogo({ size = 32, ...props }: IconProps) {
 export function MicrocontrollerLogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0C1929" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#38BDF8" strokeWidth="3" strokeOpacity="0.4" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.4" />
       {/* DIP/QFP Microcontroller Package */}
-      <rect x="36" y="28" width="56" height="72" rx="6" fill="#1E293B" stroke="#38BDF8" strokeWidth="3" />
+      <rect x="36" y="28" width="56" height="72" rx="6" fill="#1D1D1F" stroke="#2997FF" strokeWidth="3" />
       {/* Orientation Notch */}
-      <path d="M58 28a6 6 0 0 0 12 0" fill="#0C1929" stroke="#38BDF8" strokeWidth="2" />
+      <path d="M58 28a6 6 0 0 0 12 0" fill="#000000" stroke="#2997FF" strokeWidth="2" />
       {/* Pin 1 dot */}
-      <circle cx="46" cy="40" r="3" fill="#38BDF8" />
+      <circle cx="46" cy="40" r="3" fill="#2997FF" />
       {/* Silicon Die Grid */}
-      <rect x="48" y="50" width="32" height="34" rx="3" fill="#0F172A" stroke="#64748B" strokeWidth="2" />
-      <path d="M54 67h20M64 57v20" stroke="#38BDF8" strokeWidth="2" />
+      <rect x="48" y="50" width="32" height="34" rx="3" fill="#000000" stroke="#2C2C2E" strokeWidth="2" />
+      <path d="M54 67h20M64 57v20" stroke="#2997FF" strokeWidth="2" />
       {/* Left Pins */}
       <path d="M20 40h16M20 54h16M20 68h16M20 82h16" stroke="#94A3B8" strokeWidth="4" strokeLinecap="round" />
       {/* Right Pins */}
@@ -350,12 +350,12 @@ export function PCBDesignLogo({ size = 32, ...props }: IconProps) {
 export function EmbeddedSystemsLogo({ size = 32, ...props }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <rect width="128" height="128" rx="20" fill="#0F172A" />
-      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#38BDF8" strokeWidth="3" strokeOpacity="0.4" />
+      <rect width="128" height="128" rx="20" fill="#000000" />
+      <rect x="1.5" y="1.5" width="125" height="125" rx="18.5" stroke="#2997FF" strokeWidth="3" strokeOpacity="0.4" />
       {/* Embedded SoC Module Board */}
-      <rect x="28" y="28" width="72" height="72" rx="10" fill="#1E293B" stroke="#0284C7" strokeWidth="3" />
+      <rect x="28" y="28" width="72" height="72" rx="10" fill="#1D1D1F" stroke="#0071E3" strokeWidth="3" />
       {/* Core SoC Chip */}
-      <rect x="46" y="46" width="36" height="36" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.5" />
+      <rect x="46" y="46" width="36" height="36" rx="4" fill="#000000" stroke="#2997FF" strokeWidth="2.5" />
       {/* Clock crystal oscillator */}
       <rect x="36" y="36" width="14" height="8" rx="2" fill="#94A3B8" />
       {/* GPIO Pin Header arrays */}
@@ -372,7 +372,7 @@ export function EmbeddedSystemsLogo({ size = 32, ...props }: IconProps) {
       {/* Status LED pulse */}
       <circle cx="86" cy="38" r="3" fill="#10B981" />
       {/* Digital Communication Bus Wave */}
-      <path d="M52 64h6l4-8 6 16 4-8h6" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M52 64h6l4-8 6 16 4-8h6" stroke="#2997FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

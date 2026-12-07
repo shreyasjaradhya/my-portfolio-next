@@ -50,22 +50,23 @@
 }
 
 /* Large Rounded Experience Card */
+/* Rounded Dark Card */
 .card {
   position: relative;
-  background: #212125;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #161617;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 28px;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .card:hover {
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35), 0 0 24px rgba(168, 85, 247, 0.15);
+  border-color: rgba(41, 151, 255, 0.45);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 113, 227, 0.16);
 }
 
 /* Category / Role Pill Badge top-left */
@@ -94,8 +95,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: #2997FF;
+  box-shadow: 0 0 8px #2997FF;
 }
 
 /* Top Image Banner */
@@ -105,7 +106,7 @@
   height: 205px;
   border-radius: 18px;
   overflow: hidden;
-  background: #18181b;
+  background: #000000;
 }
 
 .experienceImage {
@@ -113,11 +114,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover .experienceImage {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .placeholderImage {
@@ -126,8 +127,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #18181b, #27272a);
-  color: #71717a;
+  background: linear-gradient(135deg, #0a0a0c, #1D1D1F 60%, #2C2C2E);
+  color: rgba(245, 245, 247, 0.45);
 }
 
 .placeholderIcon {
@@ -162,7 +163,7 @@
 .cardOrg {
   font-size: 0.88rem;
   font-weight: 500;
-  color: #38bdf8;
+  color: #2997FF;
   margin-top: 4px;
 }
 
@@ -194,8 +195,8 @@
 }
 
 .tag {
-  background: #2b2b31;
-  color: #d1d5db;
+  background: #2C2C2E;
+  color: #F5F5F7;
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.82rem;
   font-weight: 500;
@@ -206,8 +207,8 @@
 }
 
 .tag:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #3A3A3C;
+  border-color: rgba(41, 151, 255, 0.4);
 }
 
 /* Explore Pill Link */
@@ -220,9 +221,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  background: rgba(41, 151, 255, 0.1);
+  border: 1.5px solid rgba(41, 151, 255, 0.45);
+  color: #2997FF;
   font-size: 0.92rem;
   font-weight: 600;
   padding: 0.65rem 2.2rem;
@@ -234,11 +235,11 @@
 }
 
 .exploreBtn:hover {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  border-color: #0071E3;
+  background: #0071E3;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.28);
+  color: #FFFFFF;
 }
 
 /* Bottom Actions: View more & Down Chevrons */
@@ -300,8 +301,8 @@
 }
 
 :global([data-theme="light"]) .card:hover {
-  border-color: rgba(168, 85, 247, 0.5);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1), 0 0 20px rgba(168, 85, 247, 0.15);
+  border-color: rgba(0, 113, 227, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 0 20px rgba(0, 113, 227, 0.12);
 }
 
 :global([data-theme="light"]) .categoryBadge {

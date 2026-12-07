@@ -44,7 +44,7 @@ type AudienceSegment = "others" | "me" | "all";
  */
 function Sparkline({
   data,
-  color = "#38bdf8",
+  color = "#2997FF",
   type = "line",
   height = 36,
 }: {
@@ -252,7 +252,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
     if (s.includes("resume") || s.includes("cv")) return { icon: "📄", label: "Resume PDF", color: "#f59e0b", bg: "rgba(245, 158, 11, 0.15)", border: "rgba(245, 158, 11, 0.35)" };
     if (s.includes("google") || s.includes("search")) return { icon: "🔍", label: "Search Engine", color: "#10b981", bg: "rgba(16, 185, 129, 0.15)", border: "rgba(16, 185, 129, 0.35)" };
     if (s.includes("direct")) return { icon: "🔗", label: "Direct Visit", color: "#94a3b8", bg: "rgba(148, 163, 184, 0.12)", border: "rgba(148, 163, 184, 0.25)" };
-    return { icon: "🌐", label: source || "External", color: "#38bdf8", bg: "rgba(56, 189, 248, 0.15)", border: "rgba(56, 189, 248, 0.35)" };
+    return { icon: "🌐", label: source || "External", color: "#2997FF", bg: "rgba(41, 151, 255, 0.15)", border: "rgba(41, 151, 255, 0.35)" };
   };
 
   // Helper to resolve exact project, section, and report titles from paths
@@ -270,7 +270,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Projects Showcase Section",
         type: "Section Viewed",
         badge: "📁 Projects",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "📁",
         cleanPath: "/#projects",
       };
@@ -280,7 +280,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Skills & Technical Stack Section",
         type: "Section Viewed",
         badge: "⚡ Skills",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "⚡",
         cleanPath: "/#skills",
       };
@@ -290,7 +290,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Work Experience & Career Timeline",
         type: "Section Viewed",
         badge: "💼 Experience",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "💼",
         cleanPath: "/#experience",
       };
@@ -300,7 +300,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "About Shreyas Section",
         type: "Section Viewed",
         badge: "👤 About",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "👤",
         cleanPath: "/#about",
       };
@@ -310,7 +310,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Contact & Recruiter Inquiry Form",
         type: "Section Viewed",
         badge: "✉️ Contact",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "✉️",
         cleanPath: "/#contact",
       };
@@ -320,7 +320,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Portfolio Landing Overview",
         type: "Homepage View",
         badge: "🏠 Hero & Bio",
-        badgeColor: "#38bdf8",
+        badgeColor: "#2997FF",
         icon: "🏠",
         cleanPath: "/",
       };
@@ -332,7 +332,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Reactor Temperature Control System",
         type: isReportModal ? "Read Full Engineering Report" : isReportDownload ? "Downloaded Project PDF" : "Explored Project",
         badge: isReportModal ? "📄 Report Opened" : isReportDownload ? "📥 PDF Saved" : "🔬 Project",
-        badgeColor: isReportModal ? "#10b981" : "#38bdf8",
+        badgeColor: isReportModal ? "#10b981" : "#2997FF",
         icon: "🔬",
         cleanPath: "/projects/reactor-temperature-control",
       };
@@ -343,7 +343,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Arduino Hospital Robot",
         type: isReportModal ? "Read Full Engineering Report" : isReportDownload ? "Downloaded Project PDF" : "Explored Project",
         badge: isReportModal ? "📄 Report Opened" : isReportDownload ? "📥 PDF Saved" : "🤖 Project",
-        badgeColor: isReportModal ? "#10b981" : "#38bdf8",
+        badgeColor: isReportModal ? "#10b981" : "#2997FF",
         icon: "🤖",
         cleanPath: "/projects/arduino-hospital-robot",
       };
@@ -354,7 +354,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "Frequency-Selective Circuit",
         type: isReportModal ? "Read Analog Filter Report" : isReportDownload ? "Downloaded Project PDF" : "Explored Project",
         badge: isReportModal ? "📄 Report Opened" : isReportDownload ? "📥 PDF Saved" : "📻 Project",
-        badgeColor: isReportModal ? "#10b981" : "#38bdf8",
+        badgeColor: isReportModal ? "#10b981" : "#2997FF",
         icon: "📻",
         cleanPath: "/projects/frequency-selective-circuit",
       };
@@ -365,7 +365,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: "FIFO Buffer Design & SystemVerilog",
         type: isReportModal ? "Read Verification Report" : isReportDownload ? "Downloaded Project PDF" : "Explored Project",
         badge: isReportModal ? "📄 Report Opened" : isReportDownload ? "📥 PDF Saved" : "💾 Project",
-        badgeColor: isReportModal ? "#10b981" : "#38bdf8",
+        badgeColor: isReportModal ? "#10b981" : "#2997FF",
         icon: "💾",
         cleanPath: "/projects/fifo-buffer",
       };
@@ -381,7 +381,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         title: cleanTitle || "Project Details",
         type: isReportModal ? "Read Full Report" : "Viewed Project",
         badge: isReportModal ? "📄 Report Opened" : "📁 Project",
-        badgeColor: isReportModal ? "#10b981" : "#818cf8",
+        badgeColor: isReportModal ? "#10b981" : "#0071E3",
         icon: "📁",
         cleanPath: `/projects/${slug}`,
       };
@@ -525,13 +525,13 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
       {
         label: "🌐 Public Visitors (Others)",
         data: visibleTrends.map((t) => t.publicViews),
-        borderColor: "#38bdf8",
-        backgroundColor: "rgba(56, 189, 248, 0.12)",
+        borderColor: "#2997FF",
+        backgroundColor: "rgba(41, 151, 255, 0.12)",
         borderWidth: 2.5,
-        pointBackgroundColor: "#38bdf8",
+        pointBackgroundColor: "#2997FF",
         pointBorderColor: "#090d16",
         pointHoverBackgroundColor: "#ffffff",
-        pointHoverBorderColor: "#38bdf8",
+        pointHoverBorderColor: "#2997FF",
         pointRadius: visibleTrends.length <= 14 ? 4 : 2.5,
         pointHoverRadius: 6,
         tension: 0.38,
@@ -540,13 +540,13 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
       {
         label: "🛡️ My Admin Visits (Me)",
         data: visibleTrends.map((t) => t.adminViews),
-        borderColor: "#818cf8",
+        borderColor: "#0071E3",
         backgroundColor: "rgba(129, 140, 248, 0.08)",
         borderWidth: 2,
-        pointBackgroundColor: "#818cf8",
+        pointBackgroundColor: "#0071E3",
         pointBorderColor: "#090d16",
         pointHoverBackgroundColor: "#ffffff",
-        pointHoverBorderColor: "#818cf8",
+        pointHoverBorderColor: "#0071E3",
         pointRadius: visibleTrends.length <= 14 ? 4 : 2.5,
         pointHoverRadius: 6,
         borderDash: [5, 4],
@@ -563,8 +563,8 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
       {
         label: "🌐 Public Visitors (Others)",
         data: visibleTrends.map((t) => t.publicViews),
-        backgroundColor: "rgba(56, 189, 248, 0.8)",
-        borderColor: "#38bdf8",
+        backgroundColor: "rgba(41, 151, 255, 0.8)",
+        borderColor: "#2997FF",
         borderWidth: 1,
         borderRadius: 4,
       },
@@ -572,7 +572,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
         label: "🛡️ My Admin Visits (Me)",
         data: visibleTrends.map((t) => t.adminViews),
         backgroundColor: "rgba(129, 140, 248, 0.75)",
-        borderColor: "#818cf8",
+        borderColor: "#0071E3",
         borderWidth: 1,
         borderRadius: 4,
       },
@@ -661,7 +661,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
     datasets: [
       {
         data: [visitorSplit?.publicVisits || 0, visitorSplit?.adminVisits || 0],
-        backgroundColor: ["#38bdf8", "#818cf8"],
+        backgroundColor: ["#2997FF", "#0071E3"],
         borderColor: ["#090d16", "#090d16"],
         borderWidth: 3,
         hoverOffset: 6,
@@ -784,7 +784,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
             <div className={styles.metricValue}>{formatNumber(activeMetrics.totalUniqueVisitors)}</div>
             <Sparkline
               data={activeMetrics.sparklines?.uniqueVisitors || [1, 1, 1, 1, 1, 1, activeMetrics.totalUniqueVisitors]}
-              color="#38bdf8"
+              color="#2997FF"
               type="line"
               height={32}
             />
@@ -919,7 +919,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
                   ? [20, 25, 25, 30, 30, visitorSplit.publicPercentage]
                   : [70, 75, 75, 70, 70, visitorSplit.adminPercentage]
               }
-              color={segment === "others" ? "#38bdf8" : "#818cf8"}
+              color={segment === "others" ? "#2997FF" : "#0071E3"}
               type="bars"
               height={32}
             />
@@ -1176,8 +1176,8 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
                           width: `${Math.max(8, page.percentage)}%`,
                           background:
                             page.publicViews > page.adminViews
-                              ? "linear-gradient(90deg, #38bdf8, #818cf8)"
-                              : "linear-gradient(90deg, #818cf8, #a855f7)",
+                              ? "linear-gradient(90deg, #2997FF, #0071E3)"
+                              : "linear-gradient(90deg, #0071E3, #a855f7)",
                         }}
                       />
                     </div>
@@ -1268,7 +1268,7 @@ export default function AnalyticsDashboard({ initialData }: AnalyticsDashboardPr
                       className={styles.pageProgressBarFill}
                       style={{
                         width: `${Math.max(6, c.percentage)}%`,
-                        background: "linear-gradient(90deg, #10b981, #38bdf8)",
+                        background: "linear-gradient(90deg, #10b981, #2997FF)",
                       }}
                     />
                   </div>

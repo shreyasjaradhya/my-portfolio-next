@@ -181,7 +181,7 @@
 
 .statCardUnread {
   border-color: var(--text-accent);
-  background: rgba(56, 189, 248, 0.05);
+  background: rgba(41, 151, 255, 0.05);
 }
 
 .statCardUnread::before {
@@ -338,9 +338,9 @@
 }
 
 .statusUnread {
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(41, 151, 255, 0.1);
+  color: #2997FF;
+  border: 1px solid rgba(41, 151, 255, 0.2);
 }
 
 .statusRead {
