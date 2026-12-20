@@ -7,7 +7,11 @@ import ASMRStaticBackground from "@/components/ASMRStaticBackground";
 import ProjectReportContent from "@/components/ProjectReportContent";
 import { createPublicClient } from "@/lib/supabase/server";
 import { getProfile, getProjects } from "@/lib/supabase/queries";
-import { getProjectReport, PROJECT_REPORTS } from "@/data/projectReports";
+import {
+  getProjectReport,
+  mergeWithSupplementalProjects,
+  PROJECT_REPORTS,
+} from "@/data/projectReports";
 import type { Project } from "@/lib/supabase/types";
 import styles from "./page.module.css";
 
@@ -23,7 +27,7 @@ async function resolveProjectBySlug(slug: string): Promise<{
     getProjects(supabase),
   ]);
 
-  const dbProjects = projectsRes.data || [];
+  const dbProjects = mergeWithSupplementalProjects(projectsRes.data || []);
   let project =
     dbProjects.find((p) => p.slug === slug) || null;
 

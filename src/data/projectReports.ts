@@ -43,6 +43,15 @@ export interface ProjectReport {
   repoUrl?: string;
   documentDownloadUrl?: string;
   documentDownloadName?: string;
+  secondaryDownloadUrl?: string;
+  secondaryDownloadName?: string;
+  simulationCharts?: "solar-pv-suite";
+  codeSnippet?: {
+    title: string;
+    language: string;
+    code: string;
+    note?: string;
+  };
   abstract: string;
   aimOrProblem: string;
   metadata: ReportMetaItem[];
@@ -68,6 +77,321 @@ export interface ProjectReport {
 }
 
 export const PROJECT_REPORTS: Record<string, ProjectReport> = {
+  "solar-pv-mppt-harmonic-analyzer": {
+    slug: "solar-pv-mppt-harmonic-analyzer",
+    category: "MATLAB • Power Electronics & Signal Processing",
+    documentType: "Project Report (18 Pages) + Presentation (10 Slides) + MATLAB Code",
+    subtitle:
+      "Solar PV Array MPPT Controller and Grid Inverter Harmonic Analyzer Using MATLAB — single-diode I–V/P–V modeling, P&O MPPT tracking under step irradiance changes, and Base MATLAB FFT harmonic/THD analysis.",
+    courseOrContext: "EC3652-1: Problem Solving using MATLAB Laboratory — NMAM Institute of Technology, Nitte",
+    dateLabel: "November 2026",
+    documentDownloadUrl: "/docs/MATLAB_project_report_FINAL.pdf",
+    documentDownloadName: "MATLAB_project_report_FINAL.pdf",
+    secondaryDownloadUrl: "/docs/Solar_PV_MPPT_Harmonic_Analyzer.pptx",
+    secondaryDownloadName: "Solar_PV_MPPT_Harmonic_Analyzer.pptx",
+    simulationCharts: "solar-pv-suite",
+    authors: [
+      "J Shreyas Aradhya (NNM24EC065)",
+      "Anvidh J (NNM24EC064)",
+      "Kritin P (NNM24EC075)",
+      "Nithesh Rao (NNM24EC061)",
+    ],
+    mentorOrDept: "Department of Electronics & Communication Engineering (Academic Year 2025–2026)",
+    abstract:
+      "This project models, tracks, and analyses a solar photovoltaic (PV) array and a grid-tied inverter output inside a single Base MATLAB simulation platform using only core built-in functions (exp, fft, randn, plot). Module 1 evaluates single-diode I–V and P–V characteristics at 1000, 800, and 600 W/m². Module 2 implements a Perturb and Observe (P&O) Maximum Power Point Tracking (MPPT) controller across 200 steps with a mid-run irradiance drop from 1000 to 600 W/m². Module 3 synthesizes a 50 Hz, 230 Vrms inverter waveform injected with 3rd (150 Hz) and 5th (250 Hz) harmonics plus Gaussian line noise, then computes the single-sided FFT spectrum and Total Harmonic Distortion (THD).",
+    aimOrProblem:
+      "Solar PV arrays exhibit nonlinear I–V and P–V curves that shift dynamically with irradiance, wasting usable energy when operated away from the maximum power point. Simultaneously, grid-tied inverters introduce harmonic distortion and noise that degrade power quality. The objective is to model the PV array, implement P&O MPPT under a step irradiance change, and quantify inverter THD using Base MATLAB FFT.",
+    metadata: [
+      { label: "Course Code", value: "EC3652-1 (MATLAB Laboratory)" },
+      { label: "Peak Power (STC)", value: "240.66 W @ 1000 W/m² (V_oc = 34.29 V)" },
+      { label: "MPPT Algorithm", value: "Perturb & Observe (V₀ = 10 V, ΔV = 0.5 V)" },
+      { label: "Inverter Signal", value: "50 Hz, 230 Vrms + 3rd/5th Harmonics + Noise" },
+      { label: "Harmonic THD", value: "≈ 12.6% (Target 12.39% | IEEE 519: ≤ 5%)" },
+      { label: "Toolbox Scope", value: "Base MATLAB Only (exp, fft, randn, plot)" },
+    ],
+    architectureStages: [
+      {
+        step: "01",
+        title: "Single-Diode PV Array Model",
+        detail:
+          "Sweeps voltage V_pv from 0 to 45 V in 0.5 V steps using I = max(0, I_ph − I_s·(exp(V/V_t) − 1)) with I_s = 10⁻⁹ A and V_t = 1.5 V, computing P = V × I.",
+      },
+      {
+        step: "02",
+        title: "Multi-Irradiance Characterization",
+        detail:
+          "Evaluates I_ph = [8.5, 6.8, 5.1] A corresponding to 1000, 800, and 600 W/m², generating overlaid I–V and P–V characteristic curves.",
+      },
+      {
+        step: "03",
+        title: "P&O MPPT Controller Simulation",
+        detail:
+          "Runs 200 discrete steps starting from V₀ = 10 V with fixed step size ΔV = 0.5 V clamped within [0, 40] V, subjecting the array to a step irradiance drop (1000 → 600 W/m²) at step t = 100.",
+      },
+      {
+        step: "04",
+        title: "Grid Inverter Signal Synthesis",
+        detail:
+          "Generates a 100 ms waveform sampled at F_s = 10 kHz combining a 50 Hz fundamental (230 Vrms / 325.27 V peak), 3rd harmonic (+35 V at 150 Hz), 5th harmonic (+20 V at 250 Hz), and Gaussian noise (σ = 15 V).",
+      },
+      {
+        step: "05",
+        title: "Single-Sided FFT & THD Evaluation",
+        detail:
+          "Applies Base MATLAB fft(), scales the single-sided magnitude spectrum P1 over 0–400 Hz, extracts V₁, V₃, and V₅ peaks, and calculates THD = √(V₃² + V₅²) / V₁ × 100%.",
+      },
+    ],
+    designSpecs: {
+      title: "Governing Equations & Simulation Parameters",
+      rows: [
+        {
+          parameter: "Photocurrent Scaling",
+          formulaOrMethod: "I_ph(G) = I_ph,STC × (G / 1000)",
+          targetValue: "8.50 / 6.80 / 5.10 A",
+          notes: "Evaluated at 1000, 800, and 600 W/m²",
+        },
+        {
+          parameter: "Single-Diode I–V & Power",
+          formulaOrMethod: "I = max(0, I_ph − I_s(e^(V/V_t) − 1)); P = V·I",
+          targetValue: "I_s = 1×10⁻⁹ A, V_t = 1.5 V",
+          notes: "Voltage sweep 0:0.5:45 V; negative current clipped to 0 A",
+        },
+        {
+          parameter: "Perturb & Observe Logic",
+          formulaOrMethod: "ΔP = P(k)−P(k−1); ΔV = V(k)−V(k−1)",
+          targetValue: "V₀ = 10 V, ΔV = 0.5 V, 200 steps",
+          notes: "Irradiance step drop G = 8.5 → 5.1 A at t = 100; bounded [0, 40] V",
+        },
+        {
+          parameter: "Distorted Inverter Voltage",
+          formulaOrMethod: "325.27 sin(2π·50t) + 35 sin(2π·150t) + 20 sin(2π·250t) + 15·randn",
+          targetValue: "F_s = 10,000 Hz, Duration = 100 ms",
+          notes: "Models 230 Vrms grid supply with 3rd/5th harmonics & Gaussian line noise",
+        },
+        {
+          parameter: "Total Harmonic Distortion",
+          formulaOrMethod: "THD = √(V₃² + V₅²) / V₁ × 100%",
+          targetValue: "12.39% theoretical / ≈ 12.6% simulated",
+          notes: "Exceeds IEEE Std 519-2022 5% harmonic distortion limit",
+        },
+      ],
+    },
+    componentsOrStack: [
+      { name: "Module 1: PV Array Modelling", purpose: "Single-diode I–V and P–V curve generation across 1000, 800, and 600 W/m²" },
+      { name: "Module 2: P&O MPPT Controller", purpose: "Closed-loop perturbation logic tracking operating voltage across irradiance transitions" },
+      { name: "Module 3: Harmonic Analyzer (FFT)", purpose: "Time-domain waveform synthesis and single-sided Fourier spectrum analysis up to 400 Hz" },
+      { name: "Base MATLAB Core Functions", purpose: "Zero external toolboxes required — implemented purely with exp, fft, randn, and plot" },
+    ],
+    testAndSimulation: {
+      title: "MATLAB Simulation Results vs. Analytical Targets (Table 4.1)",
+      tools: ["Base MATLAB", "FFT Spectrum", "Single-Diode Model"],
+      cases: [
+        {
+          name: "I_sc (1000 / 800 / 600 W/m²)",
+          inputCondition: "Short-circuit condition (V = 0 V)",
+          expectedOutcome: "8.50 / 6.80 / 5.10 A",
+          observedResult: "8.50 / 6.80 / 5.10 A (exact linear scaling with G)",
+        },
+        {
+          name: "Open-Circuit Voltage V_oc",
+          inputCondition: "STC irradiance (1000 W/m², I = 0 A)",
+          expectedOutcome: "34.29 V",
+          observedResult: "34.29 V",
+        },
+        {
+          name: "Peak Power P_mp (1000 / 800 / 600 W/m²)",
+          inputCondition: "Sweep 0–45 V across three irradiance levels",
+          expectedOutcome: "240.66 W / 190.36 W / 140.68 W",
+          observedResult: "240.66 W / 190.36 W / 140.68 W",
+        },
+        {
+          name: "MPPT Tracking Convergence & Efficiency",
+          inputCondition: "200 steps, V₀ = 10 V, ΔV = 0.5 V, step drop at t = 100",
+          expectedOutcome: "≤ 40 steps start-up | < 5 steps re-track | > 99.0% efficiency",
+          observedResult: "39 steps start-up | 1–2 steps re-track | ≈ 99.8% efficiency (report summary)",
+        },
+        {
+          name: "Fundamental & Harmonic Peaks (V₁ / V₃ / V₅)",
+          inputCondition: "100 ms distorted 50 Hz inverter waveform with noise",
+          expectedOutcome: "325.27 V (50 Hz) / 35.00 V (150 Hz) / 20.00 V (250 Hz)",
+          observedResult: "≈ 325.6 V / ≈ 35.6 V / ≈ 20.3 V resolved cleanly despite σ = 15 V noise",
+        },
+        {
+          name: "Total Harmonic Distortion (THD)",
+          inputCondition: "Computed from single-sided FFT bins at 50, 150, 250 Hz",
+          expectedOutcome: "12.39% theoretical",
+          observedResult: "≈ 12.6% simulated (exceeds 5% IEEE Std 519 limit — filtering required)",
+        },
+      ],
+      observations: [
+        "Short-circuit current scales linearly with solar irradiance, lowering P_max from 240.66 W (1000 W/m²) to 140.68 W (600 W/m²).",
+        "A fixed P&O step size ΔV = 0.5 V illustrates the classic tracking speed vs. steady-state oscillation ripple trade-off.",
+        "Base MATLAB FFT reliably resolves 50 Hz, 150 Hz, and 250 Hz tones from Gaussian noise (σ = 15 V), flagging THD ≈ 12.6% as non-compliant with the 5% IEEE Std 519 grid limit.",
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: "Engineering Notes & Script Comparison",
+        summary:
+          "The full MATLAB script below is preserved verbatim from the project submission alongside notes contrasting it with the report chapter listing (Chapter 3, pp. 10–11).",
+        bullets: [
+          "The report listing saves V_old = V_curr before perturbing and evaluates dV >= 0 to prevent zero-step stall, whereas the raw snippet below updates V_prev = V_curr directly after stepping.",
+          "Chapter 3 of the PDF report also appends automated command-window prints for V₁, V₃, V₅, and computed THD_percent.",
+          "All three simulation outputs (I–V/P–V curves, P&O MPPT response, and time-domain + FFT plots) run natively in Base MATLAB with zero add-on toolboxes.",
+        ],
+      },
+    ],
+    codeSnippet: {
+      title: "Full MATLAB Simulation Script (Provided Source)",
+      language: "matlab",
+      code: `%% Solar PV Array MPPT Tracking & Grid Harmonic Analyzer
+clear; clc; close all;
+
+%% 1. Solar Panel Characteristics (I-V and P-V Curves)
+V_pv = 0:0.5:45;                   % Voltage range (V)
+I_ph = [8.5, 6.8, 5.1];             % Photocurrent for 1000, 800, 600 W/m^2
+Is = 1e-9;                          % Diode reverse saturation current (A)
+Vt = 1.5;                           % Thermal voltage factor
+
+figure('Name', 'Solar PV Characteristics', 'Position', [100 100 1000 400]);
+subplot(1,2,1); hold on;
+subplot(1,2,2); hold on;
+
+colors = ['r', 'g', 'b'];
+for k = 1:length(I_ph)
+    % Non-linear PV Diode Equation: I = Iph - Is*(exp(V/Vt) - 1)
+    I_pv = I_ph(k) - Is * (exp(V_pv / Vt) - 1);
+    I_pv = max(0, I_pv); % Current cannot be negative
+    P_pv = V_pv .* I_pv; % Power calculation
+    
+    subplot(1,2,1);
+    plot(V_pv, I_pv, colors(k), 'LineWidth', 1.5);
+    subplot(1,2,2);
+    plot(V_pv, P_pv, colors(k), 'LineWidth', 1.5);
+end
+
+subplot(1,2,1); title('I-V Characteristics'); xlabel('Voltage (V)'); ylabel('Current (A)'); grid on;
+legend('1000 W/m^2', '800 W/m^2', '600 W/m^2');
+subplot(1,2,2); title('P-V Characteristics'); xlabel('Voltage (V)'); ylabel('Power (W)'); grid on;
+legend('1000 W/m^2', '800 W/m^2', '600 W/m^2');
+
+%% 2. Real-Time Maximum Power Point Tracking (Perturb & Observe)
+% Simulation parameters under dynamically changing irradiance
+steps = 200;
+V_curr = 10;           % Initial voltage
+delta_V = 0.5;         % Perturb step size
+P_prev = 0; V_prev = 0;
+
+V_mppt = zeros(1, steps);
+P_mppt = zeros(1, steps);
+
+for t = 1:steps
+    % Irradiance drops midway through simulation
+    if t < 100
+        G = 8.5; % High irradiance
+    else
+        G = 5.1; % Low irradiance
+    end
+    
+    % Measure current and power
+    I_curr = max(0, G - Is*(exp(V_curr/Vt) - 1));
+    P_curr = V_curr * I_curr;
+    
+    % Perturb & Observe (P&O) State Logic
+    dP = P_curr - P_prev;
+    dV = V_curr - V_prev;
+    
+    if dP > 0
+        if dV > 0, V_curr = V_curr + delta_V; else, V_curr = V_curr - delta_V; end
+    else
+        if dV > 0, V_curr = V_curr - delta_V; else, V_curr = V_curr + delta_V; end
+    end
+    
+    % Boundary constraints
+    V_curr = max(0, min(40, V_curr));
+    
+    % Store history
+    V_mppt(t) = V_curr;
+    V_prev = V_curr;
+
+    P_mppt(t) = P_curr;
+    P_prev = P_curr;
+end
+
+figure('Name', 'MPPT Tracking Response');
+subplot(2,1,1); plot(P_mppt, 'b', 'LineWidth', 1.5);
+title('Extracted PV Power via P&O MPPT Algorithm'); ylabel('Power (W)'); grid on;
+subplot(2,1,2); plot(V_mppt, 'm', 'LineWidth', 1.5);
+title('Operating Point Voltage Adaptation'); xlabel('Time Step'); ylabel('Voltage (V)'); grid on;
+
+%% 3. Inverter Synthesis & Harmonic Spectrum Analysis (Base MATLAB FFT)
+Fs = 10000;              % Sampling frequency (Hz)
+t_vec = 0:1/Fs:0.1;       % 100 ms duration
+f_grid = 50;              % 50 Hz Grid Frequency
+
+% Ideal Inverter Output Voltage Waveform
+v_grid = 230 * sqrt(2) * sin(2 * pi * f_grid * t_vec);
+
+% Add 3rd and 5th Harmonics + Gaussian Line Noise
+v_distorted = v_grid + 35 * sin(2*pi*3*f_grid*t_vec) + 20 * sin(2*pi*5*f_grid*t_vec) + 15 * randn(size(t_vec));
+
+% Base MATLAB FFT Fourier Spectrum Analysis
+N = length(v_distorted);
+Y = fft(v_distorted);
+P2 = abs(Y / N);
+P1 = P2(1:floor(N/2)+1);
+P1(2:end-1) = 2 * P1(2:end-1);
+f_axis = Fs * (0:(N/2)) / N;
+
+figure('Name', 'Grid Signal & Frequency Spectrum');
+subplot(2,1,1);
+plot(t_vec * 1000, v_distorted, 'r', 'LineWidth', 1.2);
+title('Synthesized Inverter Output Signal with Harmonics and Noise');
+xlabel('Time (ms)'); ylabel('Voltage (V)'); grid on;
+
+subplot(2,1,2);
+plot(f_axis, P1, 'b', 'LineWidth', 1.5);
+xlim([0 400]); % View up to 400 Hz
+title('Frequency Spectrum (Base MATLAB FFT Analysis)');
+xlabel('Frequency (Hz)'); ylabel('Magnitude (|V|)'); grid on;`,
+    },
+    achievementsOrOutcomes: [
+      "Captured single-diode PV array I–V and P–V characteristics accurately at 1000, 800, and 600 W/m² (P_max: 240.66 W, 190.36 W, 140.68 W).",
+      "Implemented closed-loop P&O MPPT voltage control across a dynamic step irradiance change using Base MATLAB.",
+      "Resolved 50 Hz, 150 Hz, and 250 Hz inverter components cleanly with FFT despite Gaussian noise, identifying THD ≈ 12.6% (> 5% IEEE 519 threshold).",
+      "Unified photovoltaic modelling, control logic, and harmonic power-quality analysis inside one toolbox-free MATLAB script.",
+    ],
+    futureScope: [
+      "Replace fixed-step P&O with adaptive variable-step P&O or Incremental Conductance (IncCond) to suppress steady-state oscillation ripple.",
+      "Incorporate cell temperature dependence and series/shunt parasitic resistances into a complete five-parameter PV model.",
+      "Design and simulate a passive LCL or active notch filter stage to attenuate 3rd and 5th harmonics below the 5% IEEE Std 519-2022 limit.",
+      "Extend to Simulink switching-level DC–DC boost converter and PWM inverter hardware-in-the-loop verification.",
+    ],
+    references: [
+      {
+        label: "[1] Villalva, Gazoli & Filho (2009)",
+        detail: "Comprehensive Approach to Modeling and Simulation of Photovoltaic Arrays, IEEE Trans. Power Electron., vol. 24, no. 5, pp. 1198–1208.",
+      },
+      {
+        label: "[2] Femia et al. (2005)",
+        detail: "Optimization of Perturb and Observe Maximum Power Point Tracking Method, IEEE Trans. Power Electron., vol. 20, no. 4, pp. 963–973.",
+      },
+      {
+        label: "[3] Oppenheim & Schafer (2009)",
+        detail: "Discrete-Time Signal Processing, 3rd ed., Prentice Hall.",
+      },
+      {
+        label: "[4] MathWorks Documentation",
+        detail: "MATLAB Documentation – Signal Processing and Numerical Computation.",
+        url: "https://www.mathworks.com/help/matlab/",
+      },
+      {
+        label: "[5] IEEE Std 519-2022",
+        detail: "IEEE Standard for Harmonic Control in Electric Power Systems, IEEE Power and Energy Society, 2022.",
+      },
+    ],
+  },
+
   "frequency-selective-circuit": {
     slug: "frequency-selective-circuit",
     category: "Analog Electronics Circuits (AEC)",
@@ -1154,6 +1478,9 @@ export function getProjectReport(project: Pick<Project, "slug" | "title">): Proj
   }
 
   const normalized = `${project.slug || ""} ${project.title || ""}`.toLowerCase();
+  if (normalized.includes("solar") || normalized.includes("mppt") || normalized.includes("harmonic")) {
+    return PROJECT_REPORTS["solar-pv-mppt-harmonic-analyzer"];
+  }
   if (normalized.includes("frequency-selective")) return PROJECT_REPORTS["frequency-selective-circuit"];
   if (normalized.includes("hospital management") || normalized.includes("python")) {
     return PROJECT_REPORTS["hospital-management-system-python"];
@@ -1168,4 +1495,43 @@ export function getProjectReport(project: Pick<Project, "slug" | "title">): Proj
   if (normalized.includes("reactor")) return PROJECT_REPORTS["reactor-temperature-control"];
 
   return null;
+}
+
+/**
+ * Repo-managed projects that appear immediately in the portfolio even before
+ * being inserted into Supabase. If a matching slug is later added in Supabase
+ * Admin, the database entry takes precedence automatically.
+ */
+export const SUPPLEMENTAL_PROJECTS: Project[] = [
+  {
+    id: "solar-pv-mppt-harmonic-analyzer",
+    title: "Solar PV MPPT & Grid Harmonic Analyzer",
+    slug: "solar-pv-mppt-harmonic-analyzer",
+    description:
+      "MATLAB simulation unifying single-diode solar PV I–V/P–V modeling, P&O MPPT tracking under step irradiance drops, and Base MATLAB FFT harmonic/THD analysis.",
+    detailed_description:
+      "Developed for EC3652-1 (Problem Solving using MATLAB Laboratory) at NMAM Institute of Technology, Nitte (November 2026) with team members J Shreyas Aradhya, Anvidh J, Kritin P, and Nithesh Rao.\n\nIncludes full single-diode equations (1000, 800, 600 W/m²), 200-step P&O MPPT control, 50 Hz inverter harmonic synthesis (3rd & 5th harmonics + Gaussian noise), Base MATLAB FFT analysis, 18-page PDF project report, and 10-slide presentation deck.",
+    technologies: [
+      "MATLAB",
+      "Solar PV",
+      "MPPT (P&O)",
+      "FFT",
+      "Power Electronics",
+      "Signal Processing",
+    ],
+    image_url: "/images/projects/solar-pv-mppt-harmonic-analyzer.webp",
+    github_url: null,
+    live_url: null,
+    featured: true,
+    display_order: 0,
+    created_at: "2026-11-01T00:00:00.000Z",
+    updated_at: "2026-11-01T00:00:00.000Z",
+  },
+];
+
+export function mergeWithSupplementalProjects(dbProjects: Project[]): Project[] {
+  const existingSlugs = new Set(dbProjects.map((p) => p.slug));
+  const extras = SUPPLEMENTAL_PROJECTS.filter((p) => !existingSlugs.has(p.slug));
+  if (extras.length === 0) return dbProjects;
+  return [...extras, ...dbProjects].sort((a, b) => a.display_order - b.display_order);
 }

@@ -8,6 +8,7 @@ import type { Project } from "@/lib/supabase/types";
 import type { ProjectReport } from "@/data/projectReports";
 import { GitHubIcon } from "./SocialIcons";
 import { trackAnalyticsEvent } from "./analytics/AnalyticsTracker";
+import SolarPvCharts from "./SolarPvCharts";
 
 type ReportTab = "all" | "architecture" | "specs" | "testing";
 
@@ -27,6 +28,17 @@ export default function ProjectReportContent({
   mode = "modal",
 }: ProjectReportContentProps) {
   const [activeTab, setActiveTab] = useState<ReportTab>("all");
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  };
 
   const showOverview = activeTab === "all";
   const showArchitecture = activeTab === "all" || activeTab === "architecture";
@@ -146,6 +158,16 @@ export default function ProjectReportContent({
               className={styles.secondaryActionBtn}
             >
               <span>Download Original {report.documentDownloadName?.endsWith('.pptx') ? 'PPTX' : 'PDF'} ↓</span>
+            </a>
+          )}
+          {report?.secondaryDownloadUrl && (
+            <a
+              href={report.secondaryDownloadUrl}
+              download={report.secondaryDownloadName || true}
+              onClick={() => trackAnalyticsEvent(`/projects/${project.slug} [Downloaded Document: ${report.secondaryDownloadName || 'PPTX'}]`)}
+              className={styles.secondaryActionBtn}
+            >
+              <span>Download {report.secondaryDownloadName?.endsWith('.pptx') ? 'PPTX Slides' : 'Report PDF'} ↓</span>
             </a>
           )}
           {project.live_url && (
@@ -316,6 +338,10 @@ export default function ProjectReportContent({
                 </table>
               </div>
 
+              {report.simulationCharts === "solar-pv-suite" && (
+                <SolarPvCharts />
+              )}
+
               {report.testAndSimulation.observations.length > 0 && (
                 <div className={styles.observationsBox}>
                   <h3 className={styles.subHeading}>Key Experimental Observations</h3>
@@ -345,6 +371,29 @@ export default function ProjectReportContent({
                   )}
                 </section>
               ))}
+
+              {report.codeSnippet && (
+                <section className={styles.sectionCard}>
+                  <h2 className={styles.sectionHeading}>{report.codeSnippet.title}</h2>
+                  <div className={styles.codeBlockWrap}>
+                    <div className={styles.codeBlockBar}>
+                      <span className={styles.codeLangBadge}>
+                        {report.codeSnippet.language.toUpperCase()}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode(report.codeSnippet!.code)}
+                        className={styles.copyCodeBtn}
+                      >
+                        {copiedCode ? "Copied!" : "Copy Code"}
+                      </button>
+                    </div>
+                    <pre className={styles.codePre}>
+                      <code>{report.codeSnippet.code}</code>
+                    </pre>
+                  </div>
+                </section>
+              )}
 
               <div className={styles.dualGrid}>
                 <section className={styles.sectionCard}>
