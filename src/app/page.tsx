@@ -14,6 +14,7 @@ import GuideAssistant from "@/components/guide/GuideAssistant";
 import WinterTheme from "@/components/WinterTheme";
 import { createPublicClient } from "@/lib/supabase/server";
 import { mergeWithSupplementalProjects } from "@/data/projectReports";
+import { mergeWithSupplementalExperiences } from "@/data/experiences";
 
 import { 
   getProfile, 
@@ -52,6 +53,7 @@ export default async function Home() {
   ]);
 
   const allProjects = mergeWithSupplementalProjects(projectsRes.data || []);
+  const allExperiences = mergeWithSupplementalExperiences(experiencesRes.data || []);
 
   return (
     <>
@@ -62,12 +64,12 @@ export default async function Home() {
         <About 
           profile={profileRes.data} 
           education={educationRes.data || []} 
-          experiences={experiencesRes.data || []}
+          experiences={allExperiences}
           projectsCount={allProjects.length}
         />
         <Skills skills={skillsRes.data || []} />
         <Projects projects={allProjects} />
-        <Experience experiences={experiencesRes.data || []} />
+        <Experience experiences={allExperiences} />
         <Certifications certifications={certificationsRes.data || []} />
         <Achievements achievements={achievementsRes.data || []} />
         <Testimonials testimonials={testimonialsRes.data || []} />
