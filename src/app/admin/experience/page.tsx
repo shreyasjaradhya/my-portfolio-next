@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdminAuth } from "@/lib/supabase/adminAuth";
 import { getExperiences } from "@/lib/supabase/queries";
+import { mergeWithSupplementalExperiences } from "@/data/experiences";
 import ExperienceManager from "./ExperienceManager";
 import styles from "./experience.module.css";
 
@@ -38,7 +39,7 @@ export default async function AdminExperiencePage() {
       </header>
 
       <main className={styles.main}>
-        <ExperienceManager initialExperiences={experiences || []} />
+        <ExperienceManager initialExperiences={mergeWithSupplementalExperiences(experiences || [])} />
       </main>
     </div>
   );

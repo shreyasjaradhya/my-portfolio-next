@@ -1530,6 +1530,10 @@ export const SUPPLEMENTAL_PROJECTS: Project[] = [
   },
 ];
 
+export function isSupplementalProjectId(id: string): boolean {
+  return SUPPLEMENTAL_PROJECTS.some((p) => p.id === id);
+}
+
 export function mergeWithSupplementalProjects(dbProjects: Project[]): Project[] {
   const existingSlugs = new Set(dbProjects.map((p) => p.slug));
   const extras = SUPPLEMENTAL_PROJECTS.filter((p) => !existingSlugs.has(p.slug));

@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
-import type { Message } from "@/lib/supabase/types";
+import type { Experience, Message, Project } from "@/lib/supabase/types";
+import { mergeWithSupplementalProjects } from "@/data/projectReports";
+import { mergeWithSupplementalExperiences } from "@/data/experiences";
 
 export interface DashboardStats {
   projectsCount: number;
@@ -44,9 +46,9 @@ export async function getDashboardStats(forceFresh = false): Promise<DashboardSt
 
   try {
     const results = await Promise.allSettled([
-      supabase.from("projects").select("*", { count: "exact", head: true }),
+      supabase.from("projects").select("id, slug"),
       supabase.from("skills").select("*", { count: "exact", head: true }),
-      supabase.from("experiences").select("*", { count: "exact", head: true }),
+      supabase.from("experiences").select("id, title, organization"),
       supabase.from("education").select("*", { count: "exact", head: true }),
       supabase.from("certifications").select("*", { count: "exact", head: true }),
       supabase.from("achievements").select("*", { count: "exact", head: true }),
@@ -56,9 +58,13 @@ export async function getDashboardStats(forceFresh = false): Promise<DashboardSt
       supabase.from("messages").select("*").order("created_at", { ascending: false }).limit(5),
     ]);
 
-    if (results[0].status === "fulfilled") projectsCount = results[0].value.count ?? 0;
+    if (results[0].status === "fulfilled") {
+      projectsCount = mergeWithSupplementalProjects((results[0].value.data as Project[]) || []).length;
+    }
     if (results[1].status === "fulfilled") skillsCount = results[1].value.count ?? 0;
-    if (results[2].status === "fulfilled") experiencesCount = results[2].value.count ?? 0;
+    if (results[2].status === "fulfilled") {
+      experiencesCount = mergeWithSupplementalExperiences((results[2].value.data as Experience[]) || []).length;
+    }
     if (results[3].status === "fulfilled") educationCount = results[3].value.count ?? 0;
     if (results[4].status === "fulfilled") certificationsCount = results[4].value.count ?? 0;
     if (results[5].status === "fulfilled") achievementsCount = results[5].value.count ?? 0;

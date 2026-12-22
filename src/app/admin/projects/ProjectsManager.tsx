@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import type { Project } from "@/lib/supabase/types";
+import { isSupplementalProjectId } from "@/data/projectReports";
 import styles from "./projects.module.css";
 import { revalidateHomepage } from "../actions";
 
@@ -308,7 +309,7 @@ export default function ProjectsManager({ initialProjects }: { initialProjects: 
 
       let saveError;
 
-      if (editingProject) {
+      if (editingProject && !isSupplementalProjectId(editingProject.id)) {
         const optimisticProject: Project = {
           ...editingProject,
           ...payload,
@@ -337,8 +338,12 @@ export default function ProjectsManager({ initialProjects }: { initialProjects: 
 
         if (error) throw error;
         if (newProj) {
-          // 0ms instant UI update
-          setProjects(prev => [newProj as Project, ...prev]);
+          // Replace supplemental entry if promoting, otherwise prepend
+          setProjects(prev =>
+            editingProject
+              ? prev.map(p => p.id === editingProject.id ? (newProj as Project) : p)
+              : [newProj as Project, ...prev]
+          );
         }
         setIsFormOpen(false);
       }
@@ -425,6 +430,11 @@ export default function ProjectsManager({ initialProjects }: { initialProjects: 
             <p className={styles.projectDesc}>{project.description}</p>
             
             <div className={styles.badges}>
+              {isSupplementalProjectId(project.id) && (
+                <span className={styles.badge} style={{ borderColor: "rgba(41,151,255,0.45)", color: "#2997FF" }}>
+                  Built-in • Click Edit &amp; Save to Sync DB
+                </span>
+              )}
               {project.featured && <span className={`${styles.badge} ${styles.featuredBadge}`}>Featured</span>}
               <span className={styles.badge}>Order: {project.display_order}</span>
               {project.technologies && project.technologies.length > 0 && (
@@ -433,8 +443,12 @@ export default function ProjectsManager({ initialProjects }: { initialProjects: 
             </div>
 
             <div className={styles.cardActions}>
-              <button onClick={() => openEditForm(project)} className={styles.editBtn}>Edit</button>
-              <button onClick={() => confirmDelete(project.id)} className={styles.deleteBtn}>Delete</button>
+              <button onClick={() => openEditForm(project)} className={styles.editBtn}>
+                {isSupplementalProjectId(project.id) ? "Edit / Sync to DB" : "Edit"}
+              </button>
+              {!isSupplementalProjectId(project.id) && (
+                <button onClick={() => confirmDelete(project.id)} className={styles.deleteBtn}>Delete</button>
+              )}
             </div>
           </div>
         ))}

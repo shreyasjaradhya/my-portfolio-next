@@ -159,6 +159,10 @@ export const SUPPLEMENTAL_EXPERIENCES: Experience[] = [
   },
 ];
 
+export function isSupplementalExperienceId(id: string): boolean {
+  return SUPPLEMENTAL_EXPERIENCES.some((e) => e.id === id);
+}
+
 export function mergeWithSupplementalExperiences(dbExperiences: Experience[]): Experience[] {
   const existingKeys = new Set(
     dbExperiences.map((e) => `${e.id} ${e.title}`.toLowerCase())

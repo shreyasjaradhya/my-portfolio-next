@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import type { Experience } from "@/lib/supabase/types";
+import { isSupplementalExperienceId } from "@/data/experiences";
 import styles from "./experience.module.css";
 import { revalidateHomepage } from "../actions";
 
@@ -245,7 +246,7 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
         updated_at: new Date().toISOString()
       };
 
-      if (editingExperience) {
+      if (editingExperience && !isSupplementalExperienceId(editingExperience.id)) {
         const optimisticExp: Experience = {
           ...editingExperience,
           ...payload,
@@ -293,8 +294,12 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
 
         if (error) throw error;
         if (newExp) {
-          // 0ms instant UI update
-          setExperiences(prev => [newExp as Experience, ...prev]);
+          // Replace supplemental entry if promoting, otherwise prepend
+          setExperiences(prev =>
+            editingExperience
+              ? prev.map(e => e.id === editingExperience.id ? (newExp as Experience) : e)
+              : [newExp as Experience, ...prev]
+          );
         }
         setIsFormOpen(false);
       }
@@ -382,6 +387,11 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
             </div>
 
             <div className={styles.metaRow}>
+              {isSupplementalExperienceId(exp.id) && (
+                <span className={styles.metaItem} style={{ color: "#2997FF", fontWeight: 600 }}>
+                  ● Built-in • Click Edit &amp; Save to Sync DB
+                </span>
+              )}
               {exp.location && (
                 <span className={styles.metaItem}>📍 {exp.location}</span>
               )}
@@ -403,8 +413,12 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
             )}
 
             <div className={styles.cardActions}>
-              <button onClick={() => openEditForm(exp)} className={styles.editBtn}>Edit</button>
-              <button onClick={() => confirmDelete(exp.id)} className={styles.deleteBtn}>Delete</button>
+              <button onClick={() => openEditForm(exp)} className={styles.editBtn}>
+                {isSupplementalExperienceId(exp.id) ? "Edit / Sync to DB" : "Edit"}
+              </button>
+              {!isSupplementalExperienceId(exp.id) && (
+                <button onClick={() => confirmDelete(exp.id)} className={styles.deleteBtn}>Delete</button>
+              )}
             </div>
           </div>
         ))}

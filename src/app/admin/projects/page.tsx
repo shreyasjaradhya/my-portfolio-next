@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdminAuth } from "@/lib/supabase/adminAuth";
 import { getProjects } from "@/lib/supabase/queries";
+import { mergeWithSupplementalProjects } from "@/data/projectReports";
 import ProjectsManager from "./ProjectsManager";
 import styles from "./projects.module.css";
 
@@ -38,7 +39,7 @@ export default async function AdminProjectsPage() {
       </header>
 
       <main className={styles.main}>
-        <ProjectsManager initialProjects={projects || []} />
+        <ProjectsManager initialProjects={mergeWithSupplementalProjects(projects || [])} />
       </main>
     </div>
   );
