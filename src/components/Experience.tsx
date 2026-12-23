@@ -75,8 +75,9 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
             const roleType = exp.title.toLowerCase().includes("intern") ? "Internship" : "Experience";
             const badgeLabel = exp.organization || roleType;
             const activeIdx = cardPhotoIdx[exp.id] ?? 0;
-            const heroPhoto = detail?.photos[activeIdx]?.src || exp.image_url;
-            const heroPosition = detail?.photos[activeIdx]?.objectPosition || "center";
+            const showCardCarousel = Boolean(detail && !detail.hideCardCarousel && detail.photos.length > 1);
+            const heroPhoto = detail?.coverImage || detail?.photos[activeIdx]?.src || exp.image_url;
+            const heroPosition = detail?.coverImage ? "center" : detail?.photos[activeIdx]?.objectPosition || "center";
 
             return (
               <motion.div
@@ -107,20 +108,38 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                     <span>{badgeLabel}</span>
                   </div>
 
-                  {detail && detail.photos.length > 1 && (
+                  {showCardCarousel && detail && (
                     <span className={styles.photoCountBadge}>
                       {detail.photos.length} Photos
                     </span>
                   )}
 
-                  {heroPhoto ? (
+                  {showCardCarousel && detail ? (
+                    <div className={styles.bannerSlides}>
+                      {detail.photos.map((photo, pIdx) => (
+                        <img
+                          key={photo.src}
+                          src={photo.src}
+                          alt={photo.alt}
+                          className={`${styles.experienceImage} ${styles.experienceSlide} ${
+                            activeIdx === pIdx ? styles.experienceSlideActive : ""
+                          }`}
+                          style={{ objectPosition: photo.objectPosition || "center" }}
+                          loading="eager"
+                          decoding="async"
+                          fetchPriority={pIdx === 0 ? "high" : "auto"}
+                        />
+                      ))}
+                    </div>
+                  ) : heroPhoto ? (
                     <img
-                      key={heroPhoto}
                       src={heroPhoto}
-                      alt={detail?.photos[activeIdx]?.alt || exp.title}
-                      className={`${styles.experienceImage} ${styles.experienceImageFade}`}
+                      alt={exp.title}
+                      className={styles.experienceImage}
                       style={{ objectPosition: heroPosition }}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                     />
                   ) : (
                     <div className={styles.placeholderImage}>
@@ -132,7 +151,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                   )}
 
                   {/* Minimal Apple-style hover chevrons & pill dots inside banner */}
-                  {detail && detail.photos.length > 1 && (
+                  {showCardCarousel && detail && (
                     <>
                       <button
                         type="button"
@@ -289,14 +308,21 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                 {/* Interactive 3-Photo Gallery */}
                 <div className={styles.galleryStage}>
                   <div className={styles.galleryMainWrap}>
-                    <img
-                      src={activeDetail.detail.photos[modalPhotoIdx].src}
-                      alt={activeDetail.detail.photos[modalPhotoIdx].alt}
-                      className={styles.galleryMainImg}
-                      style={{
-                        objectPosition: activeDetail.detail.photos[modalPhotoIdx].objectPosition || "center",
-                      }}
-                    />
+                    {activeDetail.detail.photos.map((photo, idx) => (
+                      <img
+                        key={photo.src}
+                        src={photo.src}
+                        alt={photo.alt}
+                        className={`${styles.galleryMainImg} ${styles.gallerySlide} ${
+                          modalPhotoIdx === idx ? styles.gallerySlideActive : ""
+                        }`}
+                        style={{
+                          objectPosition: photo.objectPosition || "center",
+                        }}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    ))}
                     {activeDetail.detail.photos.length > 1 && (
                       <>
                         <button
@@ -384,7 +410,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                         download={activeDetail.detail.pitchDeckName || true}
                         className={styles.modalSecondaryBtn}
                       >
-                        Download PPT Deck (PDF) ↓
+                        {activeDetail.detail.pitchDeckLabel || "Download PPT Deck (PDF) ↓"}
                       </a>
                     )}
                     {activeDetail.detail.reportPdfUrl && (
@@ -393,7 +419,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                         download={activeDetail.detail.reportPdfName || true}
                         className={styles.modalSecondaryBtn}
                       >
-                        Download Full Report (PDF) ↓
+                        {activeDetail.detail.reportPdfLabel || "Download Full Report (PDF) ↓"}
                       </a>
                     )}
                   </div>
@@ -412,18 +438,18 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                 {/* Overview & Problem Statement */}
                 <div className={styles.dualGrid}>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>Solution Overview</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.overviewTitle || "Solution Overview"}</h3>
                     <p className={styles.sectionBody}>{activeDetail.detail.overview}</p>
                   </div>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>Problem Statement (SIH26102)</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.problemTitle || "Problem Statement (SIH26102)"}</h3>
                     <p className={styles.sectionBody}>{activeDetail.detail.problemStatement}</p>
                   </div>
                 </div>
 
-                {/* 9-Stage Architecture Loop */}
+                {/* Architecture / Workflow Loop */}
                 <div className={styles.sectionBox}>
-                  <h3 className={styles.sectionTitle}>System Architecture &amp; Risk Intelligence Loop</h3>
+                  <h3 className={styles.sectionTitle}>{activeDetail.detail.architectureTitle || "System Architecture & Risk Intelligence Loop"}</h3>
                   <div className={styles.stagesGrid}>
                     {activeDetail.detail.architectureStages.map((st) => (
                       <div key={st.step} className={styles.stageItem}>
@@ -437,10 +463,10 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                   </div>
                 </div>
 
-                {/* 6 Risk Signals + 4 Role-Based Portals */}
+                {/* Models / Signals + Metrics / Portals */}
                 <div className={styles.dualGrid}>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>6 AI / ML Risk Signals</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.riskSignalsTitle || "6 AI / ML Risk Signals"}</h3>
                     <div className={styles.compactList}>
                       {activeDetail.detail.riskSignals.map((sig) => (
                         <div key={sig.title} className={styles.compactItem}>
@@ -450,7 +476,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                     </div>
                   </div>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>4 Role-Based Portals</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.portalsTitle || "4 Role-Based Portals"}</h3>
                     <div className={styles.compactList}>
                       {activeDetail.detail.portals.map((p) => (
                         <div key={p.name} className={styles.compactItem}>
@@ -463,7 +489,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
 
                 {/* Technology Stack Table */}
                 <div className={styles.sectionBox}>
-                  <h3 className={styles.sectionTitle}>Technology Stack</h3>
+                  <h3 className={styles.sectionTitle}>{activeDetail.detail.techStackTitle || "Technology Stack"}</h3>
                   <div className={styles.stackTableWrap}>
                     <table className={styles.stackTable}>
                       <thead>
@@ -487,7 +513,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                 {/* Impact & Future Scope */}
                 <div className={styles.dualGrid}>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>Impact &amp; Benefits</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.impactTitle || "Impact & Benefits"}</h3>
                     <ul className={styles.bulletList}>
                       {activeDetail.detail.impactAndBenefits.map((b) => (
                         <li key={b}>{b}</li>
@@ -495,7 +521,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                     </ul>
                   </div>
                   <div className={styles.sectionBox}>
-                    <h3 className={styles.sectionTitle}>Limitations &amp; Future Scope</h3>
+                    <h3 className={styles.sectionTitle}>{activeDetail.detail.limitationsTitle || "Limitations & Future Scope"}</h3>
                     <ul className={styles.bulletList}>
                       {activeDetail.detail.limitationsAndFuture.map((b) => (
                         <li key={b}>{b}</li>

@@ -18,17 +18,29 @@ export interface ExperienceDetail {
   videoUrl?: string;
   pitchDeckUrl?: string;
   pitchDeckName?: string;
+  pitchDeckLabel?: string;
   reportPdfUrl?: string;
   reportPdfName?: string;
+  reportPdfLabel?: string;
+  coverImage?: string;
+  hideCardCarousel?: boolean;
   photos: ExperiencePhoto[];
   metadata: { label: string; value: string }[];
+  overviewTitle?: string;
   overview: string;
+  problemTitle?: string;
   problemStatement: string;
+  architectureTitle?: string;
   architectureStages: { step: string; title: string; detail: string }[];
+  riskSignalsTitle?: string;
   riskSignals: { title: string; detail: string }[];
+  portalsTitle?: string;
   portals: { name: string; purpose: string }[];
+  techStackTitle?: string;
   techStack: { category: string; tools: string }[];
+  impactTitle?: string;
   impactAndBenefits: string[];
+  limitationsTitle?: string;
   limitationsAndFuture: string[];
   references: { label: string; detail: string; url?: string }[];
 }
@@ -130,6 +142,131 @@ export const EXPERIENCE_DETAILS: Record<string, ExperienceDetail> = {
       { label: "SIH Sources", detail: "MPLADS Guidelines 2023, eSAKSHI MPLADS Portal, CAG Audit Reports (Performance & Compliance), and MoSPI Annual Report 2023–24." },
     ],
   },
+
+  "manipal-engineering-internship": {
+    id: "manipal-engineering-internship",
+    badge: "Engineering Internship • Manipal",
+    eventLabel: "Python-to-Verilog FPGA Hardware Validation • Batch Reactor Control",
+    dateLabel: "Manipal, Karnataka",
+    locationLabel: "Manipal, Karnataka",
+    subtitle:
+      "End-to-end hardware validation of CNN, RNN, and LSTM batch reactor temperature prediction models using Q16.16 fixed-point arithmetic (× 2¹⁶) inside Xilinx Vivado Verilog simulations.",
+    pitchDeckUrl: "/docs/Manipal-Internship-Hardware-Validation.pptx",
+    pitchDeckName: "Manipal-Internship-Hardware-Validation.pptx",
+    pitchDeckLabel: "Download Validation Deck (PPTX) ↓",
+    reportPdfUrl: "/docs/Manipal-Internship-APC-Models.pptx",
+    reportPdfName: "Manipal-Internship-APC-Models.pptx",
+    reportPdfLabel: "Download APC Models Deck (PPTX) ↓",
+    coverImage: "/images/experiences/manipal-internship-cover.webp",
+    hideCardCarousel: true,
+    photos: [
+      {
+        src: "/images/experiences/manipal-lstm-validation.webp",
+        alt: "LSTM Hardware Validation plot comparing Actual Testing Tr (Excel) vs Verilog FPGA Predicted output",
+        caption: "LSTM Verilog Hardware Validation (20% Test Set): RMSE 0.5444, MAE 0.4157, R² 0.9284 — closest alignment to actual reactor temperature.",
+        objectPosition: "center",
+      },
+      {
+        src: "/images/experiences/manipal-rnn-validation.webp",
+        alt: "RNN Validation plot comparing Actual Tr (Excel) vs Verilog Hardware Output",
+        caption: "RNN Verilog Hardware Validation (20% Test Set): RMSE 0.5479, MAE 0.4194, R² 0.9275.",
+        objectPosition: "center",
+      },
+      {
+        src: "/images/experiences/manipal-cnn-validation.webp",
+        alt: "CNN Hardware Validation plot comparing True Actual Temperature vs FPGA Hardware Predicted output",
+        caption: "CNN Verilog Hardware Validation (20% Test Set): RMSE 0.5503, MAE 0.4231, R² 0.9268.",
+        objectPosition: "center",
+      },
+    ],
+    metadata: [
+      { label: "Location", value: "Manipal, Karnataka" },
+      { label: "Dataset Split", value: "5,755 Train / 1,436 Test Samples" },
+      { label: "Arithmetic Format", value: "32-bit Fixed-Point (Q16.16, × 65536)" },
+      { label: "Target EDA Tool", value: "Xilinx Vivado (Verilog RTL Simulation)" },
+      { label: "Best Hardware Model", value: "LSTM (R² = 0.9284, RMSE = 0.5444)" },
+      { label: "Inputs (7 Variables)", value: "Tr(k−5..k−1), HC(k), FC(k) → Tr(k)" },
+    ],
+    overviewTitle: "Internship Summary",
+    overview:
+      "During this engineering internship in Manipal, I bridged Python-based neural process modeling (CNN, RNN, and LSTM) with synthesizable fixed-point Verilog hardware simulation for a batch reactor temperature-control system. Every model's extracted mathematical equation was quantized into 32-bit integers, streamed row-by-row into Vivado via $fscanf, and cross-validated against real testing Excel process data.",
+    problemTitle: "Hardware Validation Objective",
+    problemStatement:
+      "Industrial batch reactors require accurate, low-latency temperature prediction without heavy floating-point hardware overhead. The goal was to convert trained Python CNN, RNN, and LSTM regression equations into high-speed Q16.16 fixed-point Verilog RTL (`math_model`) and prove mathematical equivalence against actual plant/test data.",
+    architectureTitle: "5-Step Python-to-Verilog Hardware Validation Workflow",
+    architectureStages: [
+      {
+        step: "01",
+        title: "Fixed-Point Quantization (Q16.16)",
+        detail: "Scaled decimal coefficients and inputs by 65,536 (2¹⁶) into 32-bit signed integers for high-speed FPGA integer arithmetic without floating-point units.",
+      },
+      {
+        step: "02",
+        title: "Data Stream Generation",
+        detail: "Converted Excel process datasets (5,755 train / 1,436 test rows) into raw 7-variable sliding-window `.txt` streams (`Tr(k-5)..Tr(k-1)`, `HC(k)`, `FC(k)`) readable by Verilog `$fscanf`.",
+      },
+      {
+        step: "03",
+        title: "Vivado Verilog Hardware Simulation",
+        detail: "Executed the fixed-point `math_model` equation row-by-row inside Xilinx Vivado simulation, exporting raw integer predictions to `.txt` files.",
+      },
+      {
+        step: "04",
+        title: "Precision Reconstruction",
+        detail: "Read Verilog integer outputs back in Python and divided by 65,536 to reconstruct floating-point reactor temperature predictions (°C).",
+      },
+      {
+        step: "05",
+        title: "Visual & Metric Validation",
+        detail: "Plotted reconstructed hardware traces directly over Actual Testing Tr values and computed RMSE, MAE, and R² to confirm near-identical alignment.",
+      },
+    ],
+    riskSignalsTitle: "Extracted Mathematical Models (7-Input Tr Prediction)",
+    riskSignals: [
+      {
+        title: "CNN Equation",
+        detail: "Tr = −0.932895 + 0.201283·Tr(k−5) + 0.192499·Tr(k−4) + 0.194650·Tr(k−3) + 0.202794·Tr(k−2) + 0.224425·Tr(k−1) + 0.001986·HC(k) + 0.011926·FC(k)",
+      },
+      {
+        title: "RNN Equation",
+        detail: "T̂r = 2.058708 + 0.330772·Tr(k−5) + 0.230648·Tr(k−4) + 0.191194·Tr(k−3) + 0.131546·Tr(k−2) + 0.083238·Tr(k−1) − 0.002890·HC(k) + 0.005352·FC(k)",
+      },
+      {
+        title: "LSTM Equation",
+        detail: "T̂r = 0.586119 + 0.181366·Tr(k−5) + 0.229278·Tr(k−4) + 0.252592·Tr(k−3) + 0.222701·Tr(k−2) + 0.105624·Tr(k−1) − 0.001105·HC(k) + 0.003307·FC(k)",
+      },
+    ],
+    portalsTitle: "Verilog Hardware Validation Metrics (20% Testing Set)",
+    portals: [
+      { name: "LSTM (Verilog)", purpose: "RMSE: 0.544399 • MAE: 0.415715 • R²: 0.928400 (best overall hardware fit)" },
+      { name: "RNN (Verilog)", purpose: "RMSE: 0.547872 • MAE: 0.419365 • R²: 0.927484" },
+      { name: "CNN (Verilog)", purpose: "RMSE: 0.550270 • MAE: 0.423071 • R²: 0.926848 (Software R²: 0.9302)" },
+      { name: "Generated Data Streams", purpose: "Complete `cnn_verilog_*`, `rnn_verilog_*`, and `lstm_verilog_*` train/test input & output text vectors." },
+    ],
+    techStackTitle: "Tools, Languages & Workflow Stack",
+    techStack: [
+      { category: "Hardware / RTL", tools: "Verilog HDL, Xilinx Vivado, 32-bit Fixed-Point (Q16.16)" },
+      { category: "AI / Process Modeling", tools: "CNN, RNN, LSTM, Adaptive Ensemble RL & Nonlinear MPC Concepts" },
+      { category: "Software & Data", tools: "Python, Excel Datasets (Training_Data.xlsx, Testing_Data.xlsx), $fscanf I/O" },
+      { category: "Process Variables", tools: "Reactor Temp Tr(k−5..k−1), Heater Current HC(k), Coolant Flowrate FC(k)" },
+    ],
+    impactTitle: "Key Takeaways & Engineering Outcomes",
+    impactAndBenefits: [
+      "Eliminated floating-point hardware complexity by deploying 32-bit Q16.16 fixed-point integer arithmetic in Verilog RTL.",
+      "Achieved tight software-to-hardware parity across all three neural architectures (R² ≈ 0.927–0.928 on 1,436 unseen test rows).",
+      "Validated LSTM as the highest-accuracy hardware model (lowest RMSE 0.5444 and MAE 0.4157).",
+    ],
+    limitationsTitle: "Literature Context & Future Scope",
+    limitationsAndFuture: [
+      "Grounded in 2025 research on Adaptive Ensemble Reinforcement Learning and RL-based Multivariate Nonlinear MPC for industrial processes.",
+      "Next step: synthesize the validated `math_model` RTL onto a physical FPGA board with live RTD/SSR hardware-in-the-loop control.",
+    ],
+    references: [
+      { label: "Hardware Validation Deck", detail: "5-step Python-Verilog workflow & CNN/RNN/LSTM plots (Hardware Validation Procedure.pptx)" },
+      { label: "APC Models Deck", detail: "Extracted CNN, RNN, and LSTM mathematical equations & Python metrics (GAUTHAM SHETTIGAR-APC.pptx)" },
+      { label: "Research Literature", detail: "Adaptive ensemble reinforcement learning for industrial process control (2025) & RL-based Multivariate Nonlinear MPC." },
+    ],
+  },
 };
 
 export const SUPPLEMENTAL_EXPERIENCES: Experience[] = [
@@ -164,15 +301,47 @@ export function isSupplementalExperienceId(id: string): boolean {
 }
 
 export function mergeWithSupplementalExperiences(dbExperiences: Experience[]): Experience[] {
+  // Enrich the existing Manipal Engineering Internship row cleanly in-place
+  // when its DB description/tags are still minimal or contain the earlier typo.
+  const enrichedDb = dbExperiences.map((e) => {
+    const key = `${e.title} ${e.organization}`.toLowerCase();
+    const isManipal = key.includes("engineering internship") || key.includes("manipal");
+    if (!isManipal) return e;
+    const needsDescFix =
+      !e.description ||
+      e.description.length < 110 ||
+      e.description.toLowerCase().includes("erfgineering");
+    const needsTech = !e.technologies || e.technologies.length === 0;
+    return {
+      ...e,
+      location: e.location || "Manipal, Karnataka",
+      description: needsDescFix
+        ? "Python-to-Verilog FPGA hardware validation of CNN, RNN, and LSTM batch reactor temperature prediction models using 32-bit Q16.16 fixed-point arithmetic in Xilinx Vivado (LSTM R² = 0.9284, RMSE = 0.5444 on 1,436 test rows)."
+        : e.description,
+      technologies: needsTech
+        ? [
+            "Verilog HDL",
+            "Xilinx Vivado",
+            "FPGA",
+            "Python",
+            "Fixed-Point (Q16.16)",
+            "CNN / RNN / LSTM",
+            "Control Systems",
+          ]
+        : e.technologies,
+      image_url: "/images/experiences/manipal-internship-cover.webp",
+    };
+  });
+
   const existingKeys = new Set(
-    dbExperiences.map((e) => `${e.id} ${e.title}`.toLowerCase())
+    enrichedDb.map((e) => `${e.id} ${e.title}`.toLowerCase())
   );
   const extras = SUPPLEMENTAL_EXPERIENCES.filter((e) => {
     const key = e.title.toLowerCase();
     return ![...existingKeys].some((k) => k.includes("civic sentinel") || k.includes("sih26102") || k.includes(key));
   });
-  if (extras.length === 0) return dbExperiences;
-  return [...extras, ...dbExperiences].sort((a, b) => a.display_order - b.display_order);
+  if (extras.length === 0) return enrichedDb;
+  return [...extras, ...enrichedDb].sort((a, b) => a.display_order - b.display_order);
 }
 
 export function getExperienceDetail(exp: Experience): ExperienceDetail | null {
@@ -180,6 +349,9 @@ export function getExperienceDetail(exp: Experience): ExperienceDetail | null {
   const norm = `${exp.id} ${exp.title} ${exp.organization}`.toLowerCase();
   if (norm.includes("civic sentinel") || norm.includes("sih26102") || norm.includes("smart india hackathon")) {
     return EXPERIENCE_DETAILS["smart-india-hackathon-2026-civic-sentinel"];
+  }
+  if (norm.includes("engineering internship") || norm.includes("manipal")) {
+    return EXPERIENCE_DETAILS["manipal-engineering-internship"];
   }
   return null;
 }

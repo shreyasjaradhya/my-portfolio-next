@@ -53,20 +53,27 @@
 /* Rounded Dark Card */
 .card {
   position: relative;
-  background: #161617;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 28px;
-  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(28, 28, 32, 0.94) 0%, rgba(18, 18, 20, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 1.15rem 1.15rem 1.4rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 24px 54px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 
 .card:hover {
-  border-color: rgba(41, 151, 255, 0.45);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 113, 227, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 32px 68px -18px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(41, 151, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Category / Role Pill Badge top-left */
@@ -103,10 +110,41 @@
 .imageWrapper {
   position: relative;
   width: 100%;
-  height: 205px;
-  border-radius: 18px;
+  height: 215px;
+  border-radius: 20px;
   overflow: hidden;
-  background: #000000;
+  background: linear-gradient(110deg, #111319 20%, #1c2230 45%, #111319 70%);
+  background-size: 200% 100%;
+  animation: expImgShimmer 1.6s linear infinite;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@keyframes expImgShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.bannerSlides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.experienceSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.experienceSlideActive {
+  opacity: 1;
 }
 
 .experienceImage {
@@ -141,8 +179,8 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 3rem 1.25rem 1rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
+  padding: 3.4rem 1.35rem 1.15rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.44) 55%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -151,20 +189,21 @@
 }
 
 .cardTitle {
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #f5f5f7;
   margin: 0;
-  line-height: 1.3;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-  letter-spacing: -0.01em;
+  line-height: 1.22;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  letter-spacing: -0.024em;
 }
 
 .cardOrg {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: #2997FF;
-  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 3px;
+  letter-spacing: -0.005em;
 }
 
 /* Card Body: Centered Description, Tags, Explore Button */
@@ -173,16 +212,17 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.5rem 1rem 0.5rem;
+  padding: 1.45rem 0.9rem 0.35rem;
   flex: 1;
 }
 
 .cardDesc {
-  color: #9ca3af;
-  font-size: 0.98rem;
-  line-height: 1.65;
+  color: #a1a1a6;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  letter-spacing: -0.008em;
   margin-bottom: 1.25rem;
-  max-width: 520px;
+  max-width: 510px;
 }
 
 /* Centered Pill Tags */
@@ -190,56 +230,56 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
+  gap: 0.45rem;
+  margin-bottom: 1.65rem;
 }
 
 .tag {
-  background: #2C2C2E;
-  color: #F5F5F7;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.76rem;
   font-weight: 500;
-  padding: 0.4rem 1.1rem;
+  padding: 0.34rem 0.85rem;
   border-radius: 9999px;
-  letter-spacing: 0.01em;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  letter-spacing: -0.004em;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .tag:hover {
-  background: #3A3A3C;
-  border-color: rgba(41, 151, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* Explore Pill Link */
 .buttonWrapper {
   margin-top: auto;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
 }
 
 .exploreBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(41, 151, 255, 0.1);
-  border: 1.5px solid rgba(41, 151, 255, 0.45);
-  color: #2997FF;
-  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f5f5f7;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.65rem 2.2rem;
+  padding: 0.62rem 1.75rem;
   border-radius: 9999px;
   cursor: pointer;
-  transition: all 0.25s ease;
-  letter-spacing: 0.02em;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: -0.008em;
   text-decoration: none;
 }
 
 .exploreBtn:hover {
-  border-color: #0071E3;
-  background: #0071E3;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.28);
-  color: #FFFFFF;
+  border-color: #0071e3;
+  background: #0071e3;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 113, 227, 0.34);
+  color: #ffffff;
 }
 
 /* Bottom Actions: View more & Down Chevrons */
@@ -295,46 +335,54 @@
 
 /* Light Mode Overrides */
 :global([data-theme="light"]) .card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 246, 255, 0.9) 100%);
-  border: 1px solid rgba(0, 113, 227, 0.14);
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(0, 113, 227, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 245, 247, 0.94) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 :global([data-theme="light"]) .card:hover {
-  border-color: rgba(0, 113, 227, 0.45);
-  box-shadow: 0 20px 44px -10px rgba(0, 113, 227, 0.18), 0 6px 16px rgba(88, 86, 214, 0.08);
+  border-color: rgba(0, 113, 227, 0.28);
+  box-shadow:
+    0 26px 56px -18px rgba(0, 113, 227, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 :global([data-theme="light"]) .categoryBadge {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(0, 0, 0, 0.12);
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 :global([data-theme="light"]) .cardDesc {
-  color: #4b5563;
+  color: #6e6e73;
 }
 
 :global([data-theme="light"]) .tag {
-  background: rgba(0, 113, 227, 0.08);
-  color: #0055B8;
-  border-color: rgba(0, 113, 227, 0.18);
+  background: rgba(0, 0, 0, 0.045);
+  color: #1d1d1f;
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 :global([data-theme="light"]) .tag:hover {
-  background: rgba(0, 113, 227, 0.16);
+  background: rgba(0, 113, 227, 0.1);
+  color: #0066cc;
 }
 
 :global([data-theme="light"]) .exploreBtn {
-  border-color: #0071E3;
-  color: #0066CC;
-  background: rgba(0, 113, 227, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.04);
 }
 
 :global([data-theme="light"]) .exploreBtn:hover {
-  border-color: #0071E3;
-  background: #0071E3;
-  color: #FFFFFF;
+  border-color: #0071e3;
+  background: #0071e3;
+  color: #ffffff;
 }
 
 :global([data-theme="light"]) .viewMoreBtn {
@@ -572,9 +620,11 @@
   max-width: 980px;
   max-height: 92vh;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 24px;
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  box-shadow:
+    0 34px 90px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -661,6 +711,19 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.gallerySlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.gallerySlideActive {
+  opacity: 1;
 }
 
 .galleryArrow {
