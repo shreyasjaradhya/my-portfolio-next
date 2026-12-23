@@ -8,50 +8,35 @@ interface AdminSkeletonProps {
 export default function AdminSkeleton({ mode = "dashboard", pageTitle }: AdminSkeletonProps) {
   if (mode === "dashboard") {
     return (
-      <div className={styles.skeletonContainer} aria-busy="true" aria-live="polite">
-        <header className={styles.skeletonHeader}>
-          <div className={`${styles.shimmer} ${styles.skeletonTitle}`} />
-          <div className={`${styles.shimmer} ${styles.skeletonUserPill}`} />
-        </header>
+      <div className={styles.skeletonContainer} aria-busy="true" aria-live="polite" style={{ display: "grid", gridTemplateColumns: "248px minmax(0, 1fr)", minHeight: "100dvh" }}>
+        <aside style={{ borderRight: "1px solid rgba(255,255,255,0.08)", padding: "18px 12px", display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div className={styles.shimmer} style={{ height: "36px", borderRadius: "11px", marginBottom: "14px" }} />
+          {[...Array(9)].map((_, i) => (
+            <div key={i} className={styles.shimmer} style={{ height: "34px", borderRadius: "12px" }} />
+          ))}
+        </aside>
 
-        <main className={styles.skeletonMain}>
-          <div className={styles.skeletonWelcome}>
-            <div className={`${styles.shimmer} ${styles.skeletonWelcomeTitle}`} />
-            <div className={`${styles.shimmer} ${styles.skeletonWelcomeSub}`} />
-          </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <header className={styles.skeletonHeader}>
+            <div className={`${styles.shimmer} ${styles.skeletonTitle}`} />
+            <div className={styles.shimmer} style={{ height: "34px", width: "220px", borderRadius: "9999px" }} />
+          </header>
 
-          <div className={styles.dashboardGrid}>
-            <div className={styles.statsGrid}>
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className={styles.statCard}>
-                  <div className={styles.statHeader}>
-                    <div className={`${styles.shimmer} ${styles.statIcon}`} />
-                    <div className={`${styles.shimmer} ${styles.statLabel}`} />
-                  </div>
-                  <div className={`${styles.shimmer} ${styles.statValue}`} />
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.sidePanel}>
-              <div className={styles.panelBox}>
-                <div className={`${styles.shimmer} ${styles.panelTitle}`} />
-                <div className={styles.actionGrid}>
-                  {[...Array(8)].map((_, i) => (
-                    <div key={i} className={`${styles.shimmer} ${styles.actionItem}`} />
-                  ))}
-                </div>
+          <main className={styles.skeletonMain} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+            <div className={styles.shimmer} style={{ height: "64px", borderRadius: "14px", width: "420px" }} />
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: "18px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                <div className={styles.shimmer} style={{ height: "160px", borderRadius: "22px" }} />
+                <div className={styles.shimmer} style={{ height: "270px", borderRadius: "22px" }} />
+                <div className={styles.shimmer} style={{ height: "220px", borderRadius: "22px" }} />
               </div>
-
-              <div className={styles.panelBox}>
-                <div className={`${styles.shimmer} ${styles.panelTitle}`} />
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className={`${styles.shimmer} ${styles.recentMsgItem}`} />
-                ))}
+              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                <div className={styles.shimmer} style={{ height: "300px", borderRadius: "22px" }} />
+                <div className={styles.shimmer} style={{ height: "240px", borderRadius: "22px" }} />
               </div>
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     );
   }
