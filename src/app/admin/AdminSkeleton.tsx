@@ -8,31 +8,31 @@ interface AdminSkeletonProps {
 export default function AdminSkeleton({ mode = "dashboard", pageTitle }: AdminSkeletonProps) {
   if (mode === "dashboard") {
     return (
-      <div className={styles.skeletonContainer} aria-busy="true" aria-live="polite" style={{ display: "grid", gridTemplateColumns: "248px minmax(0, 1fr)", minHeight: "100dvh" }}>
-        <aside style={{ borderRight: "1px solid rgba(255,255,255,0.08)", padding: "18px 12px", display: "flex", flexDirection: "column", gap: "8px" }}>
-          <div className={styles.shimmer} style={{ height: "36px", borderRadius: "11px", marginBottom: "14px" }} />
-          {[...Array(9)].map((_, i) => (
-            <div key={i} className={styles.shimmer} style={{ height: "34px", borderRadius: "12px" }} />
+      <div className={styles.dashboardShell} aria-busy="true" aria-live="polite">
+        <aside className={styles.dashboardSidebar}>
+          <div className={`${styles.shimmer} ${styles.brandStub}`} />
+          {[...Array(8)].map((_, i) => (
+            <div key={i} className={`${styles.shimmer} ${styles.navStub}`} />
           ))}
         </aside>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div className={styles.dashboardMainCol}>
           <header className={styles.skeletonHeader}>
             <div className={`${styles.shimmer} ${styles.skeletonTitle}`} />
-            <div className={styles.shimmer} style={{ height: "34px", width: "220px", borderRadius: "9999px" }} />
+            <div className={`${styles.shimmer} ${styles.searchStub}`} />
           </header>
 
-          <main className={styles.skeletonMain} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-            <div className={styles.shimmer} style={{ height: "64px", borderRadius: "14px", width: "420px" }} />
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: "18px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                <div className={styles.shimmer} style={{ height: "160px", borderRadius: "22px" }} />
-                <div className={styles.shimmer} style={{ height: "270px", borderRadius: "22px" }} />
-                <div className={styles.shimmer} style={{ height: "220px", borderRadius: "22px" }} />
+          <main className={styles.skeletonMain}>
+            <div className={`${styles.shimmer} ${styles.heroStub}`} />
+            <div className={styles.bentoGrid}>
+              <div className={styles.stackCol}>
+                <div className={`${styles.shimmer} ${styles.kpiStub}`} />
+                <div className={`${styles.shimmer} ${styles.chartStub}`} />
+                <div className={`${styles.shimmer} ${styles.tableStub}`} />
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                <div className={styles.shimmer} style={{ height: "300px", borderRadius: "22px" }} />
-                <div className={styles.shimmer} style={{ height: "240px", borderRadius: "22px" }} />
+              <div className={styles.stackCol}>
+                <div className={`${styles.shimmer} ${styles.railTopStub}`} />
+                <div className={`${styles.shimmer} ${styles.railBottomStub}`} />
               </div>
             </div>
           </main>
@@ -41,12 +41,11 @@ export default function AdminSkeleton({ mode = "dashboard", pageTitle }: AdminSk
     );
   }
 
-  // Manager skeleton (Projects, Skills, Experience, Education, Certs, etc.)
   return (
     <div className={styles.skeletonContainer} aria-busy="true" aria-live="polite">
       <header className={styles.skeletonHeader}>
         {pageTitle ? (
-          <h1 style={{ fontSize: "1.5rem", fontWeight: 700, margin: 0 }}>{pageTitle}</h1>
+          <h1 className={styles.managerPageHeading}>{pageTitle}</h1>
         ) : (
           <div className={`${styles.shimmer} ${styles.skeletonTitle}`} />
         )}

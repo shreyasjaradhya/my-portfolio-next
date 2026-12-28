@@ -1,7 +1,7 @@
 /* eslint-disable */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as motion from "framer-motion/client";
 import styles from "./Experience.module.css";
@@ -23,11 +23,18 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
   const [cardPhotoIdx, setCardPhotoIdx] = useState<Record<string, number>>({});
   const [activeDetail, setActiveDetail] = useState<{ exp: Experience; detail: ExperienceDetail } | null>(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!activeDetail) return;
+    scrollBodyRef.current?.scrollTo({ top: 0 });
+    closeBtnRef.current?.focus({ preventScroll: true });
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveDetail(null);
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "ArrowRight") {
         setModalPhotoIdx((prev) => (prev + 1) % activeDetail.detail.photos.length);
       }
@@ -277,34 +284,44 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
         )}
       </div>
 
-      {/* Full Experience & SIH Gallery Modal */}
+      {/* Full-Screen Experience & Gallery Viewer (Apple-style) */}
       {activeDetail &&
         typeof document !== "undefined" &&
         createPortal(
           <div
             className={styles.modalBackdrop}
-            onClick={() => setActiveDetail(null)}
             role="dialog"
             aria-modal="true"
             aria-label={`${activeDetail.exp.title} Details`}
           >
-            <div className={styles.modalPanel} onClick={(e) => e.stopPropagation()}>
-              <div className={styles.modalTopBar}>
+            <div className={styles.modalPanel}>
+              <header className={styles.modalTopBar}>
                 <div className={styles.modalTitleMeta}>
                   <span className={styles.modalBadge}>{activeDetail.detail.badge}</span>
                   <span className={styles.modalDate}>{activeDetail.detail.dateLabel}</span>
                 </div>
+
+                <span className={styles.modalBarTitle}>{activeDetail.exp.title}</span>
+
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setActiveDetail(null)}
                   className={styles.modalCloseBtn}
-                  aria-label="Close experience modal"
+                  aria-label="Close experience view (Esc)"
+                  title="Close (Esc)"
                 >
-                  ✕ Close
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                  <span>Close</span>
+                  <kbd className={styles.escBadge}>ESC</kbd>
                 </button>
-              </div>
+              </header>
 
-              <div className={styles.modalScrollBody}>
+              <div ref={scrollBodyRef} className={styles.modalScrollBody}>
+                <div className={styles.modalInner}>
                 {/* Interactive 3-Photo Gallery */}
                 <div className={styles.galleryStage}>
                   <div className={styles.galleryMainWrap}>
@@ -550,6 +567,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                       </li>
                     ))}
                   </ul>
+                </div>
                 </div>
               </div>
             </div>

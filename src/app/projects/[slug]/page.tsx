@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ASMRStaticBackground from "@/components/ASMRStaticBackground";
 import ProjectReportContent from "@/components/ProjectReportContent";
+import ProjectCloseButton from "@/components/ProjectCloseButton";
 import { createPublicClient } from "@/lib/supabase/server";
 import { getProfile, getProjects } from "@/lib/supabase/queries";
 import {
@@ -99,6 +100,7 @@ export default async function ProjectReportPage({
             <Link href="/#projects" className={styles.backLink}>
               ← Back to Portfolio Projects
             </Link>
+            <ProjectCloseButton />
           </div>
           <ProjectReportContent project={project} report={report} mode="page" />
         </div>

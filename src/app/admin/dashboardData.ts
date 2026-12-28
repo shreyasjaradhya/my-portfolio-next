@@ -17,9 +17,9 @@ export interface DashboardStats {
   fetchedAt: number;
 }
 
-// In-memory server cache with 30-second TTL
+// In-memory server cache with 60-second TTL (invalidated immediately on mutations/refresh)
 let cachedStats: DashboardStats | null = null;
-const CACHE_TTL_MS = 30 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 
 export function invalidateDashboardCache() {
   cachedStats = null;

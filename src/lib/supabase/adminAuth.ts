@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
 
@@ -15,11 +16,10 @@ export function isAdminEmail(email?: string | null): boolean {
 
 /**
  * Robust server-side admin authentication check for Server Components.
- * Strictly verifies the authenticated session via Supabase server client
- * and enforces that the caller's email matches the authorized administrator.
- * Redirects to /admin/login if unauthenticated or unauthorized.
+ * Memoized per-request with React cache() to prevent duplicate auth lookups
+ * within the same render tree. Redirects to /admin/login if unauthorized.
  */
-export async function requireAdminAuth(): Promise<AdminUser> {
+export const requireAdminAuth = cache(async (): Promise<AdminUser> => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -34,4 +34,4 @@ export async function requireAdminAuth(): Promise<AdminUser> {
     id: user.id,
     email: user.email,
   };
-}
+});

@@ -1,7 +1,7 @@
 /* eslint-disable */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import * as motion from "framer-motion/client";
@@ -26,17 +26,33 @@ import {
 export default function Projects({ projects }: { projects: Project[] }) {
   const [showAll, setShowAll] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!activeProject) return;
 
     // Track detailed project report interaction
     const slug = activeProject.slug || activeProject.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    trackAnalyticsEvent(`/projects/${slug} [Full Report Modal]`);
+    trackAnalyticsEvent(`/projects/${slug} [Full Screen Report]`);
+
+    // Always start each opened/switched project at the top
+    scrollBodyRef.current?.scrollTo({ top: 0 });
+    closeBtnRef.current?.focus({ preventScroll: true });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveProject(null);
+        return;
+      }
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowLeft" && projects.length > 1) {
+        const idx = projects.findIndex((p) => p.id === activeProject.id);
+        if (idx >= 0) setActiveProject(projects[(idx - 1 + projects.length) % projects.length]);
+      } else if (e.key === "ArrowRight" && projects.length > 1) {
+        const idx = projects.findIndex((p) => p.id === activeProject.id);
+        if (idx >= 0) setActiveProject(projects[(idx + 1) % projects.length]);
       }
     };
 
@@ -48,7 +64,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeProject]);
+  }, [activeProject, projects]);
 
   if (projects.length === 0) return null;
 
@@ -263,30 +279,30 @@ export default function Projects({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      {/* Interactive Full Project Report Modal rendered via Portal above fixed header */}
+      {/* Interactive Full-Screen Project Report rendered via Portal above fixed header */}
       {activeProject &&
         typeof document !== "undefined" &&
         createPortal(
           <div
             className={styles.reportModalBackdrop}
-            onClick={() => setActiveProject(null)}
             role="dialog"
             aria-modal="true"
             aria-label={`${activeProject.title} Project Report`}
           >
-            <div
-              className={styles.reportModalPanel}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className={styles.reportModalTopBar}>
+            <div className={styles.reportModalPanel}>
+              <header className={styles.reportModalTopBar}>
                 <div className={styles.modalNavGroup}>
                   <button
                     type="button"
                     onClick={() => navigateModalProject(-1)}
                     className={styles.modalNavBtn}
                     aria-label="Previous project report"
+                    title="Previous project (←)"
                   >
-                    ← Prev
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    <span className={styles.modalNavText}>Prev</span>
                   </button>
                   <span className={styles.modalCounter}>
                     {activeIndex + 1} / {projects.length}
@@ -296,27 +312,42 @@ export default function Projects({ projects }: { projects: Project[] }) {
                     onClick={() => navigateModalProject(1)}
                     className={styles.modalNavBtn}
                     aria-label="Next project report"
+                    title="Next project (→)"
                   >
-                    Next →
+                    <span className={styles.modalNavText}>Next</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
                   </button>
                 </div>
 
+                <span className={styles.modalBarTitle}>{activeProject.title}</span>
+
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setActiveProject(null)}
                   className={styles.modalCloseBtn}
-                  aria-label="Close project report modal"
+                  aria-label="Close project report (Esc)"
+                  title="Close (Esc)"
                 >
-                  ✕ Close
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                  <span>Close</span>
+                  <kbd className={styles.escBadge}>ESC</kbd>
                 </button>
-              </div>
+              </header>
 
-              <div className={styles.reportModalScrollBody}>
-                <ProjectReportContent
-                  project={activeProject}
-                  report={getProjectReport(activeProject)}
-                  mode="modal"
-                />
+              <div ref={scrollBodyRef} className={styles.reportModalScrollBody}>
+                <div className={styles.reportModalInner}>
+                  <ProjectReportContent
+                    project={activeProject}
+                    report={getProjectReport(activeProject)}
+                    mode="modal"
+                  />
+                </div>
               </div>
             </div>
           </div>,

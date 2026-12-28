@@ -1,230 +1,163 @@
+.dashboardShell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: #000000;
+  color: #f5f5f7;
+}
+
+:root[data-theme="light"] .dashboardShell {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.dashboardSidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:root[data-theme="light"] .dashboardSidebar {
+  border-right-color: rgba(0, 0, 0, 0.07);
+}
+
+.dashboardMainCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .skeletonContainer {
-  min-height: 100vh;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  min-height: 100dvh;
+  background: #000000;
+  color: #f5f5f7;
+}
+
+:root[data-theme="light"] .skeletonContainer {
+  background: #f5f5f7;
+  color: #1d1d1f;
 }
 
 .skeletonHeader {
+  height: 56px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 2rem;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-light);
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] .skeletonHeader {
+  border-bottom-color: rgba(0, 0, 0, 0.07);
 }
 
 .skeletonMain {
-  padding: 2rem;
-  max-width: 1200px;
+  padding: 28px;
+  max-width: 1480px;
+  width: 100%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Shimmer pulse base */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 20px;
+}
+
+.stackCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .shimmer {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}
+
+:root[data-theme="light"] .shimmer {
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .shimmer::after {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   transform: translateX(-100%);
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0,
-    rgba(41, 151, 255, 0.08) 35%,
-    rgba(255, 255, 255, 0.12) 50%,
-    rgba(41, 151, 255, 0.08) 65%,
-    rgba(255, 255, 255, 0) 100%
+    transparent 0,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
   );
-  animation: shimmerAnim 1.6s infinite ease-in-out;
+  animation: shimmerAnim 1.3s infinite ease-in-out;
 }
 
 @keyframes shimmerAnim {
-  0% {
-    transform: translateX(-100%);
-  }
   100% {
     transform: translateX(100%);
   }
 }
 
-/* Header elements */
-.skeletonTitle {
-  width: 200px;
-  height: 28px;
+.brandStub { height: 34px; border-radius: 10px; margin-bottom: 12px; }
+.navStub { height: 32px; border-radius: 10px; }
+.skeletonTitle { width: 150px; height: 22px; border-radius: 8px; }
+.searchStub { width: 200px; height: 32px; border-radius: 9999px; }
+.heroStub { height: 60px; max-width: 440px; border-radius: 14px; }
+.kpiStub { height: 185px; border-radius: 20px; }
+.chartStub { height: 270px; border-radius: 20px; }
+.tableStub { height: 220px; border-radius: 20px; }
+.railTopStub { height: 300px; border-radius: 20px; }
+.railBottomStub { height: 240px; border-radius: 20px; }
+
+.managerPageHeading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
 }
 
-.skeletonUserPill {
-  width: 160px;
-  height: 36px;
-  border-radius: 20px;
-}
+.skeletonBackLink { width: 130px; height: 20px; border-radius: 8px; }
 
-.skeletonBackLink {
-  width: 140px;
-  height: 20px;
-}
-
-/* Welcome banner */
-.skeletonWelcome {
-  margin-bottom: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.skeletonWelcomeTitle {
-  width: 260px;
-  height: 36px;
-}
-
-.skeletonWelcomeSub {
-  width: 420px;
-  height: 18px;
-}
-
-/* Dashboard Grid */
-.dashboardGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 1024px) {
-  .dashboardGrid {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-}
-
-.statCard {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  min-height: 130px;
-}
-
-.statHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.statIcon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-}
-
-.statLabel {
-  width: 70px;
-  height: 14px;
-}
-
-.statValue {
-  width: 60px;
-  height: 36px;
-}
-
-/* Side Panel */
-.sidePanel {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.panelBox {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.panelTitle {
-  width: 140px;
-  height: 20px;
-}
-
-.actionGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.actionItem {
-  height: 38px;
-  border-radius: 6px;
-}
-
-.recentMsgItem {
-  height: 64px;
-  border-radius: 8px;
-}
-
-/* Manager Subpage Layout */
 .managerToolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 2rem;
 }
 
-.managerTitle {
-  width: 220px;
-  height: 32px;
-}
-
-.managerAddBtn {
-  width: 120px;
-  height: 40px;
-  border-radius: 6px;
-}
+.managerTitle { width: 220px; height: 32px; border-radius: 10px; }
+.managerAddBtn { width: 124px; height: 38px; border-radius: 9999px; }
 
 .managerGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .managerCard {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 1.5rem;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  min-height: 200px;
+  min-height: 190px;
 }
 
-.cardHeader {
-  width: 70%;
-  height: 22px;
+:root[data-theme="light"] .managerCard {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.07);
 }
 
-.cardBody {
-  width: 100%;
-  height: 50px;
-}
+.cardHeader { width: 70%; height: 20px; border-radius: 8px; }
+.cardBody { width: 100%; height: 50px; border-radius: 10px; }
 
 .cardFooter {
   display: flex;
@@ -233,19 +166,21 @@
   margin-top: auto;
 }
 
-.cardPill {
-  width: 80px;
-  height: 20px;
-  border-radius: 12px;
+.cardPill { width: 76px; height: 22px; border-radius: 9999px; }
+.cardActions { display: flex; gap: 0.5rem; }
+.cardActionBtn { width: 52px; height: 28px; border-radius: 9999px; }
+
+@media (max-width: 1180px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.cardActions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cardActionBtn {
-  width: 50px;
-  height: 28px;
-  border-radius: 4px;
+@media (max-width: 900px) {
+  .dashboardShell {
+    grid-template-columns: 1fr;
+  }
+  .dashboardSidebar {
+    display: none;
+  }
 }

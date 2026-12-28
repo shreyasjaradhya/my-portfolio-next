@@ -43,6 +43,52 @@
   transform: translateX(-2px);
 }
 
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 0.65rem 0 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+:root[data-theme="light"] .closeBtn {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #ffffff;
+  transform: scale(1.02);
+}
+
+.escBadge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.44rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  line-height: 1.2;
+}
+
 @media (max-width: 768px) {
   .mainWrapper {
     padding: 6.5rem 1rem 4rem;

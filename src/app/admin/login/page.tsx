@@ -1,15 +1,11 @@
-/* eslint-disable */
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import * as motion from "framer-motion/client";
 import { supabase } from "@/lib/supabase/client";
 import styles from "./login.module.css";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,10 +33,9 @@ export default function AdminLoginPage() {
         return;
       }
 
-      // Successful login, navigate to admin dashboard with fresh session
       window.location.href = "/admin";
-    } catch (err: any) {
-      setError(err.message || "An unexpected error occurred during login.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "An unexpected error occurred during login.");
     } finally {
       setLoading(false);
     }
@@ -48,64 +43,57 @@ export default function AdminLoginPage() {
 
   return (
     <main className={styles.container}>
-      <motion.div 
-        className={styles.loginCard}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h1 className={styles.title}>System Access</h1>
-        <p className={styles.subtitle}>// ADMIN AUTHORIZATION REQUIRED</p>
+      <div className={styles.loginCard}>
+        <div className={styles.brandGlyph} aria-hidden="true">
+          SA
+        </div>
+        <h1 className={styles.title}>Sign in to Studio</h1>
+        <p className={styles.subtitle}>Authorized administrator access only.</p>
 
         <form onSubmit={handleLogin} className={styles.form}>
           <div className={styles.inputGroup}>
-            <label htmlFor="email" className={styles.label}>Email Address</label>
+            <label htmlFor="email" className={styles.label}>
+              Email
+            </label>
             <input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={styles.input}
-              placeholder="admin@example.com"
+              placeholder="name@example.com"
               disabled={loading}
               autoComplete="email"
             />
           </div>
 
           <div className={styles.inputGroup}>
-            <label htmlFor="password" className={styles.label}>Password</label>
+            <label htmlFor="password" className={styles.label}>
+              Password
+            </label>
             <input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.input}
-              placeholder="••••••••"
+              placeholder="Password"
               disabled={loading}
               autoComplete="current-password"
             />
           </div>
 
           <button type="submit" className={styles.button} disabled={loading}>
-            {loading ? "Authenticating..." : "Initialize Session"}
+            {loading ? "Signing in…" : "Continue"}
           </button>
         </form>
 
-        {error && (
-          <motion.div 
-            className={styles.error}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-          >
-            {error}
-          </motion.div>
-        )}
-      </motion.div>
+        {error && <div className={styles.error}>{error}</div>}
+      </div>
 
       <Link href="/" className={styles.backLink}>
-        &larr; Return to Public Portfolio
+        ← Return to Portfolio
       </Link>
     </main>
   );
 }
-

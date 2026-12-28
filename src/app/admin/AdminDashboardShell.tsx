@@ -29,112 +29,109 @@ interface CmsLink {
   href: string;
   count?: number;
   desc: string;
+  color: string;
 }
 
 const I = {
   overview: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-      <polyline points="16 7 22 7 22 13" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.8" />
+      <rect x="14" y="3" width="7" height="7" rx="1.8" />
+      <rect x="3" y="14" width="7" height="7" rx="1.8" />
+      <rect x="14" y="14" width="7" height="7" rx="1.8" />
     </svg>
   ),
   search: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </svg>
   ),
   analytics: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18" />
-      <path d="M7 16v-5M12 16V8M17 16v-3" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19h16" />
+      <path d="M7 15v-4M12 15V7M17 15v-6" />
     </svg>
   ),
   inbox: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="4" width="20" height="16" rx="2.5" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="3" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
   ),
   layers: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="m12 2 10 5-10 5L2 7Z" />
       <path d="m2 12 10 5 10-5" />
       <path d="m2 17 10 5 10-5" />
     </svg>
   ),
   sparkles: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="m12 3-1.8 5.2a2 2 0 0 1-1.3 1.3L3.7 11.3l5.2 1.8a2 2 0 0 1 1.3 1.3l1.8 5.2 1.8-5.2a2 2 0 0 1 1.3-1.3l5.2-1.8-5.2-1.8a2 2 0 0 1-1.3-1.3Z" />
     </svg>
   ),
   user: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="8" r="4" />
       <path d="M5 20a7 7 0 0 1 14 0" />
     </svg>
   ),
   bell: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
       <path d="M13.73 21a2 2 0 0 1-3.46 0" />
     </svg>
   ),
   sidebar: (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2.5" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
       <path d="M9 3v18" />
     </svg>
   ),
   refresh: (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
       <path d="M21 3v5h-5" />
     </svg>
   ),
   external: (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M15 3h6v6" />
       <path d="M10 14 21 3" />
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     </svg>
   ),
-  table: (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18M3 15h18M9 3v18" />
-    </svg>
-  ),
   sun: (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
     </svg>
   ),
   moon: (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
     </svg>
   ),
   chevron: (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="m6 9 6 6 6-6" />
     </svg>
   ),
   menu: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 6h16M4 12h16M4 18h16" />
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   ),
   logout: (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
       <path d="m16 17 5-5-5-5M21 12H9" />
     </svg>
   ),
   arrow: (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m9 18 6-6-6-6" />
     </svg>
   ),
 };
@@ -153,6 +150,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
   const [msgTab, setMsgTab] = useState<"all" | "unread">("all");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
+  const [cmdActiveIdx, setCmdActiveIdx] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const cmdInputRef = useRef<HTMLInputElement>(null);
@@ -181,7 +179,8 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
   useEffect(() => {
     if (cmdOpen) {
       setCmdQuery("");
-      setTimeout(() => cmdInputRef.current?.focus(), 20);
+      setCmdActiveIdx(0);
+      requestAnimationFrame(() => cmdInputRef.current?.focus());
     }
   }, [cmdOpen]);
 
@@ -191,7 +190,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // ignore storage failure
+      // ignore storage errors
     }
   };
 
@@ -204,7 +203,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
     } catch {
       router.refresh();
     } finally {
-      setTimeout(() => setRefreshing(false), 420);
+      setTimeout(() => setRefreshing(false), 380);
     }
   };
 
@@ -215,25 +214,25 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
 
   const cmsLinks: CmsLink[] = useMemo(
     () => [
-      { label: "Projects", href: "/admin/projects", count: stats.projectsCount, desc: "Portfolio builds, reports & demos" },
-      { label: "Experience", href: "/admin/experience", count: stats.experiencesCount, desc: "Hackathons, internships & roles" },
-      { label: "Skills", href: "/admin/skills", count: stats.skillsCount, desc: "Hardware, EDA & software stack" },
-      { label: "Education", href: "/admin/education", count: stats.educationCount, desc: "Academic degrees & timeline" },
-      { label: "Certifications", href: "/admin/certifications", count: stats.certificationsCount, desc: "Verified courses & credentials" },
-      { label: "Achievements", href: "/admin/achievements", count: stats.achievementsCount, desc: "Awards, honors & milestones" },
-      { label: "Testimonials", href: "/admin/testimonials", count: stats.testimonialsCount, desc: "Approvals & reviews" },
+      { label: "Projects", href: "/admin/projects", count: stats.projectsCount, desc: "Builds, live demos & full reports", color: "#0071e3" },
+      { label: "Experience", href: "/admin/experience", count: stats.experiencesCount, desc: "Hackathons, internships & roles", color: "#5e5ce6" },
+      { label: "Skills", href: "/admin/skills", count: stats.skillsCount, desc: "VLSI, RTL, EDA & software stack", color: "#32ade6" },
+      { label: "Education", href: "/admin/education", count: stats.educationCount, desc: "Degrees, coursework & timeline", color: "#8e8e93" },
+      { label: "Certifications", href: "/admin/certifications", count: stats.certificationsCount, desc: "Verified credentials & courses", color: "#ff9f0a" },
+      { label: "Achievements", href: "/admin/achievements", count: stats.achievementsCount, desc: "Awards, honors & recognitions", color: "#30d158" },
+      { label: "Testimonials", href: "/admin/testimonials", count: stats.testimonialsCount, desc: "Moderated reviews & quotes", color: "#ff375f" },
     ],
     [stats]
   );
 
   const allJumpItems = useMemo(
     () => [
-      { label: "Overview", href: "/admin", group: "Primary", icon: I.overview as ReactNode },
-      { label: "Analytics", href: "/admin/analytics", group: "Primary", icon: I.analytics as ReactNode },
-      { label: "Messages", href: "/admin/messages", group: "Primary", icon: I.inbox as ReactNode },
-      { label: "Profile", href: "/admin/profile", group: "Settings", icon: I.user as ReactNode },
-      { label: "Guide AI", href: "/admin/guide", group: "Intelligence", icon: I.sparkles as ReactNode },
-      ...cmsLinks.map((c) => ({ label: c.label, href: c.href, group: "Content CMS", icon: I.layers as ReactNode })),
+      { label: "Overview", href: "/admin", group: "Dashboard", icon: I.overview as ReactNode },
+      { label: "Analytics", href: "/admin/analytics", group: "Dashboard", icon: I.analytics as ReactNode },
+      { label: "Messages", href: "/admin/messages", group: "Inbox", icon: I.inbox as ReactNode },
+      { label: "Profile & Resume", href: "/admin/profile", group: "Settings", icon: I.user as ReactNode },
+      { label: "Guide AI", href: "/admin/guide", group: "Assistant", icon: I.sparkles as ReactNode },
+      ...cmsLinks.map((c) => ({ label: c.label, href: c.href, group: "Content", icon: I.layers as ReactNode })),
     ],
     [cmsLinks]
   );
@@ -245,6 +244,24 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
       (i) => i.label.toLowerCase().includes(q) || i.group.toLowerCase().includes(q)
     );
   }, [allJumpItems, cmdQuery]);
+
+  const handleCmdKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (filteredJump.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCmdActiveIdx((prev) => (prev + 1) % filteredJump.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCmdActiveIdx((prev) => (prev - 1 + filteredJump.length) % filteredJump.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = filteredJump[cmdActiveIdx] || filteredJump[0];
+      if (target) {
+        setCmdOpen(false);
+        router.push(target.href);
+      }
+    }
+  };
 
   const totalEntries =
     stats.projectsCount +
@@ -266,41 +283,38 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
   ].filter((n) => n > 0).length;
 
   const completenessPct = Math.round((populatedSections / 7) * 100);
-  const ringCircumference = 2 * Math.PI * 19;
+  const ringCircumference = 2 * Math.PI * 22;
   const ringOffset = ringCircumference * (1 - completenessPct / 100);
 
-  const maxBar = Math.max(
-    1,
-    stats.projectsCount,
-    stats.skillsCount,
-    stats.experiencesCount,
-    stats.educationCount,
-    stats.certificationsCount,
-    stats.achievementsCount,
-    stats.testimonialsCount
+  const chartSeries = useMemo(
+    () => [
+      { label: "Skills", value: stats.skillsCount, color: "#0a84ff" },
+      { label: "Projects", value: stats.projectsCount, color: "#5e5ce6" },
+      { label: "Certs", value: stats.certificationsCount, color: "#ff9f0a" },
+      { label: "Awards", value: stats.achievementsCount, color: "#30d158" },
+      { label: "Reviews", value: stats.testimonialsCount, color: "#ff375f" },
+      { label: "Exp.", value: stats.experiencesCount, color: "#64d2ff" },
+      { label: "Edu.", value: stats.educationCount, color: "#8e8e93" },
+    ],
+    [stats]
   );
 
-  const chartSeries = [
-    { label: "Skills", value: stats.skillsCount, color: "#1d62de" },
-    { label: "Projects", value: stats.projectsCount, color: "#d4932c" },
-    { label: "Certs", value: stats.certificationsCount, color: "#d4486f" },
-    { label: "Awards", value: stats.achievementsCount, color: "#1f8a4c" },
-    { label: "Reviews", value: stats.testimonialsCount, color: "#6a45d4" },
-    { label: "Exp.", value: stats.experiencesCount, color: "#0284c7" },
-    { label: "Edu.", value: stats.educationCount, color: "#64748b" },
-  ];
+  const maxBar = Math.max(1, ...chartSeries.map((s) => s.value));
 
   const displayedMessages = useMemo(() => {
     const list = stats.recentMessages || [];
-    if (msgTab === "unread") return list.filter((m) => m.status === "unread");
-    return list;
+    return msgTab === "unread" ? list.filter((m) => m.status === "unread") : list;
   }, [stats.recentMessages, msgTab]);
 
   const initials = (userEmail?.slice(0, 2) || "SA").toUpperCase();
   const displayName = userEmail?.split("@")[0]?.replace(/[._-]/g, " ") || "Shreyas";
 
   return (
-    <div className={`${styles.ksShell} ${theme === "dark" ? styles.ksDark : styles.ksLight} ${collapsed ? styles.ksCollapsed : ""}`}>
+    <div
+      className={`${styles.appleShell} ${theme === "dark" ? styles.darkMode : styles.lightMode} ${
+        collapsed ? styles.isCollapsed : ""
+      }`}
+    >
       {mobileOpen && (
         <button
           type="button"
@@ -310,12 +324,17 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
         />
       )}
 
-      {/* Kestrel Left Sidebar (248px) */}
+      {/* Frosted macOS Sidebar */}
       <aside className={`${styles.sidebar} ${mobileOpen ? styles.sidebarOpen : ""}`}>
         <div className={styles.brandHeader}>
           <Link href="/admin" className={styles.brandLink} onClick={() => setMobileOpen(false)}>
-            <span className={styles.brandBadge}>SA</span>
-            {!collapsed && <span className={styles.brandWordmark}>Shreyas</span>}
+            <span className={styles.brandGlyph}>SA</span>
+            {!collapsed && (
+              <div className={styles.brandTextWrap}>
+                <span className={styles.brandWordmark}>Studio</span>
+                <span className={styles.brandSub}>Portfolio Admin</span>
+              </div>
+            )}
           </Link>
         </div>
 
@@ -330,7 +349,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
             {!collapsed && (
               <>
                 <span className={styles.navLabel}>Analytics</span>
-                <span className={styles.navDotLive} aria-label="Live" />
+                <span className={styles.navLiveDot} aria-label="Live" />
               </>
             )}
           </Link>
@@ -341,26 +360,25 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
               <>
                 <span className={styles.navLabel}>Messages</span>
                 {stats.unreadMessagesCount > 0 && (
-                  <span className={styles.navPillAlert}>{stats.unreadMessagesCount}</span>
+                  <span className={styles.navBadge}>{stats.unreadMessagesCount}</span>
                 )}
               </>
             )}
           </Link>
 
-          {/* Kestrel-style expandable tree with vertical guide line */}
-          <div className={styles.treeSection}>
+          <div className={styles.navGroup}>
             <button
               type="button"
-              className={styles.navItem}
+              className={styles.navGroupHeader}
               onClick={() => (collapsed ? setCollapsed(false) : setCmsOpen((v) => !v))}
               aria-expanded={cmsOpen}
-              title="Portfolio CMS"
+              title="Content"
             >
               <span className={styles.navIcon}>{I.layers}</span>
               {!collapsed && (
                 <>
-                  <span className={styles.navLabel}>Portfolio CMS</span>
-                  <span className={`${styles.treeChevron} ${cmsOpen ? styles.treeChevronOpen : ""}`}>
+                  <span className={styles.navLabel}>Content</span>
+                  <span className={`${styles.groupChevron} ${cmsOpen ? styles.groupChevronOpen : ""}`}>
                     {I.chevron}
                   </span>
                 </>
@@ -368,18 +386,17 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
             </button>
 
             {!collapsed && cmsOpen && (
-              <div className={styles.treeList}>
+              <div className={styles.subNavList}>
                 {cmsLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={styles.treeItem}
+                    className={styles.subNavItem}
                     onClick={() => setMobileOpen(false)}
                   >
-                    <span>{item.label}</span>
-                    {item.count !== undefined && (
-                      <span className={styles.treeCount}>{item.count}</span>
-                    )}
+                    <span className={styles.subNavDot} style={{ background: item.color }} />
+                    <span className={styles.subNavLabel}>{item.label}</span>
+                    <span className={styles.subNavCount}>{item.count ?? 0}</span>
                   </Link>
                 ))}
               </div>
@@ -397,36 +414,35 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
           </Link>
         </nav>
 
-        {/* Bottom Theme Segmented Toggle + Version Tag */}
         <div className={styles.sidebarFooter}>
           {!collapsed ? (
             <>
-              <div className={styles.themeSwitch} role="group" aria-label="Color theme">
+              <div className={styles.segmentedSmall} role="group" aria-label="Appearance">
                 <button
                   type="button"
                   onClick={() => setAppTheme("light")}
-                  className={`${styles.themeBtn} ${theme === "light" ? styles.themeBtnActive : ""}`}
-                  aria-label="Light mode"
+                  className={`${styles.segSmallBtn} ${theme === "light" ? styles.segSmallActive : ""}`}
+                  aria-label="Light appearance"
                 >
                   {I.sun}
                 </button>
                 <button
                   type="button"
                   onClick={() => setAppTheme("dark")}
-                  className={`${styles.themeBtn} ${theme === "dark" ? styles.themeBtnActive : ""}`}
-                  aria-label="Dark mode"
+                  className={`${styles.segSmallBtn} ${theme === "dark" ? styles.segSmallActive : ""}`}
+                  aria-label="Dark appearance"
                 >
                   {I.moon}
                 </button>
               </div>
-              <span className={styles.versionTag}>v2.4</span>
+              <span className={styles.versionTag}>macOS UI</span>
             </>
           ) : (
             <button
               type="button"
               onClick={() => setAppTheme(theme === "dark" ? "light" : "dark")}
               className={styles.iconBtn}
-              aria-label="Toggle theme"
+              aria-label="Toggle appearance"
             >
               {theme === "dark" ? I.sun : I.moon}
             </button>
@@ -434,16 +450,15 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
         </div>
       </aside>
 
-      {/* Main Column */}
+      {/* Main Content Area */}
       <div className={styles.mainCol}>
-        {/* Kestrel Topbar (64px) */}
         <header className={styles.topbar}>
           <div className={styles.topLeft}>
             <button
               type="button"
               className={styles.mobileBtn}
               onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation"
             >
               {I.menu}
             </button>
@@ -457,7 +472,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
               {I.sidebar}
             </button>
             <div className={styles.breadcrumb}>
-              <span className={styles.crumbMuted}>Shreyas Studio</span>
+              <span className={styles.crumbMuted}>Admin</span>
               <span className={styles.crumbSlash}>/</span>
               <span className={styles.crumbActive}>Overview</span>
             </div>
@@ -466,16 +481,16 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
           <div className={styles.topRight}>
             <button
               type="button"
-              className={styles.searchPill}
+              className={styles.spotlightPill}
               onClick={() => setCmdOpen(true)}
-              aria-label="Quick search"
+              aria-label="Quick jump search"
             >
               {I.search}
-              <span className={styles.searchText}>Jump to…</span>
+              <span className={styles.spotlightLabel}>Search…</span>
               <kbd className={styles.kbd}>⌘K</kbd>
             </button>
 
-            <Link href="/admin/messages" className={styles.iconBtn} title="Inbox notifications" aria-label="Inbox notifications">
+            <Link href="/admin/messages" className={styles.iconBtn} title="Messages" aria-label="Messages">
               {I.bell}
               {stats.unreadMessagesCount > 0 && <span className={styles.bellDot} />}
             </Link>
@@ -484,8 +499,8 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
               type="button"
               onClick={handleRefresh}
               className={styles.iconBtn}
-              title="Refresh cached data"
-              aria-label="Refresh cached data"
+              title="Refresh data"
+              aria-label="Refresh data"
             >
               <span className={refreshing ? styles.spin : ""}>{I.refresh}</span>
             </button>
@@ -500,158 +515,147 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
               {I.logout}
             </button>
 
-            <span className={styles.avatarPill} title={userEmail}>{initials}</span>
+            <span className={styles.avatarCircle} title={userEmail}>
+              {initials}
+            </span>
           </div>
         </header>
 
-        {/* Scrollable Workspace */}
         <main className={styles.workspace}>
-          {/* Page Header */}
+          {/* Hero Header */}
           <div className={styles.pageHeader}>
             <div>
               <div className={styles.titleRow}>
                 <h1 className={styles.pageTitle}>Overview</h1>
-                <span className={styles.liveChip}>
-                  <i className={styles.liveDot} /> Live
+                <span className={styles.livePill}>
+                  <i className={styles.liveDot} /> Synced
                 </span>
               </div>
               <p className={styles.pageSub}>
-                Welcome back, {displayName}. Projects, experiences, skills and messages across every connected table.
+                Welcome back, {displayName}. Your portfolio content and messages at a glance.
               </p>
             </div>
 
-            <a href="/" target="_blank" rel="noopener noreferrer" className={styles.datePill}>
-              <span>View live site</span>
+            <a href="/" target="_blank" rel="noopener noreferrer" className={styles.primaryPillBtn}>
+              <span>View Portfolio</span>
               {I.external}
             </a>
           </div>
 
-          {/* Kestrel 2-Column Workspace Grid */}
           <div className={styles.contentGrid}>
-            {/* Left Primary Column */}
             <div className={styles.primaryCol}>
-              {/* Signature Kestrel Unified 6-KPI Card with Internal Hairlines */}
-              <section className={`${styles.ksCard} ${styles.kpiCardWrap}`} aria-label="Key metrics">
+              {/* Unified Apple Grouped Inset KPI Card */}
+              <section className={`${styles.card} ${styles.kpiGrid}`} aria-label="Key metrics">
                 <Link href="/admin/projects" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Projects</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.projectsCount}</span>
-                    <span className={styles.kpiDeltaGood}>Published</span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.projectsCount}</span>
+                  <span className={styles.kpiMetaBlue}>Full Reports</span>
                 </Link>
 
                 <Link href="/admin/experience" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Experiences</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.experiencesCount}</span>
-                    <span className={styles.kpiDeltaGood}>SIH &amp; Intern</span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.experiencesCount}</span>
+                  <span className={styles.kpiMetaBlue}>SIH &amp; Internships</span>
                 </Link>
 
                 <Link href="/admin/skills" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Skills</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.skillsCount}</span>
-                    <span className={styles.kpiDeltaGood}>Silicon Stack</span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.skillsCount}</span>
+                  <span className={styles.kpiMetaMuted}>Hardware &amp; Software</span>
                 </Link>
 
                 <Link href="/admin/messages" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Messages</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.totalMessagesCount}</span>
-                    <span className={stats.unreadMessagesCount > 0 ? styles.kpiDeltaBad : styles.kpiDeltaGood}>
-                      {stats.unreadMessagesCount > 0 ? `${stats.unreadMessagesCount} unread` : "All read"}
-                    </span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.totalMessagesCount}</span>
+                  <span className={stats.unreadMessagesCount > 0 ? styles.kpiMetaRed : styles.kpiMetaGreen}>
+                    {stats.unreadMessagesCount > 0 ? `${stats.unreadMessagesCount} Unread` : "All Caught Up"}
+                  </span>
                 </Link>
 
                 <Link href="/admin/certifications" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Certifications</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.certificationsCount}</span>
-                    <span className={styles.kpiDeltaMuted}>Verified</span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.certificationsCount}</span>
+                  <span className={styles.kpiMetaGreen}>Verified</span>
                 </Link>
 
                 <Link href="/admin/achievements" className={styles.kpiCell}>
                   <span className={styles.kpiLabel}>Achievements</span>
-                  <div className={styles.kpiValRow}>
-                    <span className={styles.kpiVal}>{stats.achievementsCount}</span>
-                    <span className={styles.kpiDeltaMuted}>Honors</span>
-                  </div>
+                  <span className={styles.kpiVal}>{stats.achievementsCount}</span>
+                  <span className={styles.kpiMetaMuted}>Honors &amp; Awards</span>
                 </Link>
               </section>
 
-              {/* Kestrel Content Trends / Distribution Card */}
-              <section className={styles.ksCard}>
-                <div className={styles.cardHeaderRow}>
-                  <div className={styles.cardTitleGroup}>
-                    <h2 className={styles.cardTitle}>Content overview</h2>
-                    <span className={styles.cardMetaMuted}>{totalEntries} total entries</span>
+              {/* Content Distribution Card */}
+              <section className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div>
+                    <h2 className={styles.cardTitle}>Content Library</h2>
+                    <p className={styles.cardSubtitle}>{totalEntries} published entries across 7 sections</p>
                   </div>
 
-                  <div className={styles.cardControls}>
+                  <div className={styles.segmented} role="tablist" aria-label="View mode">
                     <button
                       type="button"
-                      onClick={() => setViewMode(viewMode === "chart" ? "table" : "chart")}
-                      className={`${styles.ctrlBtn} ${viewMode === "table" ? styles.ctrlBtnActive : ""}`}
+                      role="tab"
+                      aria-selected={viewMode === "chart"}
+                      onClick={() => setViewMode("chart")}
+                      className={`${styles.segBtn} ${viewMode === "chart" ? styles.segActive : ""}`}
                     >
-                      {I.table}
-                      <span>{viewMode === "chart" ? "Table" : "Chart"}</span>
+                      Chart
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === "table"}
+                      onClick={() => setViewMode("table")}
+                      className={`${styles.segBtn} ${viewMode === "table" ? styles.segActive : ""}`}
+                    >
+                      List
                     </button>
                   </div>
                 </div>
 
                 {viewMode === "chart" ? (
-                  <>
-                    <div className={styles.seriesLegend}>
-                      {chartSeries.slice(0, 5).map((s) => (
-                        <span key={s.label} className={styles.legendItem}>
-                          <i className={styles.legendDot} style={{ background: s.color }} />
-                          <span>{s.label}</span>
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className={styles.barsArea}>
-                      {chartSeries.map((item) => {
-                        const heightPct = Math.max(8, Math.round((item.value / maxBar) * 100));
-                        return (
-                          <div key={item.label} className={styles.barCol}>
-                            <span className={styles.barVal}>{item.value}</span>
-                            <div className={styles.barTrack}>
-                              <span
-                                className={styles.barFill}
-                                style={{ height: `${heightPct}%`, background: item.color }}
-                              />
-                            </div>
-                            <span className={styles.barLbl}>{item.label}</span>
+                  <div className={styles.barsArea}>
+                    {chartSeries.map((item) => {
+                      const heightPct = Math.max(8, Math.round((item.value / maxBar) * 100));
+                      return (
+                        <div key={item.label} className={styles.barCol}>
+                          <span className={styles.barVal}>{item.value}</span>
+                          <div className={styles.barTrack}>
+                            <span
+                              className={styles.barFill}
+                              style={{ height: `${heightPct}%`, background: item.color }}
+                            />
                           </div>
-                        );
-                      })}
-                    </div>
-                  </>
+                          <span className={styles.barLbl}>{item.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <div className={styles.tableWrap}>
-                    <table className={styles.ksTable}>
+                    <table className={styles.table}>
                       <thead>
                         <tr>
-                          <th>Module</th>
-                          <th>Purpose</th>
-                          <th>Records</th>
-                          <th>Action</th>
+                          <th>Section</th>
+                          <th>Description</th>
+                          <th>Items</th>
+                          <th aria-label="Open" />
                         </tr>
                       </thead>
                       <tbody>
                         {cmsLinks.map((row) => (
                           <tr key={row.href}>
-                            <td className={styles.cellStrong}>{row.label}</td>
+                            <td className={styles.cellStrong}>
+                              <span className={styles.rowDot} style={{ background: row.color }} />
+                              {row.label}
+                            </td>
                             <td className={styles.cellMuted}>{row.desc}</td>
                             <td className={styles.numCell}>{row.count ?? 0}</td>
-                            <td>
+                            <td style={{ textAlign: "right" }}>
                               <Link href={row.href} className={styles.rowLink}>
-                                Open →
+                                Manage →
                               </Link>
                             </td>
                           </tr>
@@ -662,45 +666,46 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                 )}
               </section>
 
-              {/* Kestrel Recent Inbox Table Card */}
-              <section className={styles.ksCard}>
-                <div className={styles.tableHeaderBar}>
-                  <div className={styles.underlineTabs} role="tablist" aria-label="Filter inbox">
+              {/* Recent Messages Card */}
+              <section className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.segmented} role="tablist" aria-label="Filter inbox">
                     <button
                       type="button"
                       role="tab"
                       aria-selected={msgTab === "all"}
                       onClick={() => setMsgTab("all")}
-                      className={`${styles.uTab} ${msgTab === "all" ? styles.uTabActive : ""}`}
+                      className={`${styles.segBtn} ${msgTab === "all" ? styles.segActive : ""}`}
                     >
-                      All messages
+                      All
                     </button>
                     <button
                       type="button"
                       role="tab"
                       aria-selected={msgTab === "unread"}
                       onClick={() => setMsgTab("unread")}
-                      className={`${styles.uTab} ${msgTab === "unread" ? styles.uTabActive : ""}`}
+                      className={`${styles.segBtn} ${msgTab === "unread" ? styles.segActive : ""}`}
                     >
                       Unread ({stats.unreadMessagesCount})
                     </button>
                   </div>
+
                   <Link href="/admin/messages" className={styles.rowLink}>
-                    Manage inbox →
+                    Open Inbox →
                   </Link>
                 </div>
 
                 {displayedMessages.length === 0 ? (
                   <div className={styles.emptyMsg}>
-                    {msgTab === "unread" ? "No unread messages right now." : "No messages received yet."}
+                    {msgTab === "unread" ? "You're all caught up — no unread messages." : "No messages yet."}
                   </div>
                 ) : (
                   <div className={styles.tableWrap}>
-                    <table className={styles.ksTable}>
+                    <table className={styles.table}>
                       <thead>
                         <tr>
                           <th>Date</th>
-                          <th>Sender</th>
+                          <th>From</th>
                           <th>Subject</th>
                           <th>Status</th>
                         </tr>
@@ -711,7 +716,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                           return (
                             <tr key={msg.id}>
                               <td className={styles.numCellMuted}>
-                                {unread && <i className={styles.inlineBlueDot} />}
+                                {unread && <i className={styles.unreadDot} />}
                                 {formatDate(msg.created_at)}
                               </td>
                               <td className={styles.cellStrong}>{msg.name}</td>
@@ -721,7 +726,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                                   href="/admin/messages"
                                   className={`${styles.statusPill} ${unread ? styles.pillWarn : styles.pillGood}`}
                                 >
-                                  {unread ? "Needs review" : "Read"}
+                                  {unread ? "Unread" : "Read"}
                                 </Link>
                               </td>
                             </tr>
@@ -734,44 +739,34 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
               </section>
             </div>
 
-            {/* Kestrel Right Rail (320px) */}
+            {/* Right Rail */}
             <aside className={styles.rightRail}>
-              {/* Card 1: Portfolio Health (mirrors Kestrel's Instagram card with wells + progress ring) */}
-              <section className={styles.ksCard}>
-                <div className={styles.cardHeaderRow}>
-                  <h2 className={styles.cardTitle}>Portfolio</h2>
-                  <span className={styles.tinyChip}>CMS</span>
+              {/* Portfolio Health Ring Card */}
+              <section className={styles.card}>
+                <div className={styles.railHeader}>
+                  <h2 className={styles.cardTitle}>Portfolio Health</h2>
+                  <span className={styles.tinyPill}>{populatedSections}/7 Live</span>
                 </div>
 
-                <div className={styles.well}>
-                  <span className={styles.wellLabel}>Total Entries</span>
-                  <div className={styles.wellValRow}>
-                    <span className={styles.wellVal}>{totalEntries}</span>
-                    <span className={styles.kpiDeltaGood}>Live</span>
-                  </div>
-                </div>
-
-                <div className={`${styles.well} ${styles.wellSplit}`}>
+                <div className={styles.healthWell}>
                   <div>
                     <span className={styles.wellLabel}>Completeness</span>
-                    <div className={styles.wellValRow}>
-                      <span className={styles.wellVal}>{completenessPct}%</span>
-                      <span className={styles.kpiDeltaMuted}>{populatedSections}/7</span>
-                    </div>
+                    <div className={styles.wellBig}>{completenessPct}%</div>
+                    <span className={styles.wellMeta}>{totalEntries} total items</span>
                   </div>
-                  <svg width="46" height="46" viewBox="0 0 46 46" className={styles.ringSvg} aria-hidden="true">
-                    <circle cx="23" cy="23" r="19" className={styles.ringTrack} strokeWidth="4.5" fill="none" />
+                  <svg width="56" height="56" viewBox="0 0 56 56" className={styles.ringSvg} aria-hidden="true">
+                    <circle cx="28" cy="28" r="22" className={styles.ringTrack} strokeWidth="5.5" fill="none" />
                     <circle
-                      cx="23"
-                      cy="23"
-                      r="19"
+                      cx="28"
+                      cy="28"
+                      r="22"
                       className={styles.ringArc}
-                      strokeWidth="4.5"
+                      strokeWidth="5.5"
                       fill="none"
                       strokeDasharray={ringCircumference}
                       strokeDashoffset={ringOffset}
                       strokeLinecap="round"
-                      transform="rotate(-90 23 23)"
+                      transform="rotate(-90 28 28)"
                     />
                   </svg>
                 </div>
@@ -796,35 +791,44 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                 </div>
               </section>
 
-              {/* Card 2: Analytics & Quick Links (mirrors Kestrel's X.com card) */}
-              <section className={styles.ksCard}>
-                <div className={styles.cardHeaderRow}>
-                  <h2 className={styles.cardTitle}>Live Systems</h2>
-                  <span className={styles.tinyChip}>24H</span>
+              {/* Quick Actions Grouped Inset Card */}
+              <section className={styles.card}>
+                <div className={styles.railHeader}>
+                  <h2 className={styles.cardTitle}>Quick Access</h2>
                 </div>
 
-                <Link href="/admin/analytics" className={`${styles.well} ${styles.wellLink}`}>
-                  <span className={styles.wellLabel}>Website Analytics</span>
-                  <div className={styles.wellValRow}>
-                    <span className={styles.wellValSmall}>Open report</span>
-                    <span className={styles.kpiDeltaGood}>Live →</span>
-                  </div>
-                </Link>
-
-                <div className={styles.miniBars} aria-hidden="true">
-                  {[38, 22, 48, 30, 74, 24, 34].map((h, idx) => (
-                    <span key={idx} className={styles.miniBarCol} style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-
-                <div className={styles.railQuickLinks}>
-                  <Link href="/admin/guide" className={styles.railActionLink}>
-                    <span>Guide AI Assistant</span>
-                    {I.arrow}
+                <div className={styles.actionList}>
+                  <Link href="/admin/analytics" className={styles.actionRow}>
+                    <span className={styles.actionIconWrap} style={{ background: "rgba(10, 132, 255, 0.14)", color: "#0a84ff" }}>
+                      {I.analytics}
+                    </span>
+                    <span className={styles.actionText}>
+                      <strong>Website Analytics</strong>
+                      <small>Traffic &amp; visitor insights</small>
+                    </span>
+                    <span className={styles.actionChevron}>{I.arrow}</span>
                   </Link>
-                  <Link href="/admin/profile" className={styles.railActionLink}>
-                    <span>Edit Profile &amp; Resume</span>
-                    {I.arrow}
+
+                  <Link href="/admin/guide" className={styles.actionRow}>
+                    <span className={styles.actionIconWrap} style={{ background: "rgba(94, 92, 230, 0.14)", color: "#5e5ce6" }}>
+                      {I.sparkles}
+                    </span>
+                    <span className={styles.actionText}>
+                      <strong>Guide AI</strong>
+                      <small>Knowledge base &amp; prompts</small>
+                    </span>
+                    <span className={styles.actionChevron}>{I.arrow}</span>
+                  </Link>
+
+                  <Link href="/admin/profile" className={styles.actionRow}>
+                    <span className={styles.actionIconWrap} style={{ background: "rgba(48, 209, 88, 0.14)", color: "#30d158" }}>
+                      {I.user}
+                    </span>
+                    <span className={styles.actionText}>
+                      <strong>Profile &amp; Resume</strong>
+                      <small>Bio, links &amp; CV PDF</small>
+                    </span>
+                    <span className={styles.actionChevron}>{I.arrow}</span>
                   </Link>
                 </div>
               </section>
@@ -833,14 +837,14 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
         </main>
       </div>
 
-      {/* ⌘K Command Palette */}
+      {/* Spotlight ⌘K Command Palette */}
       {cmdOpen && (
         <div
           className={styles.cmdOverlay}
           onClick={() => setCmdOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Command palette"
+          aria-label="Quick search"
         >
           <div className={styles.cmdBox} onClick={(e) => e.stopPropagation()}>
             <div className={styles.cmdSearchRow}>
@@ -849,18 +853,25 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                 ref={cmdInputRef}
                 type="text"
                 value={cmdQuery}
-                onChange={(e) => setCmdQuery(e.target.value)}
-                placeholder="Jump to any page or module…"
+                onChange={(e) => {
+                  setCmdQuery(e.target.value);
+                  setCmdActiveIdx(0);
+                }}
+                onKeyDown={handleCmdKeyDown}
+                placeholder="Jump to Projects, Analytics, Profile…"
                 className={styles.cmdInput}
               />
-              <kbd className={styles.kbd}>ESC</kbd>
+              <button type="button" onClick={() => setCmdOpen(false)} className={styles.cmdEscBtn}>
+                ESC
+              </button>
             </div>
             <div className={styles.cmdList}>
-              {filteredJump.map((item) => (
+              {filteredJump.map((item, idx) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={styles.cmdItem}
+                  className={`${styles.cmdItem} ${idx === cmdActiveIdx ? styles.cmdItemActive : ""}`}
+                  onMouseEnter={() => setCmdActiveIdx(idx)}
                   onClick={() => setCmdOpen(false)}
                 >
                   <span className={styles.cmdIcon}>{item.icon}</span>
@@ -869,7 +880,7 @@ export default function AdminDashboardShell({ userEmail, stats }: AdminDashboard
                 </Link>
               ))}
               {filteredJump.length === 0 && (
-                <div className={styles.cmdEmpty}>No matching route found.</div>
+                <div className={styles.cmdEmpty}>No matching section found.</div>
               )}
             </div>
           </div>
