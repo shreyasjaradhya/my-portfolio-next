@@ -45,7 +45,7 @@ export interface ProjectReport {
   documentDownloadName?: string;
   secondaryDownloadUrl?: string;
   secondaryDownloadName?: string;
-  simulationCharts?: "solar-pv-suite";
+  simulationCharts?: "solar-pv-suite" | "factory-rf-suite";
   codeSnippet?: {
     title: string;
     language: string;
@@ -77,6 +77,311 @@ export interface ProjectReport {
 }
 
 export const PROJECT_REPORTS: Record<string, ProjectReport> = {
+  "localseva-coastal": {
+    slug: "localseva-coastal",
+    category: "Full-Stack Web • Bilingual Directory & Maps",
+    documentType: "Production Web App (Next.js 15 • Firebase • Leaflet)",
+    subtitle:
+      "LocalSeva — Udupi, Kundapura & Coastal Karnataka Local Services Finder: a fast, mobile-first bilingual (Kannada default & English) directory connecting locals directly with service providers at zero middleman fees.",
+    courseOrContext: "Production Full-Stack Build — Coastal Karnataka (Udupi • Kundapura • Manipal)",
+    dateLabel: "December 2026",
+    authors: ["J Shreyas Aradhya"],
+    mentorOrDept: "Private Source Repository • Live on Vercel (Mumbai bom1)",
+    abstract:
+      "LocalSeva is a fast, mobile-first, bilingual (Kannada default and English) local services finder built for Udupi, Kundapura, Manipal, Malpe, Brahmavar, Karkala, and surrounding Coastal Karnataka towns. Visitors discover nearby providers across 16 everyday and coastal categories (electrician, plumber, roof leak & waterproofing, AC repair, marine mechanic, tree climber, tutor, and more), explore towns and areas on an interactive Street & Satellite map, and contact providers directly via Call or WhatsApp with zero middleman fees.",
+    aimOrProblem:
+      "Local residents across Coastal Karnataka often rely on scattered word-of-mouth contacts to find trusted tradespeople, especially in Kannada or regional dialects (Tulu/Konkani). LocalSeva provides a verified, zero-commission, ultra-fast directory with interactive mapping, Call-only accessibility, and hardened role-separated portals.",
+    metadata: [
+      { label: "Coverage Region", value: "Udupi, Kundapura, Manipal, Malpe, Brahmavar, Karkala" },
+      { label: "Languages", value: "Kannada (Default) & English (next-intl)" },
+      { label: "Service Categories", value: "16 Categories (incl. Marine Mechanic, Waterproofing)" },
+      { label: "Maps Engine", value: "Leaflet + OSM + Esri Satellite (Zero Paid API Keys)" },
+      { label: "Hosting Region", value: "Vercel Mumbai (bom1) • Firestore (asia-south1)" },
+      { label: "Contact Model", value: "Direct Call & WhatsApp (Zero Middleman Fees)" },
+    ],
+    architectureStages: [
+      {
+        step: "01",
+        title: "Bilingual Next.js 15 App Router + ISR",
+        detail:
+          "Serves Kannada (default) and English (/en) routes using next-intl, Incremental Static Regeneration, cached Firestore reads, PWA manifest, and full SEO (sitemap.xml, robots.txt, JSON-LD LocalBusiness schema).",
+      },
+      {
+        step: "02",
+        title: "Interactive Street & Satellite Map (/map)",
+        detail:
+          "Built with Leaflet, OpenStreetMap tiles, and Esri World Imagery satellite view with labels — zero paid Google Maps keys. Features zoom-aware area pill markers, Call+WhatsApp vs. Call-only pins, and 'Use my location'.",
+      },
+      {
+        step: "03",
+        title: "Role-Separated Portals & Phone OTP Auth",
+        detail:
+          "Strict separation across Customer (/login), Service Provider (/provider/login & /provider/dashboard), and Admin-only Console (/admin/login & /admin) backed by Firebase Phone OTP Auth and Firebase Admin SDK.",
+      },
+      {
+        step: "04",
+        title: "30-Second No-Login Free Listing Flow",
+        detail:
+          "Tradespeople can submit listings quickly via /provider/edit with full Call-only or Call+WhatsApp options, routed into the Admin Console for verification before publishing.",
+      },
+      {
+        step: "05",
+        title: "Hardened Security & Moderation Layer",
+        detail:
+          "Strict Cloud Firestore rules (schema allowlists, size limits, role immutability, default-deny catch-all), Zod input validation, API rate limiting, IP-spoof protection, and HTTP security headers (HSTS, DENY, nosniff).",
+      },
+    ],
+    designSpecs: {
+      title: "Platform Architecture & Technical Specifications",
+      rows: [
+        {
+          parameter: "Frontend & Localization",
+          formulaOrMethod: "Next.js 15 (App Router, ISR) + TypeScript + Tailwind CSS",
+          targetValue: "next-intl (Kannada Default / English)",
+          notes: "Mobile-first UI with auto-dismissing bilingual demo sample notice",
+        },
+        {
+          parameter: "Backend, Auth & Validation",
+          formulaOrMethod: "Firebase Phone OTP + Cloud Firestore + Admin SDK + Zod",
+          targetValue: "asia-south1 (Mumbai region)",
+          notes: "Low-latency regional reads with strict schema allowlists",
+        },
+        {
+          parameter: "Mapping & Geospatial UI",
+          formulaOrMethod: "Leaflet + OpenStreetMap + Esri World Imagery",
+          targetValue: "Street & Satellite with Labels",
+          notes: "Zero paid API keys; Call+WhatsApp vs Call-only pins",
+        },
+        {
+          parameter: "Search & Regional Filters",
+          formulaOrMethod: "Multi-facet client/cached query filters + List/Map toggle",
+          targetValue: "Category, Town, Area, Rating, Distance, Budget",
+          notes: "Includes Verified-only and Tulu / Konkani spoken filters",
+        },
+        {
+          parameter: "Security Hardening",
+          formulaOrMethod: "Firestore Rules + Rate Limit + IP-Spoof Guard + Headers",
+          targetValue: "HSTS, X-Frame-Options: DENY, nosniff",
+          notes: "Role immutability, size caps, Referrer & Permissions policies",
+        },
+      ],
+    },
+    componentsOrStack: [
+      { name: "Next.js 15 + TypeScript + Tailwind", purpose: "App Router, ISR, mobile-first PWA UI & SEO (JSON-LD LocalBusiness schema)" },
+      { name: "next-intl (Kannada & English)", purpose: "Default Kannada interface with seamless English toggle (/en)" },
+      { name: "Firebase Auth & Cloud Firestore", purpose: "Phone OTP sign-in, asia-south1 database, Admin SDK & strict security rules" },
+      { name: "Leaflet + OSM + Esri Satellite", purpose: "Interactive Street & Satellite service-area maps with zero paid API keys" },
+      { name: "Admin Console & CSV Tools", purpose: "Approve/reject listings, Verified badges, bulk CSV import + template, review moderation & analytics" },
+      { name: "Zod + Security Headers", purpose: "Strict validation, rate limiting, IP-spoof protection & HSTS/DENY headers" },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Key Portals & Workflows",
+        bullets: [
+          "Customer Portal (/login): Browse 16 service categories, filter by town/area/rating/budget/Tulu or Konkani spoken, switch List/Map view, and contact directly by Call or WhatsApp.",
+          "Service Provider Portal (/provider/login & /provider/dashboard): Dedicated provider dashboard plus a 30-second no-login Free Listing Request form (/provider/edit).",
+          "Admin Console (/admin/login & /admin): Approve/reject listings, assign Verified badges, bulk CSV import with template, moderate reviews, manage categories/towns/areas, view analytics, and track incoming Users & Requests.",
+        ],
+      },
+      {
+        heading: "Transparency & Source Code Note",
+        bullets: [
+          "Includes an honest auto-dismissing bilingual popup on Popular Providers clearly labeling sample listings as demos.",
+          "Source repository (shreyasjaradhya/localseva-coastal) is currently kept private; the live production deployment is publicly accessible at https://localseva-coastal.vercel.app (English: /en).",
+        ],
+      },
+    ],
+    achievementsOrOutcomes: [
+      "Shipped a fast, bilingual, production-hardened local services platform tailored specifically for Coastal Karnataka.",
+      "Eliminated paid mapping API dependencies using Leaflet + OpenStreetMap + Esri World Imagery satellite tiles.",
+      "Implemented strict multi-layer security across Firestore rules, role immutability, Zod schemas, rate limiting, and HTTP headers.",
+      "Deployed globally on Vercel Mumbai (bom1) paired with Cloud Firestore (asia-south1) for low-latency regional access.",
+    ],
+    futureScope: [
+      "Onboard verified local service providers across Udupi, Kundapura, Manipal, and Malpe.",
+      "Add Tulu & Konkani localized voice/text search helpers alongside Kannada and English.",
+      "Expand provider analytics for direct call and WhatsApp conversion insights.",
+    ],
+    references: [
+      {
+        label: "Live Website (Kannada Default)",
+        detail: "LocalSeva production app on Vercel (Mumbai bom1)",
+        url: "https://localseva-coastal.vercel.app",
+      },
+      {
+        label: "Live Website (English)",
+        detail: "English localized route (/en)",
+        url: "https://localseva-coastal.vercel.app/en",
+      },
+    ],
+  },
+
+  "factory-interference-manager": {
+    slug: "factory-interference-manager",
+    category: "Wireless Comms • ML & Full-Stack",
+    documentType: "Interactive Web Platform + IEEE 50-Seed Benchmark Report",
+    subtitle:
+      "ML-based interference prediction and schedule-aware proactive channel switching for industrial 2.4 GHz wireless networks (FastAPI + React + RF/EMI simulator).",
+    courseOrContext: "Open-Source Research & Engineering Build — Shreyas Aradhya",
+    dateLabel: "December 2026",
+    repoUrl: "https://github.com/shreyasjaradhya/factory-interference-manager",
+    simulationCharts: "factory-rf-suite",
+    authors: ["J Shreyas Aradhya"],
+    mentorOrDept: "Electronics, ML & Industrial Wireless Networks (IEEE 802.15.4e)",
+    abstract:
+      "Industrial wireless networks (IEEE 802.15.4e TSCH, WirelessHART, IIoT) operating in shared 2.4 GHz ISM bands suffer severe packet loss and latency spikes from arc welders, VFD motors, induction furnaces, and co-located Wi-Fi access points. Factory Wireless Interference Manager fuses real-time RF channel history with deterministic OT/PLC machine operating schedules inside a proactive channel-switching policy—evacuating noisy channels before interference bursts ignite.",
+    aimOrProblem:
+      "Conventional fixed/random hopping and reactive threshold switching only react after packets drop, while RF-only ML predictors lag behind sudden bursty EMI. The goal is to fuse machine operating schedules with wireless link feedback and benchmark it head-to-head across 50 independent fading and impulsive-noise seeds.",
+    metadata: [
+      { label: "Proposed PDR", value: "97.70% ± 1.19% (+14.95% vs Threshold)" },
+      { label: "Avg / P95 Delay", value: "3.16 ms (−29.1%) / 6.56 ms (−34.5%)" },
+      { label: "Average SNR", value: "31.98 ± 0.30 dB (+6.60 dB vs RF-ML)" },
+      { label: "Detection F1 / Recall", value: "77.63% F1 • 100.0% Recall" },
+      { label: "30% Fault Robustness", value: "90.33% PDR (30-Seed Sweep)" },
+      { label: "ML Ablation R²", value: "0.724 → 0.922 (−43.5% MAE)" },
+    ],
+    architectureStages: [
+      {
+        step: "01",
+        title: "Factory Floor Layout & Machine Schedules",
+        detail:
+          "Interactive 40m × 40m blueprint floor with draggable sensors, VFD motors, arc welders, Wi-Fi APs, and induction furnaces across 3 factory presets (Assembly Cell A, Heavy Welding Bay, Dense Motor Hall).",
+      },
+      {
+        step: "02",
+        title: "RF Channel & EMI Physics Engine (Python/NumPy)",
+        detail:
+          "Models log-distance path loss (n = 2.8), Rician fading (K = 3), AWGN floor (−96 dBm), periodic VFD harmonics, and Middleton Class A-inspired arc-welder impulses (55% burst probability).",
+      },
+      {
+        step: "03",
+        title: "Schedule-Aware Proactive Scoring Policy",
+        detail:
+          "Evaluates all 12 ISM channels (2405–2460 MHz) via S(c) = 0.35·(γ̂/30) + 0.30·Q − 1.35·R_sched(t, t+L) − β·I[switch], combining RF trend prediction, RL Q-values, and lookahead schedule risk.",
+      },
+      {
+        step: "04",
+        title: "FastAPI REST / WebSocket + SQLAlchemy Backend",
+        detail:
+          "Serves deterministic seeded simulations, 20/50-seed benchmarks, automated unit tests (5/5 pytest passing), and PostgreSQL 16 / SQLite persistence via Docker Compose.",
+      },
+      {
+        step: "05",
+        title: "Live React SDR Waterfall & Benchmark Dashboard",
+        detail:
+          "Canvas-rendered 2.4 GHz spectrogram waterfall, Gantt machine-schedule timeline, live PDR/delay playback (0.5×–4×), side-by-side 5-method comparison, CSV export, and Print/PDF reports.",
+      },
+    ],
+    designSpecs: {
+      title: "RF Propagation, Noise & Channel-Selection Formulation",
+      rows: [
+        {
+          parameter: "Log-Distance Path Loss",
+          formulaOrMethod: "PL(d) = 40 + 10 · n · log₁₀(d)",
+          targetValue: "n = 2.8 (40m × 40m hall)",
+          notes: "Models industrial obstructed multipath propagation",
+        },
+        {
+          parameter: "Small-Scale Fading & Floor",
+          formulaOrMethod: "Rician Fading (K = 3) + AWGN",
+          targetValue: "Noise floor −96 dBm",
+          notes: "Dominant line-of-sight plus metallic reflections",
+        },
+        {
+          parameter: "Arc Welder Impulse Noise",
+          formulaOrMethod: "Middleton Class A-inspired burst",
+          targetValue: "55% burst probability",
+          notes: "Exponential plasma tail across affected ISM channels",
+        },
+        {
+          parameter: "Proactive Switching Score",
+          formulaOrMethod: "S(c) = 0.35·(γ̂/30) + 0.30·Q − 1.35·R(t,t+L) − β·switch",
+          targetValue: "Channels 0–11 (2405–2460 MHz)",
+          notes: "Balances SNR gain, RL value, upcoming schedule risk & switch cost",
+        },
+      ],
+    },
+    componentsOrStack: [
+      { name: "React + TypeScript + Vite", purpose: "Interactive blueprint floor, live canvas spectrogram, schedule timeline, comparison view & admin console" },
+      { name: "Python + FastAPI + WebSocket", purpose: "Deterministic RF/EMI simulator, REST/WebSocket API, Swagger docs & pytest suite" },
+      { name: "PostgreSQL 16 / SQLite", purpose: "Run history, layout persistence & Docker Compose deployment stack" },
+      { name: "NumPy + Ridge + PyTorch LSTM", purpose: "Online EMA/Q-value predictor in live engine + held-out Ridge ablation & optional LSTM trainer" },
+    ],
+    testAndSimulation: {
+      title: "50-Seed Monte Carlo Benchmark (Assembly Cell A, 120 ticks/seed)",
+      tools: ["Python / NumPy", "50 Independent Seeds", "30-Seed Fault Sweep"],
+      cases: [
+        {
+          name: "Fixed Channel",
+          inputCondition: "Single static 2.4 GHz ISM channel",
+          expectedOutcome: "Baseline vulnerable to periodic EMI",
+          observedResult: "50.50% ± 2.08% PDR • 6.22 ms delay • 12.57 dB SNR",
+        },
+        {
+          name: "Random Hopping",
+          inputCondition: "Uninformed channel hop every tick",
+          expectedOutcome: "Avoids prolonged stall but high switch cost",
+          observedResult: "66.02% ± 2.88% PDR • 9.42 ms delay • 120.0 switches • 17.75 dB SNR",
+        },
+        {
+          name: "Threshold-Based (Reactive)",
+          inputCondition: "Switches after SNR drops below threshold",
+          expectedOutcome: "Reacts post-drop with moderate tail delay",
+          observedResult: "82.75% ± 1.71% PDR • 4.46 ms delay • 10.02 ms P95 • 24.98 dB SNR",
+        },
+        {
+          name: "ML (RF-Only Ablation)",
+          inputCondition: "Historical RF trend + RL without schedules",
+          expectedOutcome: "Lags sudden unannounced welder/motor ignitions",
+          observedResult: "83.03% ± 1.94% PDR • 4.39 ms delay • 68.80% F1 • 25.38 dB SNR",
+        },
+        {
+          name: "Schedule-Aware ML (Proposed)",
+          inputCondition: "RF feedback fused with upcoming PLC duty cycles",
+          expectedOutcome: "Proactively vacates channels before bursts hit",
+          observedResult: "97.70% ± 1.19% PDR • 3.16 ms delay • 6.56 ms P95 • 77.63% F1 • 31.98 dB SNR",
+        },
+      ],
+      observations: [
+        "Delivers +14.95% PDR over reactive Threshold-Based switching and +14.67% over RF-Only ML with fewer switches (24.5 vs. 24.6).",
+        "Holds 90.33% PDR even under a 30% unscheduled off-schedule EMI fault rate thanks to emergency RF fallback.",
+        "Held-out pure-NumPy Ridge ablation (475 train / 119 test ticks) cut MAE by 43.5% (6.87 → 3.88 dB) and raised R² from 0.724 → 0.922.",
+      ],
+    },
+    deepDiveSections: [
+      {
+        heading: "Key Engineering Highlights",
+        bullets: [
+          "100% deterministic across restarts — no salted Python hash() in RNG seeding.",
+          "Live simulator runs in milliseconds without GPU overhead; backend/ml_models.py includes an optional PyTorch LSTM ablation script.",
+          "Production web app live at https://factory-interference-manager.vercel.app (Admin Console at /admin).",
+        ],
+      },
+    ],
+    achievementsOrOutcomes: [
+      "Achieved 97.70% ± 1.19% PDR (+14.95% over Threshold-Based) and 34.5% lower P95 tail delay across 50 independent seeds.",
+      "Improved interference burst detection F1 from 68.80% → 77.63% with 100% recall on scheduled bursts.",
+      "Shipped full-stack interactive web simulator, REST/WebSocket backend, Docker PostgreSQL stack, and passing pytest suite.",
+    ],
+    futureScope: [
+      "Extend to per-sensor independent FDMA / TSCH channel schedules.",
+      "Calibrate path loss and burst parameters using live ESP32 / SDR RF traces on a physical testbed.",
+      "Deploy containerized PostgreSQL 16 + FastAPI telemetry service in production.",
+    ],
+    references: [
+      {
+        label: "Live Production App",
+        detail: "Interactive Factory Wireless Interference Manager",
+        url: "https://factory-interference-manager.vercel.app",
+      },
+      {
+        label: "GitHub Repository",
+        detail: "Full source code, PROJECT_REPORT.md, evaluation CSV & Docker setup",
+        url: "https://github.com/shreyasjaradhya/factory-interference-manager",
+      },
+    ],
+  },
+
   "solar-pv-mppt-harmonic-analyzer": {
     slug: "solar-pv-mppt-harmonic-analyzer",
     category: "MATLAB • Power Electronics & Signal Processing",
@@ -1479,6 +1784,12 @@ export function getProjectReport(project: Pick<Project, "slug" | "title">): Proj
   }
 
   const normalized = `${project.slug || ""} ${project.title || ""}`.toLowerCase();
+  if (normalized.includes("localseva") || normalized.includes("local seva") || normalized.includes("udupi")) {
+    return PROJECT_REPORTS["localseva-coastal"];
+  }
+  if (normalized.includes("interference") || normalized.includes("factory")) {
+    return PROJECT_REPORTS["factory-interference-manager"];
+  }
   if (normalized.includes("solar") || normalized.includes("mppt") || normalized.includes("harmonic")) {
     return PROJECT_REPORTS["solar-pv-mppt-harmonic-analyzer"];
   }
@@ -1504,6 +1815,58 @@ export function getProjectReport(project: Pick<Project, "slug" | "title">): Proj
  * Admin, the database entry takes precedence automatically.
  */
 export const SUPPLEMENTAL_PROJECTS: Project[] = [
+  {
+    id: "localseva-coastal",
+    title: "LocalSeva — Coastal Karnataka Services Finder",
+    slug: "localseva-coastal",
+    description:
+      "Fast, bilingual (Kannada & English) local services finder for Udupi, Kundapura & Coastal Karnataka — 16 categories, interactive Street & Satellite map (zero paid keys), direct Call/WhatsApp, and hardened Firebase security.",
+    detailed_description:
+      "Production Next.js 15 + Firebase + Leaflet platform covering Udupi, Kundapura, Manipal, Malpe, Brahmavar, and Karkala with separate Customer, Provider, and Admin portals, bulk CSV import, Phone OTP Auth, strict Firestore rules, rate limiting, and Vercel Mumbai (bom1) hosting.\n\nNote: GitHub repository (shreyasjaradhya/localseva-coastal) is private; live app available at https://localseva-coastal.vercel.app (English: /en).",
+    technologies: [
+      "Next.js 15",
+      "TypeScript",
+      "Firebase",
+      "Cloud Firestore",
+      "Leaflet",
+      "next-intl",
+      "Tailwind CSS",
+      "Zod",
+    ],
+    image_url: "/images/projects/localseva-coastal.webp",
+    github_url: null,
+    live_url: "https://localseva-coastal.vercel.app",
+    featured: true,
+    display_order: -2,
+    created_at: "2026-12-27T16:00:00.000Z",
+    updated_at: "2026-12-28T03:30:00.000Z",
+  },
+  {
+    id: "factory-interference-manager",
+    title: "Factory Wireless Interference Manager",
+    slug: "factory-interference-manager",
+    description:
+      "ML-based interference prediction and schedule-aware proactive channel switching for industrial 2.4 GHz wireless networks — achieving 97.70% PDR (+14.95% vs reactive) and 34.5% lower P95 delay across 50 seeds.",
+    detailed_description:
+      "Full-stack EC + ML + Software system featuring an interactive 40m × 40m factory blueprint floor, live canvas 2.4 GHz RF spectrum waterfall, Gantt machine operating schedules, FastAPI REST/WebSocket simulator, PostgreSQL/SQLite persistence, and IEEE-style 50-seed Monte Carlo benchmark.\n\nHeld-out Ridge forecast ablation cuts SNR MAE by 43.5% (6.87 → 3.88 dB) and lifts R² from 0.724 → 0.922.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "Machine Learning",
+      "RF / Wireless",
+      "PostgreSQL",
+      "Docker",
+    ],
+    image_url: "/images/projects/factory-interference-manager.webp",
+    github_url: "https://github.com/shreyasjaradhya/factory-interference-manager",
+    live_url: "https://factory-interference-manager.vercel.app",
+    featured: true,
+    display_order: -1,
+    created_at: "2026-12-27T14:45:46.000Z",
+    updated_at: "2026-12-27T15:33:18.000Z",
+  },
   {
     id: "solar-pv-mppt-harmonic-analyzer",
     title: "Solar PV MPPT & Grid Harmonic Analyzer",

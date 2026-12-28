@@ -9,6 +9,7 @@ import type { ProjectReport } from "@/data/projectReports";
 import { GitHubIcon } from "./SocialIcons";
 import { trackAnalyticsEvent } from "./analytics/AnalyticsTracker";
 import SolarPvCharts from "./SolarPvCharts";
+import FactoryBenchmarkCharts from "./FactoryBenchmarkCharts";
 
 type ReportTab = "all" | "architecture" | "specs" | "testing";
 
@@ -340,6 +341,9 @@ export default function ProjectReportContent({
 
               {report.simulationCharts === "solar-pv-suite" && (
                 <SolarPvCharts />
+              )}
+              {report.simulationCharts === "factory-rf-suite" && (
+                <FactoryBenchmarkCharts />
               )}
 
               {report.testAndSimulation.observations.length > 0 && (
