@@ -67,18 +67,21 @@ export async function POST(req: NextRequest) {
     const knowledge = await buildPortfolioKnowledge();
     const systemPrompt = generateGuideSystemPrompt(knowledge);
 
-    // Dispatch to active AI provider (Gemini -> OpenAI -> Groq -> Local Grounded Engine)
-    const { stream, provider } = await dispatchAIChat({
+    // Dispatch to active AI provider (Gemini 2.5 -> OpenAI -> Groq -> Smart Grounded Engine)
+    const { stream, provider, followUps } = await dispatchAIChat({
       messages,
       systemPrompt,
       knowledge,
     });
+
+    const encodedFollowUps = Buffer.from(JSON.stringify(followUps || []), "utf8").toString("base64");
 
     return new Response(stream, {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-cache, no-transform",
         "X-AI-Provider": provider,
+        "X-Followup-Questions": encodedFollowUps,
       },
     });
   } catch (err: any) {

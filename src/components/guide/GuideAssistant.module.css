@@ -852,3 +852,257 @@
     text-align: center;
   }
 }
+
+/* Enhanced AI UX: Topic Tabs, Follow-Up Chips, Tables, Copy Actions */
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.messageRowUser .metaRow {
+  justify-content: flex-end;
+}
+
+.metaRow .messageTimestamp {
+  margin-top: 0;
+  padding: 0;
+}
+
+.copyAnswerBtn,
+.copyMiniBtn {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 1px 7px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.copyAnswerBtn:hover,
+.copyMiniBtn:hover {
+  color: #ffffff;
+  border-color: rgba(41, 151, 255, 0.45);
+  background: rgba(41, 151, 255, 0.12);
+}
+
+.formattedSubHeading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #64b5ff;
+  margin: 6px 0 2px 0;
+}
+
+.chatLink {
+  color: #38a3ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.codeHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.codeLang {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #93c5fd;
+  letter-spacing: 0.05em;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 4px 0;
+}
+
+.mdTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+  min-width: 280px;
+}
+
+.mdTable th {
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mdTable td {
+  padding: 6px 9px;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+}
+
+.mdTable tr:last-child td {
+  border-bottom: none;
+}
+
+.followUpsRow {
+  margin-left: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.followUpsLabel {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #86868b;
+}
+
+.followUpsChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.followUpChip {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(41, 151, 255, 0.32);
+  background: rgba(41, 151, 255, 0.08);
+  color: #7cc4ff;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.followUpChip:hover {
+  background: rgba(41, 151, 255, 0.18);
+  border-color: rgba(41, 151, 255, 0.6);
+  color: #ffffff;
+}
+
+.poolTabsRow {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 7px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.poolTabsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.poolTab {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.poolTab:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.poolTabActive {
+  background: rgba(10, 132, 255, 0.18);
+  border-color: rgba(10, 132, 255, 0.45);
+  color: #64b5ff;
+}
+
+:global([data-theme="light"]) .chatWindow {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.18);
+}
+
+:global([data-theme="light"]) .chatHeader {
+  background: rgba(245, 245, 247, 0.85);
+  border-bottom-color: rgba(0, 0, 0, 0.07);
+}
+
+:global([data-theme="light"]) .agentName,
+:global([data-theme="light"]) .formattedHeading {
+  color: #1d1d1f;
+}
+
+:global([data-theme="light"]) .assistantBubble {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.07);
+  color: #1d1d1f;
+}
+
+:global([data-theme="light"]) .suggestionChip,
+:global([data-theme="light"]) .poolTab {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+}
+
+:global([data-theme="light"]) .poolTabActive {
+  background: rgba(0, 113, 227, 0.12);
+  border-color: rgba(0, 113, 227, 0.35);
+  color: #0066cc;
+}
+
+:global([data-theme="light"]) .followUpChip {
+  background: rgba(0, 113, 227, 0.08);
+  border-color: rgba(0, 113, 227, 0.28);
+  color: #0066cc;
+}
+
+:global([data-theme="light"]) .inputRow {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+:global([data-theme="light"]) .textarea {
+  color: #1d1d1f;
+}
+
+:global([data-theme="light"]) .inlineCode {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .mdTable th {
+  background: #eef2f6;
+  color: #1d1d1f;
+}
+
+:global([data-theme="light"]) .mdTable td {
+  color: #424245;
+  border-bottom-color: rgba(0, 0, 0, 0.07);
+}
+
+:global([data-theme="light"]) .chatLink {
+  color: #0066cc;
+}
+
+:global([data-theme="light"]) .copyAnswerBtn {
+  color: #6e6e73;
+  border-color: rgba(0, 0, 0, 0.1);
+}

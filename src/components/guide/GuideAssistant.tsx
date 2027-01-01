@@ -10,6 +10,19 @@ interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: string;
+  provider?: string;
+  followUps?: string[];
+}
+
+function decodeFollowUps(header: string | null): string[] {
+  if (!header) return [];
+  try {
+    const jsonStr = atob(header);
+    const parsed = JSON.parse(jsonStr);
+    return Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string").slice(0, 3) : [];
+  } catch {
+    return [];
+  }
 }
 
 export default function GuideAssistant() {
@@ -18,6 +31,8 @@ export default function GuideAssistant() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [poolIndex, setPoolIndex] = useState(0);
+  const [activeProvider, setActiveProvider] = useState("Grounded AI Engine");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -29,10 +44,8 @@ export default function GuideAssistant() {
   ]);
 
   const chatBodyRef = useRef<HTMLDivElement>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-scroll inside chat body directly to bottom without shaking or shifting the window
   const scrollToBottom = () => {
     if (chatBodyRef.current) {
       chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
@@ -46,7 +59,6 @@ export default function GuideAssistant() {
     }
   }, [isOpen, messages, isLoading]);
 
-  // Prevent background page scrolling on mobile when Guide is open
   useEffect(() => {
     if (isOpen) {
       const prevOverflow = document.body.style.overflow;
@@ -57,23 +69,15 @@ export default function GuideAssistant() {
     }
   }, [isOpen]);
 
-  // Handle mobile browser/hardware back button so it closes Guide without leaving the portfolio
   useEffect(() => {
     if (isOpen) {
       window.history.pushState({ guideModalOpen: true }, "");
-
-      const handlePopState = () => {
-        setIsOpen(false);
-      };
-
+      const handlePopState = () => setIsOpen(false);
       window.addEventListener("popstate", handlePopState);
-      return () => {
-        window.removeEventListener("popstate", handlePopState);
-      };
+      return () => window.removeEventListener("popstate", handlePopState);
     }
   }, [isOpen]);
 
-  // Handle ESC key to close modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -84,7 +88,6 @@ export default function GuideAssistant() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  // Robust close handler supporting click, touch, and history pop
   const handleClose = (e?: React.MouseEvent | React.TouchEvent) => {
     if (e) {
       e.preventDefault();
@@ -97,7 +100,6 @@ export default function GuideAssistant() {
     }
   };
 
-  // Auto-resize textarea
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setInput(e.target.value);
     if (textareaRef.current) {
@@ -106,12 +108,10 @@ export default function GuideAssistant() {
     }
   };
 
-  // Shuffle suggestion pool
   const handleShuffle = () => {
     setPoolIndex((prev) => (prev + 1) % DEFAULT_GUIDE_CONFIG.shufflePools.length);
   };
 
-  // Clear conversation
   const handleClear = () => {
     setMessages([
       {
@@ -123,20 +123,26 @@ export default function GuideAssistant() {
     ]);
   };
 
-  // Send message
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1600);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   const sendMessage = async (textToSend?: string) => {
     const query = (textToSend || input).trim();
     if (!query || isLoading) return;
 
     setInput("");
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto";
-    }
+    if (textareaRef.current) textareaRef.current.style.height = "auto";
 
     const userTimestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    const userMsgId = `user-${Date.now()}`;
     const userMessage: ChatMessage = {
-      id: userMsgId,
+      id: `user-${Date.now()}`,
       role: "user",
       content: query,
       timestamp: userTimestamp,
@@ -166,12 +172,14 @@ export default function GuideAssistant() {
         throw new Error(errorData.error || `HTTP error ${response.status}`);
       }
 
-      // Stream the response
+      const provider = response.headers.get("X-AI-Provider") || "Grounded AI Engine";
+      const followUps = decodeFollowUps(response.headers.get("X-Followup-Questions"));
+      setActiveProvider(provider);
+
       const reader = response.body?.getReader();
       const decoder = new TextDecoder();
       let accumulated = "";
 
-      // Add empty assistant bubble
       setMessages((prev) => [
         ...prev,
         {
@@ -179,6 +187,8 @@ export default function GuideAssistant() {
           role: "assistant",
           content: "",
           timestamp: assistantTimestamp,
+          provider,
+          followUps,
         },
       ]);
 
@@ -186,9 +196,7 @@ export default function GuideAssistant() {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
-          const chunk = decoder.decode(value, { stream: true });
-          accumulated += chunk;
-
+          accumulated += decoder.decode(value, { stream: true });
           setMessages((prev) =>
             prev.map((msg) =>
               msg.id === assistantMsgId ? { ...msg, content: accumulated } : msg
@@ -203,13 +211,14 @@ export default function GuideAssistant() {
           )
         );
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Guide could not connect to the assistant server.";
       setMessages((prev) => [
         ...prev,
         {
           id: `error-${Date.now()}`,
           role: "assistant",
-          content: `⚠️ ${err.message || "Guide could not connect to the assistant server. Please try asking again."}`,
+          content: `⚠️ ${message}`,
           timestamp: assistantTimestamp,
         },
       ]);
@@ -218,7 +227,6 @@ export default function GuideAssistant() {
     }
   };
 
-  // Handle Enter key (Shift+Enter for newline)
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -226,59 +234,37 @@ export default function GuideAssistant() {
     }
   };
 
-  // Simple Markdown renderer
-  const renderFormattedContent = (content: string) => {
-    const lines = content.split("\n");
-    return lines.map((line, idx) => {
-      // Heading ###
-      if (line.startsWith("### ")) {
-        return <h3 key={idx}>{parseInlineFormatting(line.replace("### ", ""))}</h3>;
-      }
-      if (line.startsWith("#### ")) {
-        return <h4 key={idx}>{parseInlineFormatting(line.replace("#### ", ""))}</h4>;
-      }
-      // Bullet point * or -
-      if (line.startsWith("* ") || line.startsWith("- ")) {
-        return (
-          <li key={idx} style={{ marginLeft: "1rem" }}>
-            {parseInlineFormatting(line.replace(/^(\*|-)\s+/, ""))}
-          </li>
-        );
-      }
-      // Empty line
-      if (!line.trim()) {
-        return <div key={idx} style={{ height: "6px" }} />;
-      }
-      // Regular paragraph
-      return <p key={idx}>{parseInlineFormatting(line)}</p>;
-    });
-  };
-
-  // Helper for inline bold, links, code
-  const parseInlineFormatting = (text: string) => {
-    // Basic regex replacer for bold, inline code, and links
-    const parts = text.split(/(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g);
+  const parseInlineFormatting = (text: string): React.ReactNode[] => {
+    const parts = text.split(/(\*\*.*?\*\*|\*[^*\n]+?\*|`.*?`|\[.*?\]\(.*?\))/g);
     return parts.map((part, i) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={i}>{part.slice(2, -2)}</strong>;
       }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return <em key={i}>{part.slice(1, -1)}</em>;
+      }
       if (part.startsWith("`") && part.endsWith("`")) {
-        return <code key={i}>{part.slice(1, -1)}</code>;
+        return <code key={i} className={styles.inlineCode}>{part.slice(1, -1)}</code>;
       }
       const linkMatch = part.match(/\[(.*?)\]\((.*?)\)/);
       if (linkMatch) {
         const rawUrl = linkMatch[2].trim();
-        // Whitelist safe URL schemes to prevent XSS (e.g. javascript: URIs)
         const isSafeUrl =
           rawUrl.startsWith("https://") ||
           rawUrl.startsWith("http://") ||
           rawUrl.startsWith("mailto:") ||
           rawUrl.startsWith("#") ||
           rawUrl.startsWith("/");
-
         if (isSafeUrl) {
+          const isExternal = rawUrl.startsWith("http");
           return (
-            <a key={i} href={rawUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              key={i}
+              href={rawUrl}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className={styles.chatLink}
+            >
               {linkMatch[1]}
             </a>
           );
@@ -289,11 +275,149 @@ export default function GuideAssistant() {
     });
   };
 
-  const currentQuestions = DEFAULT_GUIDE_CONFIG.shufflePools[poolIndex] || DEFAULT_GUIDE_CONFIG.defaultQuestions;
+  // Rich Markdown Renderer: headings, tables, fenced code blocks, ordered/unordered lists
+  const renderFormattedContent = (content: string) => {
+    const lines = content.split("\n");
+    const nodes: React.ReactNode[] = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Fenced code block
+      if (line.trim().startsWith("```")) {
+        const lang = line.trim().slice(3).trim() || "code";
+        const codeLines: string[] = [];
+        i += 1;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) {
+          codeLines.push(lines[i]);
+          i += 1;
+        }
+        const codeText = codeLines.join("\n");
+        const blockId = `code-${i}-${lang}`;
+        nodes.push(
+          <div key={blockId} className={styles.codeBlockWrapper}>
+            <div className={styles.codeHeaderRow}>
+              <span className={styles.codeLang}>{lang.toUpperCase()}</span>
+              <button
+                type="button"
+                className={styles.copyMiniBtn}
+                onClick={() => handleCopy(blockId, codeText)}
+              >
+                {copiedId === blockId ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <pre className={styles.codeBlock}>
+              <code>{codeText}</code>
+            </pre>
+          </div>
+        );
+        i += 1;
+        continue;
+      }
+
+      // Markdown table
+      if (line.includes("|") && lines[i + 1]?.trim().match(/^\|?[\s:-]+\|[\s|:-]+$/)) {
+        const headers = line.split("|").map((c) => c.trim()).filter(Boolean);
+        i += 2; // skip header + separator
+        const rows: string[][] = [];
+        while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+          rows.push(lines[i].split("|").map((c) => c.trim()).filter(Boolean));
+          i += 1;
+        }
+        nodes.push(
+          <div key={`tbl-${i}`} className={styles.tableWrap}>
+            <table className={styles.mdTable}>
+              <thead>
+                <tr>
+                  {headers.map((h, hIdx) => (
+                    <th key={hIdx}>{parseInlineFormatting(h)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    {r.map((cell, cIdx) => (
+                      <td key={cIdx}>{parseInlineFormatting(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+        continue;
+      }
+
+      // Headings
+      if (line.startsWith("### ")) {
+        nodes.push(<h3 key={`h3-${i}`} className={styles.formattedHeading}>{parseInlineFormatting(line.slice(4))}</h3>);
+        i += 1;
+        continue;
+      }
+      if (line.startsWith("#### ")) {
+        nodes.push(<h4 key={`h4-${i}`} className={styles.formattedSubHeading}>{parseInlineFormatting(line.slice(5))}</h4>);
+        i += 1;
+        continue;
+      }
+
+      // Unordered list group
+      if (/^(\*|-)\s+/.test(line)) {
+        const items: string[] = [];
+        while (i < lines.length && /^(\*|-)\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^(\*|-)\s+/, ""));
+          i += 1;
+        }
+        nodes.push(
+          <ul key={`ul-${i}`} className={styles.formattedList}>
+            {items.map((it, idx) => (
+              <li key={idx} className={styles.formattedListItem}>{parseInlineFormatting(it)}</li>
+            ))}
+          </ul>
+        );
+        continue;
+      }
+
+      // Ordered list group
+      if (/^\d+\.\s+/.test(line)) {
+        const items: string[] = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\d+\.\s+/, ""));
+          i += 1;
+        }
+        nodes.push(
+          <ol key={`ol-${i}`} className={styles.formattedList}>
+            {items.map((it, idx) => (
+              <li key={idx} className={styles.formattedListItem}>{parseInlineFormatting(it)}</li>
+            ))}
+          </ol>
+        );
+        continue;
+      }
+
+      if (!line.trim()) {
+        nodes.push(<div key={`sp-${i}`} style={{ height: "4px" }} />);
+        i += 1;
+        continue;
+      }
+
+      nodes.push(<p key={`p-${i}`} className={styles.formattedParagraph}>{parseInlineFormatting(line)}</p>);
+      i += 1;
+    }
+
+    return <div className={styles.formattedContent}>{nodes}</div>;
+  };
+
+  const currentQuestions =
+    DEFAULT_GUIDE_CONFIG.shufflePools[poolIndex] || DEFAULT_GUIDE_CONFIG.defaultQuestions;
+  const lastMessage = messages[messages.length - 1];
+  const latestFollowUps =
+    !isLoading && lastMessage?.role === "assistant" ? lastMessage.followUps || [] : [];
 
   return (
     <>
-      {/* 1. Floating Launch Button (Glittery Black Circular FAB Icon) */}
+      {/* Floating Launch Button */}
       {!isOpen && (
         <button
           type="button"
@@ -309,7 +433,7 @@ export default function GuideAssistant() {
         </button>
       )}
 
-      {/* 2. Chat Modal & Overlay */}
+      {/* Chat Modal */}
       {isOpen && (
         <div
           className={`${styles.modalBackdrop} ${isFullScreen ? styles.modalBackdropFullScreen : ""}`}
@@ -325,8 +449,7 @@ export default function GuideAssistant() {
           >
             {/* Header */}
             <div className={styles.chatHeader}>
-              {/* Mobile Swipe/Tap Down Handle */}
-              <div 
+              <div
                 className={styles.mobileCloseBar}
                 onClick={handleClose}
                 onTouchEnd={handleClose}
@@ -349,12 +472,11 @@ export default function GuideAssistant() {
                         <span className={styles.statusDot} /> Online
                       </span>
                     </div>
-                    <p className={styles.agentSubtitle}>AI Portfolio Assistant</p>
+                    <p className={styles.agentSubtitle}>{activeProvider}</p>
                   </div>
                 </div>
 
                 <div className={styles.headerActions}>
-                  {/* Full Screen Toggle (Desktop Only) */}
                   <button
                     type="button"
                     onClick={() => setIsFullScreen((prev) => !prev)}
@@ -379,13 +501,12 @@ export default function GuideAssistant() {
                     )}
                   </button>
 
-                  {/* Close Button (Large High-Priority Touch Target) */}
                   <button
                     type="button"
                     onClick={handleClose}
                     onTouchEnd={handleClose}
                     className={`${styles.headerBtn} ${styles.closeBtn}`}
-                    title="Close Guide"
+                    title="Close Guide (Esc)"
                     aria-label="Close Guide"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -420,12 +541,42 @@ export default function GuideAssistant() {
                     >
                       {msg.role === "assistant" ? renderFormattedContent(msg.content) : msg.content}
                     </div>
-                    <span className={styles.messageTimestamp}>{msg.timestamp}</span>
+                    <div className={styles.metaRow}>
+                      <span className={styles.messageTimestamp}>{msg.timestamp}</span>
+                      {msg.role === "assistant" && msg.content && msg.id !== "welcome-msg" && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(msg.id, msg.content)}
+                          className={styles.copyAnswerBtn}
+                          aria-label="Copy answer"
+                        >
+                          {copiedId === msg.id ? "Copied ✓" : "Copy"}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
 
-              {/* Typing animation when waiting */}
+              {/* Contextual Follow-Up Chips */}
+              {latestFollowUps.length > 0 && (
+                <div className={styles.followUpsRow}>
+                  <span className={styles.followUpsLabel}>Follow-ups</span>
+                  <div className={styles.followUpsChips}>
+                    {latestFollowUps.map((f, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => sendMessage(f)}
+                        className={styles.followUpChip}
+                      >
+                        ↳ {f}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {isLoading && (
                 <div className={`${styles.messageRow} ${styles.messageRowAssistant}`}>
                   <div className={styles.messageAvatar}>
@@ -438,33 +589,48 @@ export default function GuideAssistant() {
                   </div>
                 </div>
               )}
-
-              <div ref={messagesEndRef} />
             </div>
 
-            {/* Suggested Inquiries (Pills + Shuffle) */}
+            {/* Category Tabs + Question Pools (42 Questions) */}
             <div className={styles.suggestionsContainer}>
               <div className={styles.suggestionsHeader}>
-                <span className={styles.suggestionsLabel}>Suggested Inquiries</span>
+                <span className={styles.suggestionsLabel}>
+                  Topics ({DEFAULT_GUIDE_CONFIG.shufflePools.length * 6} Questions)
+                </span>
                 <button
                   type="button"
                   onClick={handleShuffle}
                   className={styles.shuffleBtn}
-                  title="Shuffle Suggestions"
+                  title="Next Question Topic"
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polyline points="23 4 23 10 17 10" />
                     <polyline points="1 20 1 14 7 14" />
                     <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
                   </svg>
-                  <span>Shuffle</span>
+                  <span>Next</span>
                 </button>
+              </div>
+
+              <div className={styles.poolTabsRow} role="tablist" aria-label="Question categories">
+                {DEFAULT_GUIDE_CONFIG.poolLabels.map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="tab"
+                    aria-selected={poolIndex === idx}
+                    onClick={() => setPoolIndex(idx)}
+                    className={`${styles.poolTab} ${poolIndex === idx ? styles.poolTabActive : ""}`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
 
               <div className={styles.suggestionsGrid}>
                 {currentQuestions.map((q, idx) => (
                   <button
-                    key={idx}
+                    key={`${poolIndex}-${idx}`}
                     type="button"
                     onClick={() => sendMessage(q)}
                     disabled={isLoading}
@@ -476,7 +642,7 @@ export default function GuideAssistant() {
               </div>
             </div>
 
-            {/* Message Input Toolbar */}
+            {/* Input Bar */}
             <div className={styles.inputContainer}>
               <div className={styles.inputRow}>
                 <textarea
@@ -484,7 +650,7 @@ export default function GuideAssistant() {
                   value={input}
                   onChange={handleInputChange}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask Guide anything..."
+                  placeholder="Ask Guide about projects, RTL, SIH 2026, or concepts…"
                   rows={1}
                   className={styles.textarea}
                   disabled={isLoading}
@@ -522,8 +688,8 @@ export default function GuideAssistant() {
               </div>
 
               <div className={styles.inputFooterHint}>
-                <span>Powered by verified portfolio intelligence</span>
-                <span className={styles.desktopOnlyHint}>Enter ↵ to send • Shift+Enter for new line</span>
+                <span>Grounded in 11 projects &amp; 2 experiences</span>
+                <span className={styles.desktopOnlyHint}>Enter ↵ to send • Shift+Enter newline</span>
               </div>
             </div>
           </div>
