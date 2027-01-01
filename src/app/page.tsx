@@ -11,7 +11,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import GuideAssistant from "@/components/guide/GuideAssistant";
-import WinterTheme from "@/components/WinterTheme";
+import ASMRStaticBackground from "@/components/ASMRStaticBackground";
 import { createPublicClient } from "@/lib/supabase/server";
 import { mergeWithSupplementalProjects } from "@/data/projectReports";
 import { mergeWithSupplementalExperiences } from "@/data/experiences";
@@ -57,7 +57,7 @@ export default async function Home() {
 
   return (
     <>
-      <WinterTheme />
+      <ASMRStaticBackground />
       <Navbar profile={profileRes.data} />
       <main>
         <Hero profile={profileRes.data} />

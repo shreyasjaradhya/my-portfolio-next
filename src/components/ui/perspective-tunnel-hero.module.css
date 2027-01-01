@@ -47,10 +47,6 @@
   transition: opacity 0.5s ease;
 }
 
-:global([data-winter="true"]) .backgroundGrid {
-  display: none;
-}
-
 .ambientGlow {
   position: absolute;
   inset: 0;
