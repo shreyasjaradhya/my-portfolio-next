@@ -2,11 +2,17 @@
 
 import React from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import ClickSpark from "./ClickSpark";
+import CursorSpotlight from "./CursorSpotlight";
+import KineticInteractions from "./KineticInteractions";
 
 /**
- * Global Apple motion config:
+ * Global Apple Liquid Glass motion provider:
  * - Respects OS prefers-reduced-motion automatically across all Motion elements
- * - Renders an ultra-thin (2px) Apple Blue scroll progress hairline along the top edge
+ * - Ultra-thin (2px) pure Apple Blue scroll progress hairline along the top edge
+ * - Soft visionOS ambient specular illumination (native cursor preserved)
+ * - Optical glass tap ripple on click (zero neon confetti)
+ * - Delegated Fresnel glass card light & gentle magnetic pill pull
  */
 export default function AppleMotionProvider({
   children,
@@ -15,8 +21,8 @@ export default function AppleMotionProvider({
 }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 170,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -30,7 +36,8 @@ export default function AppleMotionProvider({
           left: 0,
           right: 0,
           height: "2px",
-          background: "linear-gradient(90deg, #0071E3 0%, #2997FF 60%, #64B5FF 100%)",
+          background:
+            "linear-gradient(90deg, #0071E3 0%, #2997FF 65%, #5AC8FA 100%)",
           transformOrigin: "0% 50%",
           scaleX,
           zIndex: 2000,
@@ -38,6 +45,9 @@ export default function AppleMotionProvider({
           opacity: 0.85,
         }}
       />
+      <CursorSpotlight />
+      <KineticInteractions />
+      <ClickSpark />
       {children}
     </MotionConfig>
   );

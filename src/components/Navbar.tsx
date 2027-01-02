@@ -138,6 +138,8 @@ export default function Navbar({ profile }: { profile: Profile | null }) {
           <div className={styles.actionsBox}>
             <button
               type="button"
+              data-magnetic="true"
+              data-sheen="true"
               onClick={() => setIsSwarmOpen((prev) => !prev)}
               className={`${styles.motionBtn} ${isSwarmOpen ? styles.motionBtnActive : ""}`}
               title="Trigger Portfolio Motions Animation"
@@ -153,6 +155,7 @@ export default function Navbar({ profile }: { profile: Profile | null }) {
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic="true"
               className={styles.socialBtn}
               title="GitHub Profile (shreyasjaradhya)"
               aria-label="View GitHub Profile"
@@ -165,6 +168,7 @@ export default function Navbar({ profile }: { profile: Profile | null }) {
               href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic="true"
               className={styles.socialBtn}
               title="LinkedIn Profile (J Shreyas Aradhya)"
               aria-label="View LinkedIn Profile"

@@ -129,6 +129,7 @@ My long-term goal is to build a career in VLSI and hardware engineering, develop
             <div className={styles.cardsGrid}>
               {/* Card 1: Experience */}
               <motion.div
+                data-spotlight="card"
                 className={styles.card}
                 initial={APPLE_CARD_INITIAL}
                 whileInView={APPLE_CARD_ANIMATE}
@@ -149,6 +150,7 @@ My long-term goal is to build a career in VLSI and hardware engineering, develop
 
               {/* Card 2: Education */}
               <motion.div
+                data-spotlight="card"
                 className={styles.card}
                 initial={APPLE_CARD_INITIAL}
                 whileInView={APPLE_CARD_ANIMATE}
@@ -169,6 +171,7 @@ My long-term goal is to build a career in VLSI and hardware engineering, develop
 
               {/* Card 3: Projects */}
               <motion.div
+                data-spotlight="card"
                 className={styles.card}
                 initial={APPLE_CARD_INITIAL}
                 whileInView={APPLE_CARD_ANIMATE}

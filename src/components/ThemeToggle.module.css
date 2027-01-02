@@ -1,23 +1,46 @@
 .toggleBtn {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 9999px;
   color: var(--text-secondary);
   background: transparent;
-  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  overflow: visible;
+  transition:
+    color 0.24s cubic-bezier(0.28, 0.11, 0.32, 1),
+    background 0.24s cubic-bezier(0.28, 0.11, 0.32, 1),
+    border-color 0.24s cubic-bezier(0.28, 0.11, 0.32, 1),
+    translate 0.42s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
 .toggleBtn:hover {
-  color: var(--text-accent);
+  color: var(--text-primary);
   background: var(--bg-glass);
+  border-color: var(--border-light);
 }
 
 .toggleBtn:focus-visible {
   outline: 2px solid var(--text-accent);
   outline-offset: 2px;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.pulseRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--text-primary);
+  pointer-events: none;
 }
 
 .placeholder {

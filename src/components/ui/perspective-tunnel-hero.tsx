@@ -467,6 +467,8 @@ export default function PerspectiveTunnelHero({
             <Link
               href="#projects"
               onClick={handleProjectsClick}
+              data-magnetic="true"
+              data-sheen="true"
               className={styles.primaryBtn}
               aria-label="Explore My Work"
             >
@@ -476,6 +478,8 @@ export default function PerspectiveTunnelHero({
               href={getSocialLinks(profile).githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic="true"
+              data-sheen="true"
               className={`${styles.secondaryBtn} ${styles.desktopOnlyHeroBtn}`}
               aria-label="GitHub Profile"
             >
@@ -485,6 +489,8 @@ export default function PerspectiveTunnelHero({
               href={getSocialLinks(profile).linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic="true"
+              data-sheen="true"
               className={`${styles.secondaryBtn} ${styles.desktopOnlyHeroBtn}`}
               aria-label="LinkedIn Profile"
             >
@@ -493,6 +499,8 @@ export default function PerspectiveTunnelHero({
             <Link
               href="#contact"
               onClick={handleContactClick}
+              data-magnetic="true"
+              data-sheen="true"
               className={styles.secondaryBtn}
               aria-label="Let's Connect"
             >
@@ -503,6 +511,8 @@ export default function PerspectiveTunnelHero({
                 href={profile.resume_url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-magnetic="true"
+                data-sheen="true"
                 className={`${styles.secondaryBtn} ${styles.desktopOnlyHeroBtn}`}
                 aria-label="View Resume"
               >
@@ -512,6 +522,8 @@ export default function PerspectiveTunnelHero({
               <Link
                 href="#about"
                 onClick={handleAboutClick}
+                data-magnetic="true"
+                data-sheen="true"
                 className={`${styles.secondaryBtn} ${styles.desktopOnlyHeroBtn}`}
                 aria-label="View About Section"
               >

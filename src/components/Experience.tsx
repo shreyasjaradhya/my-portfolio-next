@@ -89,6 +89,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
             return (
               <motion.div
                 key={exp.id}
+                data-spotlight="card"
                 className={styles.card}
                 initial={APPLE_CARD_INITIAL}
                 whileInView={APPLE_CARD_ANIMATE}

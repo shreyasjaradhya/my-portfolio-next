@@ -123,13 +123,15 @@ export default function Contact({ profile }: { profile: Profile | null }) {
           viewport={APPLE_VIEWPORT}
           transition={{ duration: 0.72, delay: 0.1, ease: APPLE_EASE }}
         >
-          <a href={`mailto:${email}`} className={styles.primaryBtn}>
+          <a href={`mailto:${email}`} data-magnetic="true" data-sheen="true" className={styles.primaryBtn}>
             Direct Email
           </a>
           <a
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-magnetic="true"
+            data-sheen="true"
             className={styles.secondaryBtn}
           >
             GitHub ↗
@@ -138,6 +140,8 @@ export default function Contact({ profile }: { profile: Profile | null }) {
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-magnetic="true"
+            data-sheen="true"
             className={styles.secondaryBtn}
           >
             LinkedIn ↗
@@ -145,6 +149,7 @@ export default function Contact({ profile }: { profile: Profile | null }) {
         </motion.div>
 
         <motion.div
+          data-spotlight="card"
           className={styles.formContainer}
           initial={APPLE_CARD_INITIAL}
           whileInView={APPLE_CARD_ANIMATE}
@@ -238,6 +243,8 @@ export default function Contact({ profile }: { profile: Profile | null }) {
 
             <button 
               type="submit" 
+              data-magnetic="true"
+              data-sheen="true"
               className={styles.submitBtn}
               disabled={status === "submitting"}
             >

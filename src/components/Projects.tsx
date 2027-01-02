@@ -110,6 +110,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
             return (
               <motion.div
                 key={project.id}
+                data-spotlight="card"
                 className={styles.card}
                 initial={APPLE_CARD_INITIAL}
                 whileInView={APPLE_CARD_ANIMATE}
